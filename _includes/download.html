@@ -1,0 +1,11 @@
+{%- comment -%}
+  Usage: {% include download.html file="/assets/resources/name.pdf" label="Link text" note="short note" %}
+  The row appears only once the file is in the repository, so a missing file never shows a broken link.
+{%- endcomment -%}
+{%- assign dl_paths = site.static_files | map: "path" -%}
+{%- if dl_paths contains include.file -%}
+<li class="download-item">
+  <a href="{{ include.file | relative_url }}" class="download-link"><i class="fa-solid fa-download"></i> {{ include.label }}</a>
+  {%- if include.note %}<span class="download-note">{{ include.note }}</span>{% endif %}
+</li>
+{%- endif -%}

@@ -1,11 +1,12 @@
 ---
 layout: default
 title: Group
+permalink: /group/
 ---
 
-## Research Group
+## CICI Lab
 
-I am building a research group at the Medical College of Wisconsin focused on computational imaging, Bayesian machine learning, and explainable AI. I welcome motivated students and postdoctoral researchers who are passionate about developing principled computational methods for biomedical applications.
+I lead the CICI Lab (Computational Intelligence for Collective Impact) in the Department of Electrical and Computer Engineering at The University of Texas at El Paso. The lab works in three areas: sustainable and responsible AI, planetary health such as the health of the oceans, and human technology such as imaging. Our methods come from computational imaging, Bayesian machine learning, and applied mathematics.
 
 ### Mentoring History
 
@@ -51,7 +52,7 @@ I am building a research group at the Medical College of Wisconsin focused on co
 
 ## Join My Group
 
-I am actively recruiting motivated PhD students, postdoctoral researchers, and undergraduate students to join my research group at the Medical College of Wisconsin.
+I am recruiting two PhD students, one to start in Spring 2027 and one in Fall 2027, as well as junior and senior undergraduates at UTEP.
 
 ### What I Look For
 
@@ -68,12 +69,13 @@ Current and planned research projects include:
 - **Computational Imaging**: MRI reconstruction, super-resolution, inverse problems
 - **Bayesian Machine Learning**: Plug-and-Play methods, Consensus Equilibrium
 - **Explainable AI**: Information geometry, latent space analysis
-- **Medical Image Analysis**: Biomedical informatics, multimodal data fusion
-- **Privacy-Preserving ML**: Secure transforms, federated learning
+- **Ocean Health**: multimodal fusion of sensor data for monitoring the oceans and marine mammals
+- **AI for Everyone**: small models that learn where the data lives and run on devices people already own
+- **Privacy-Preserving ML**: secure transforms, federated and edge learning
 
 ### How to Apply
 
-If you're interested in joining my group at MCW, please email me at **ssreehari [at] mcw [dot] edu** with:
+If you are interested in joining the CICI Lab, please email me at **ssreehari [at] utep [dot] edu** with:
 
 1. **Your CV and transcript**
 2. **Brief research statement** (1 page):
@@ -82,8 +84,8 @@ If you're interested in joining my group at MCW, please email me at **ssreehari 
    - Your career goals
 3. **Any publications, preprints, or code repositories** (if applicable)
 
-For PhD applicants, please also apply through the [MCW Graduate School](https://www.mcw.edu/education/graduate-school) and mention my name in your application.
+PhD applicants should also apply to the [UTEP Electrical and Computer Engineering PhD program](https://www.utep.edu/engineering/ece/academic-programs/graduate-programs-1.html) and name me in the application.
 
 <div class="contact-box">
-  <p><strong>Note for prospective students:</strong> I read all emails personally and respond to serious inquiries. Please take time to review my <a href="/research/">research page</a> and recent publications before reaching out, and explain specifically why you're interested in working with me.</p>
+  <p><strong>Note for prospective students:</strong> I read all emails personally and respond to serious inquiries. Please take time to review my <a href="{{ '/research/' | relative_url }}">research page</a> and recent publications before reaching out, and explain specifically why you're interested in working with me.</p>
 </div>

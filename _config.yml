@@ -1,55 +1,37 @@
-# Site Settings
+# Site settings
 title: "Suhas Sreehari"
-subtitle: "Assistant Professor of Data Science & Biomedical Engineering"
-email: ssreehari@mcw.edu
 description: >-
-  Research in computational imaging, Bayesian estimation, and applied math for AI
-baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://ssreehari.github.io" # Update with your GitHub username
-github_username: # Add your GitHub username
-linkedin_username: suhas-sreehari
+  Computational imaging, Bayesian machine learning, and applied math for AI.
+  CICI Lab, Electrical and Computer Engineering, The University of Texas at El Paso.
+email: ssreehari@utep.edu
+url: "https://ssreehari.github.io"
+baseurl: ""
+
+# Shown in the sidebar on every page
+author:
+  name: "Suhas Sreehari, PhD"
+  title: "Assistant Professor, Electrical and Computer Engineering"
+  affiliation: "The University of Texas at El Paso"
+
+# Profile links (leave a value empty to hide its icon)
+google_scholar: "https://scholar.google.com/citations?view_op=search_authors&mauthors=Suhas+Sreehari"
+linkedin: "https://www.linkedin.com/in/suhas-sreehari/"
+github_username: "ssreehari"
+orcid: "https://orcid.org/0000-0002-7753-0160"
 
 # Build settings
-theme: minima
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
 
-# Navigation
-header_pages:
-  - index.md
-  - research.md
-  - publications.md
-  - teaching.md
-  - cv.md
+# Pages get clean URLs such as /research/
+permalink: pretty
 
-# Collections
-collections:
-  projects:
-    output: true
-    permalink: /projects/:path/
-
-# Defaults
-defaults:
-  - scope:
-      path: ""
-      type: "posts"
-    values:
-      layout: "post"
-  - scope:
-      path: ""
-      type: "projects"
-    values:
-      layout: "project"
-
-# Exclude from processing
 exclude:
   - Gemfile
   - Gemfile.lock
   - node_modules
-  - vendor/bundle/
-  - vendor/cache/
-  - vendor/gems/
-  - vendor/ruby/
+  - vendor
   - README.md
+  - QUICKSTART.md

@@ -1,21 +1,21 @@
 ---
-layout: page
+layout: default
 title: Curriculum Vitae
 permalink: /cv/
 ---
 
-[Download Full CV (PDF)](/assets/CV_Sreehari_March_2026.pdf)
+[Download Full CV (PDF)]({{ '/assets/CV_Sreehari_March_2026.pdf' | relative_url }})
 
 ## Suhas Sreehari, PhD
 
 **Assistant Professor**  
-Data Science Institute & Biomedical Engineering  
-Medical College of Wisconsin, Milwaukee, USA
+Electrical and Computer Engineering  
+The University of Texas at El Paso, El Paso, TX
 
 **Contact:**  
 Phone: +1 (865) 985-1885  
-Email: suhas.sreehari@ieee.org  
-Web: www.ornl.gov/staff-profile/suhas-sreehari
+Email: ssreehari@utep.edu  
+Web: [ssreehari.github.io](https://ssreehari.github.io)
 
 ---
 
@@ -41,7 +41,12 @@ Visvesvaraya Technological University, India
 
 ## Professional Experience
 
-**Assistant Professor** (Dec 2025–Present)  
+**Assistant Professor** (2026–Present)  
+Electrical and Computer Engineering  
+The University of Texas at El Paso, El Paso, TX  
+- Lead the CICI Lab (Computational Intelligence for Collective Impact)
+
+**Assistant Professor** (Dec 2025–2026)  
 Data Science Institute and Biomedical Engineering  
 Medical College of Wisconsin, Milwaukee, WI  
 - Multimodal modeling, computational imaging, biomedical informatics
@@ -143,15 +148,15 @@ MRI reconstruction, electron microscopy, super-resolution imaging, anomaly detec
 
 3. Sreehari et al., "Multi-resolution data fusion for super-resolution electron microscopy," *IEEE CVPR Workshops*, 2017
 
-[Full publication list available](/publications/)
+[Full publication list]({{ '/publications/' | relative_url }})
 
 ---
 
 ## Contact
 
 For collaboration inquiries, speaking engagements, or prospective students:  
-**suhas.sreehari@ieee.org**
+**ssreehari@utep.edu**
 
 <div style="text-align: center; margin-top: 2em;">
-  <a href="/assets/CV_Sreehari_March_2026.pdf" class="download-button">Download Full CV (PDF)</a>
+  <a href="{{ '/assets/CV_Sreehari_March_2026.pdf' | relative_url }}" class="download-button">Download Full CV (PDF)</a>
 </div>

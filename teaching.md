@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Teaching
+permalink: /teaching/
 ---
 
 ## Teaching Philosophy
@@ -15,12 +16,14 @@ I believe in teaching through storytelling and building mathematical intuition b
 
 ## Current Courses
 
-### Medical College of Wisconsin (2025–Present)
+### The University of Texas at El Paso
 
-Developing new graduate courses in:
-- **Computational Imaging for Biomedical Applications**
-- **Bayesian Machine Learning**
-- **Advanced Topics in Medical Image Analysis**
+**Mathematics for Artificial Intelligence** (ECE 4390/5390/6390, Spring 2027)
+- Cross-listed for upper-level undergraduates and graduate students; counts as an ECE elective
+- Five hands-on labs, a midterm, and an oral final exam with a presentation
+- Goal: students leave able to speak fluent math
+
+I am also developing a new graduate course in Computational Imaging.
 
 ---
 
@@ -93,8 +96,8 @@ Over 15 invited talks at leading institutions including:
 
 ### Books in Progress
 
-- **Bayesian Estimation for Computational Imaging** (SPIE Press, expected 2027)
-- **Mathematical Fluency** (Personal textbook project on mathematical foundations)
+- **A Computational Imaging Anthology** (expected 2027)
+- **Mathematical Fluency** (a textbook on mathematical foundations, expected 2027)
 
 ### Open Educational Resources
 
@@ -103,4 +106,4 @@ Developing open-source tutorials and code repositories for:
 - Consensus Equilibrium algorithms
 - Differential geometry for explainable AI
 
----
+Slide templates and other materials are on the [Resources]({{ '/resources/' | relative_url }}) page.
