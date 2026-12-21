@@ -52,128 +52,90 @@ layout: default
 title: Mathematics for Artificial Intelligence
 description: Mathematics for Artificial Intelligence (ECE 4390/5390/6390), Spring 2027, The University of Texas at El Paso. Prof. Suhas Sreehari.
 permalink: /teaching/math-for-ai/
+kicker: '<a href="/teaching/">Teaching</a> · ECE 4390 / 5390 / 6390 · Spring 2027'
+heading: "Mathematics for Artificial Intelligence"
+lead: "In this course, you will learn to read and write the mathematics that AI is built from, across classical machine learning, deep learning, reinforcement learning, world models and language models. By the end, you should be able to open a paper, look at an equation and read it as a sentence, and to take something you observed with your own eyes and write it as an equation a computer can learn from."
 ---
 <style>
-.course .crumb{{font-size:.9em;color:var(--text-light);margin-bottom:22px}}
-.course .crumb a{{color:var(--text-light)}}
-.course .hero{{position:relative;margin-bottom:8px}}
-.course .hero .eq{{position:absolute;right:0;top:-6px;font:italic 64px/1.05 "Source Serif 4",Georgia,serif;color:var(--border-color);text-align:right;pointer-events:none;user-select:none}}
-.course .hero .eq b{{color:var(--link-color);font-weight:400}}
-.course .hero > *:not(.eq){{position:relative}}
-.course .code{{color:var(--link-color);font-weight:600;margin-bottom:10px}}
-.course h1{{max-width:15ch}}
-.course .lead{{font-size:1.1em;max-width:62ch}}
-.course .facts{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1px;background:var(--border-color);border:1px solid var(--border-color);border-radius:12px;overflow:hidden;margin:26px 0 22px}}
-.course .facts div{{background:var(--bg-light);padding:12px 14px}}
-.course .facts dt{{font-size:.8em;color:var(--text-light)}}
-.course .facts dd{{margin:0;font-weight:500;color:var(--primary-color)}}
-.course .jump{{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}}
-.course .jump a{{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:1px solid var(--border-color);border-radius:999px;color:var(--text-color);text-decoration:none;font-size:.88em;font-weight:500}}
-.course .jump a:hover{{border-color:var(--highlight-line);background:var(--highlight);color:var(--link-color)}}
-.course section{{scroll-margin-top:20px}}
-.course ol.outcomes{{counter-reset:o;list-style:none;margin:0;padding:0;display:grid;gap:10px}}
-.course ol.outcomes li{{counter-increment:o;background:var(--bg-light);border:1px solid var(--border-color);border-radius:10px;padding:13px 16px 13px 54px;position:relative;margin:0}}
-.course ol.outcomes li::before{{content:counter(o);position:absolute;left:15px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--accent-color);color:var(--accent-ink);font:700 13px/26px Montserrat,sans-serif;text-align:center}}
-.course .two{{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}
-.course .card{{background:var(--bg-light);border:1px solid var(--border-color);border-radius:12px;padding:18px 20px}}
-.course .card h3{{margin-top:0}}
-.course .card p:last-child{{margin-bottom:0}}
-.course .empty{{border:2px dashed var(--border-color);border-radius:12px;padding:30px 20px;text-align:center;color:var(--text-light)}}
-.course .books{{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}}
-.course .books .card{{display:flex;flex-direction:column;gap:5px}}
-.course .books .t{{font-weight:600;color:var(--primary-color)}}
-.course .books a.t{{color:var(--link-color)}}
-.course .books .m{{color:var(--text-light);font-size:.85em}}
-.course .books .main{{border-color:var(--highlight-line);background:var(--highlight)}}
-.course ul.slots{{list-style:none;margin:0;padding:0;border:1px solid var(--border-color);border-radius:12px;overflow:hidden;display:grid;gap:1px;background:var(--border-color)}}
-.course ul.slots li{{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:11px 16px;background:var(--bg-light);margin:0}}
-.course .notes ul.slots{{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}}
-.course .wk{{font:700 .85em Montserrat,sans-serif;color:var(--link-color);min-width:60px}}
-.course .nt{{flex:1 1 150px;color:var(--primary-color)}}
-.course .soon{{font-size:.8em;color:var(--text-light);border:1px solid var(--border-color);border-radius:999px;padding:2px 10px}}
-.course dl.pol{{display:grid;gap:10px;margin:0}}
-.course dl.pol div{{background:var(--bg-light);border:1px solid var(--border-color);border-radius:10px;padding:14px 18px}}
-.course dl.pol dt{{font:700 1em Montserrat,sans-serif;color:var(--primary-color);margin-bottom:3px}}
-.course dl.pol dd{{margin:0}}
-@media(max-width:1100px){{.course .hero .eq{{display:none}}}}
-html.paper .course .hero .eq{{display:none}}
+main .facts{{margin-top:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1px;background:var(--border-color);border:1px solid var(--border-color);border-radius:12px;overflow:hidden;margin:26px 0 22px}}
+main .facts div{{background:var(--panel2);padding:12px 14px}}
+main .facts dt{{font-size:.8em;color:var(--text-light)}}
+main .facts dd{{margin:0;font-weight:500;color:var(--primary-color)}}
+main .jump{{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}}
+main .jump a{{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:1px solid var(--border-color);border-radius:999px;color:var(--text-color);text-decoration:none;font-size:.88em;font-weight:500}}
+main .jump a:hover{{border-color:var(--highlight-line);background:var(--highlight);color:var(--link-color)}}
+main ol.outcomes{{counter-reset:o;list-style:none;margin:0;padding:0;display:grid;gap:10px}}
+main ol.outcomes li{{counter-increment:o;background:var(--bg-light);border:1px solid var(--border-color);border-radius:10px;padding:13px 16px 13px 54px;position:relative;margin:0}}
+main ol.outcomes li::before{{content:counter(o);position:absolute;left:15px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--accent-color);color:var(--accent-ink);font:700 13px/26px Montserrat,sans-serif;text-align:center}}
+main .two{{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}
+main .card{{background:var(--bg-light);border:1px solid var(--border-color);border-radius:12px;padding:18px 20px}}
+main .card h3{{margin-top:0}}
+main .card p:last-child{{margin-bottom:0}}
+main .empty{{border:2px dashed var(--border-color);border-radius:12px;padding:30px 20px;text-align:center;color:var(--text-light)}}
+main .books{{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}}
+main .books .card{{display:flex;flex-direction:column;gap:5px}}
+main .books .t{{font-weight:600;color:var(--primary-color)}}
+main .books a.t{{color:var(--link-color)}}
+main .books .m{{color:var(--text-light);font-size:.85em}}
+main .books .main{{border-color:var(--highlight-line);background:var(--highlight)}}
+main ul.slots{{list-style:none;margin:0;padding:0;border:1px solid var(--border-color);border-radius:12px;overflow:hidden;display:grid;gap:1px;background:var(--border-color)}}
+main ul.slots li{{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:11px 16px;background:var(--bg-light);margin:0}}
+main ul.slots.notes{{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}}
+main .wk{{font:700 .85em Montserrat,sans-serif;color:var(--link-color);min-width:60px}}
+main .nt{{flex:1 1 150px;color:var(--primary-color)}}
+main .soon{{font-size:.8em;color:var(--text-light);border:1px solid var(--border-color);border-radius:999px;padding:2px 10px}}
+main dl.pol{{display:grid;gap:10px;margin:0}}
+main dl.pol div{{background:var(--bg-light);border:1px solid var(--border-color);border-radius:10px;padding:14px 18px}}
+main dl.pol dt{{font:700 1em Montserrat,sans-serif;color:var(--primary-color);margin-bottom:3px}}
+main dl.pol dd{{margin:0}}
 </style>
-
-<div class="course">
-<p class="crumb"><a href="{{{{ '/teaching/' | relative_url }}}}">Teaching</a> › Mathematics for Artificial Intelligence</p>
-
-<div class="hero">
-<div class="eq" aria-hidden="true">∇<b>L</b>(θ)<br>p(x|<b>z</b>)</div>
-<p class="code">ECE 4390 / 5390 / 6390 · Spring 2027</p>
-<h1>Mathematics for Artificial Intelligence</h1>
-<p class="lead">In this course, you will learn to read and write the mathematics that AI is built from, across classical machine learning, deep learning, reinforcement learning, world models and language models. By the end, you should be able to open a paper, look at an equation and read it as a sentence, and to take something you observed with your own eyes and write it as an equation a computer can learn from.</p>
-</div>
 
 <dl class="facts">{"".join(f'<div><dt>{e(k)}</dt><dd>{v if "<a " in v else e(v)}</dd></div>' for k, v in facts)}</dl>
 
 <nav class="jump" aria-label="Course sections">{"".join(f'<a href="#{i}">{e(n)}</a>' for i, n in sections)}</nav>
 
-<section id="outcomes">
-<h2>Learning outcomes</h2>
+<h2 id="outcomes">Learning outcomes</h2>
 <p>When you finish this course, you will be able to:</p>
 <ol class="outcomes">{"".join(f"<li>{e(o)}</li>" for o in outcomes)}</ol>
-</section>
 
-<section id="prereq">
-<h2>Prerequisites</h2>
+<h2 id="prereq">Prerequisites</h2>
 <div class="two">
 <div class="card"><h3>What you need</h3><p>Calculus II and one programming course in any language. Linear algebra helps, but we build it from the beginning. You will also need a laptop that runs Python 3 with NumPy, Matplotlib and PyTorch. Google Colab works if your laptop is old or has no GPU.</p></div>
 <div class="card"><h3>Who the course is for</h3><p>ECE 4390 is for upper-level undergraduates, and ECE 5390 and 6390 are for graduate students. The course counts toward your degree as an ECE elective. Students from computer science and the physical sciences are welcome.</p></div>
 </div>
-</section>
 
-<section id="syllabus">
-<h2>Syllabus</h2>
+<h2 id="syllabus">Syllabus</h2>
 <div class="empty">The week-by-week syllabus will be posted here before the first class.</div>
-</section>
 
-<section id="books">
-<h2>Reference books</h2>
+<h2 id="books">Reference books</h2>
 <p>You do not need to buy a textbook. Our readings come from draft chapters of my book. The other books are references, and all of them except Strang's are free to read online.</p>
 <div class="books">{"".join(f'<div class="card{" main" if i == 0 else ""}">' + (f'<a class="t" href="{u}">{e(t)}</a>' if u else f'<span class="t">{e(t)}</span>') + f'<span class="m">{e(m)}</span><span>{e(d)}</span></div>' for i, (t, m, d, u) in enumerate(books))}</div>
-</section>
 
-<section id="notes" class="notes">
-<h2>Class notes</h2>
+<h2 id="notes">Class notes</h2>
 <p>Notes for each week go up after the week's classes.</p>
-<ul class="slots">{notes_rows}</ul>
-</section>
+<ul class="slots notes">{notes_rows}</ul>
 
-<section id="homework">
-<h2>Homework</h2>
+<h2 id="homework">Homework</h2>
 <p>There are five homework assignments. Solutions go up after each due date.</p>
 <ul class="slots">{hw_rows}</ul>
-</section>
 
-<section id="midterm">
-<h2>Midterm</h2>
+<h2 id="midterm">Midterm</h2>
 <p>The midterm is open notes. Bring your notes printed on paper.</p>
 <ul class="slots">
 <li><span class="wk">Exam</span><span class="nt">Midterm exam</span>{soon("Date announced in class")}</li>
 <li><span class="wk">Key</span><span class="nt">Midterm solutions</span>{soon("Posted after grading")}</li>
 </ul>
-</section>
 
-<section id="final">
-<h2>Final project</h2>
+<h2 id="final">Final project</h2>
 <p>The course ends with a final project and an oral final exam that includes a presentation of your project.</p>
 <ul class="slots">
 <li><span class="wk">Brief</span><span class="nt">Project description and topics</span>{soon()}</li>
 <li><span class="wk">Dates</span><span class="nt">Proposal, presentation and report deadlines</span>{soon()}</li>
 <li><span class="wk">Oral</span><span class="nt">Oral final exam and presentation schedule</span>{soon()}</li>
 </ul>
-</section>
 
-<section id="policies">
-<h2>Course policies</h2>
+<h2 id="policies">Course policies</h2>
 <dl class="pol">{"".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in policies)}</dl>
-</section>
-</div>
 '''
 OUT.write_text(page)
 print("wrote", OUT)

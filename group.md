@@ -2,13 +2,14 @@
 layout: default
 title: Group
 permalink: /group/
+kicker: "Group"
+heading: "CICI Lab"
+lead: "I lead the CICI Lab (Computational Intelligence for Collective Impact) in the Department of Electrical and Computer Engineering at The University of Texas at El Paso. The lab works in three areas: sustainable and responsible AI, planetary health such as the health of the oceans, and human technology such as imaging."
 ---
 
-## CICI Lab
+Our methods come from computational imaging, Bayesian machine learning, and applied mathematics. The lab's own site lists our projects, members, and collaborators: [CICI Lab]({{ site.lab_url | relative_url }}).
 
-I lead the CICI Lab (Computational Intelligence for Collective Impact) in the Department of Electrical and Computer Engineering at The University of Texas at El Paso. The lab works in three areas: sustainable and responsible AI, planetary health such as the health of the oceans, and human technology such as imaging. Our methods come from computational imaging, Bayesian machine learning, and applied mathematics. The lab's own site lists our projects, members, and collaborators: [CICI Lab]({{ site.lab_url | relative_url }}).
-
-### Mentoring History
+## Mentoring history
 
 <ul class="mentee-list">
   <li class="mentee-item">
@@ -50,15 +51,15 @@ I lead the CICI Lab (Computational Intelligence for Collective Impact) in the De
 
 ---
 
-## Join My Group
+## Join my group
 
 I am recruiting two PhD students to start in 2027, as well as junior and senior undergraduates at UTEP.
 
-### What I Look For
+### What I look for
 
 I look for students with strong mathematics who can also turn an idea into working, documented code. I also value clear technical writing, curiosity about how the mathematics meets real data, and a habit of helping labmates.
 
-### Research Areas
+### Research areas
 
 Current and planned research projects include:
 
@@ -69,7 +70,7 @@ Current and planned research projects include:
 - **AI for Everyone**: small models that learn where the data lives and run on devices people already own
 - **Privacy-Preserving ML**: secure transforms, federated and edge learning
 
-### How to Apply
+### How to apply
 
 If you are interested in joining the CICI Lab, please email me at **ssreehari [at] utep [dot] edu** with:
 

@@ -2,11 +2,10 @@
 layout: default
 title: Resources
 permalink: /resources/
+kicker: "Resources"
+heading: "Resources"
+lead: "Templates and materials from my lab that others are welcome to use. If you use one and find a problem, email me at ssreehari [at] utep [dot] edu."
 ---
-
-## Resources
-
-Templates and materials from my lab that others are welcome to use. If you use one and find a problem, email me at ssreehari [at] utep [dot] edu.
 
 Talks I recommend, on whales, conservation, and the risks of AI, and learning resources sorted by topic are on the [CICI Lab resources page]({{ site.lab_url | relative_url }}resources.html).
 

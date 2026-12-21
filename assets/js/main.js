@@ -1,19 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
   const html = document.documentElement;
 
-  // Charcoal and light backgrounds. Charcoal is the default; the choice is remembered.
-  const toggle = document.getElementById('theme-toggle');
-  const setIcon = theme => {
-    toggle.querySelector('i').className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-  };
-  setIcon(html.getAttribute('data-theme') || 'dark');
-  toggle.addEventListener('click', function () {
-    const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    html.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    setIcon(next);
-  });
-
   // Ask before printing. If the visitor still wants paper, show the white print version first.
   const dlg = document.getElementById('print-ask');
   const no = document.getElementById('print-no');

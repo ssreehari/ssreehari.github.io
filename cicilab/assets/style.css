@@ -1,10 +1,10 @@
 /* CICI Lab site. Charcoal on screen, white on paper.
    On charcoal, light Greek blue (#D7E6F7) is the main color and Greek blue (#0D5EAF) the accent.
-   On paper the roles swap. The logo's big i-dots use the main color. */
+   On paper the roles swap. The logo's big i-dots are Greek blue everywhere. Only these two blues are used. */
 :root{
   --bg:#1C1D20; --panel:#26282B; --panel2:#2E3034; --line:#3A3D42;
   --ink:#F2F1EE; --muted:#A9ACB1; --accent:#D7E6F7; --accent-ink:#1C1D20; --accent2:#0D5EAF;
-  --logo-ink:#F2F1EE;
+  --logo-ink:#F2F1EE; --logo-dot:#0D5EAF;
   color-scheme:dark;
 }
 *{box-sizing:border-box;min-width:0}
@@ -97,7 +97,6 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
 
 /* paper view: what a printed page looks like, shown on screen first */
 html.paper{--bg:#FFFFFF;--panel:#FFFFFF;--panel2:#FFFFFF;--line:#D4D4D4;--ink:#1A1A1A;--muted:#555;--accent:#0D5EAF;--accent-ink:#FFFFFF;--accent2:#D7E6F7;--logo-ink:#26282B;color-scheme:light}
-html.paper .logo-svg [style*="--accent"]{fill:#0D5EAF!important}
 html.paper .hero .stripes{display:none}
 html.paper .top{position:static;background:#fff}
 html.paper .nav,html.paper footer .print-it{display:none}
@@ -120,3 +119,4 @@ html.paper .hero p.lead{color:#1A1A1A}
 main li::marker{color:var(--accent2)}
 .tag.soft{border-color:var(--accent2)}
 
+.topics.qs{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}

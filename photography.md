@@ -3,11 +3,11 @@ layout: default
 title: Photography
 permalink: /photography/
 sitemap: false
+kicker: "Photography"
+heading: "Photography"
+lead: "Beyond research and teaching, I enjoy photography. A gallery is coming soon."
 ---
 
-## Photography
-
-Beyond research and teaching, I enjoy photography. A gallery is coming soon.
 
 <!--
 To add photos: save them in assets/images/photography/, then add one block per photo

@@ -2,11 +2,12 @@
 layout: default
 title: Publications
 permalink: /publications/
+kicker: "Publications"
+heading: "Select publications"
+lead: "Journal articles, conference papers, books in preparation, patents and theses. Citation counts are on <a href=\"https://scholar.google.com/citations?view_op=search_authors&mauthors=Suhas+Sreehari\">Google Scholar</a>."
 ---
 
-## Select Publications
-
-### Journal Articles
+## Journal articles
 
 1. **Buzzard, G.T., Chan, S.H., Sreehari, S., and Bouman, C.A.** (2018). "Plug-and-play unplugged: Optimization-free reconstruction using consensus equilibrium." *SIAM Journal on Imaging Sciences*, 11(3), 2001-2020. [arXiv:1705.08983](https://arxiv.org/pdf/1705.08983.pdf)  
    *Led to $1.2M NSF grant (Award #1763896)*
@@ -19,7 +20,7 @@ permalink: /publications/
 
 4. **Sreehari, S., Wu, H., and Ahmadi, M.** (2012). "Application of new classes of Mersenne primes for fast modular reduction for large-integer multiplication." *International Journal of Cyber-Security and Digital Forensics*, 1(1), 15-19.
 
-### Conference Proceedings
+## Conference proceedings
 
 1. **Sreehari, S., Ramuhalli, P., and Liu, F.** (2025). "Differential Geometric View of Information Flow in Neural Nets." *IS&T Electronic Imaging (Computational Imaging)*.
 
@@ -42,13 +43,13 @@ permalink: /publications/
 
 10. **Sreehari, S., Wu, H., and Ahmadi, M.** (2012). "Fast modular reduction for large-integer multiplication for cryptosystem application." *Second International Conference on Digital Information and Communication Technology and its Applications (DICTAP)*, pp. 226-229.
 
-### Books in Preparation
+## Books in preparation
 
 **Sreehari, S.** (Expected 2027). *Mathematical Fluency*.
 
 **Sreehari, S.** (Expected 2027). *A Computational Imaging Anthology*.
 
-### Patents
+## Patents
 
 1. **High frame-rate multichannel beam-scanning microscopy** (US Patent US10409047B2, 2019)
 
@@ -57,7 +58,7 @@ permalink: /publications/
 
 3. **Network Based Features for Financial Crime Detection** (US Provisional Patent, 2019)
 
-### Theses
+## Theses
 
 1. **Sreehari, S.** (2017). "Advanced Prior Modeling for Nano-scale Imaging." PhD dissertation, Purdue University. [Purdue e-Pubs](https://docs.lib.purdue.edu/open_access_dissertations/1362/)
 

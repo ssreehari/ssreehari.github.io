@@ -115,16 +115,23 @@ news = [
 about = hero(
     "The University of Texas at El Paso · Electrical and Computer Engineering",
     "Computational Intelligence for Collective Impact",
-    "In the CICI Lab, we develop computational methods that combine many imperfect sources of information into estimates and decisions. "
-    "We apply them to the energy and water cost of AI, to the health of the ocean, and to imaging and medicine.")
+    "In the CICI Lab, we develop computational methods for small and efficient AI, for the health of the ocean, for imaging and medicine, "
+    "and for understanding how the economy changes after generative AI.")
 about += band('<h2>Three areas of work</h2><div class="grid">' + "".join(
     f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in pillars) + "</div>")
-about += band('<h2>Our research question</h2>'
-              '<p class="question">We study when <em>many weak and varied sources of evidence</em> do better than one strong source, '
-              'and how to tell when the combined estimate can be trusted.</p>'
-              '<p style="margin-top:18px">A satellite image, a whale tag and a hospital record each hold part of the information about a problem. '
-              'Most of our projects ask how to combine such partial records without moving all the data to one place, and how to report the uncertainty of the combined estimate. '
-              'The <a href="research.html">research page</a> describes each project.</p>', alt=True)
+questions = [
+    ("Combining imperfect evidence",
+     "When many weak and varied sources of evidence, such as satellite images, animal tags, sensors and patient records, give a better estimate than one strong source, and how far the combined estimate can be trusted. We study how to combine such records without moving all the data to one place."),
+    ("Separating reasoning from knowledge",
+     "How to keep a model's reasoning apart from the facts it has memorized, so that a small model can reason well within a field and retrieve facts only when a question needs them."),
+    ("Training small language models",
+     "How to train small language models that run on phones and laptops, use far less energy and water than models in data centers, and still solve hard reasoning problems."),
+    ("The economy after generative AI",
+     "The state an economy settles into after generative AI and the changes that follow it, such as new technologies, new ways of working, regulation and government action."),
+]
+about += band('<h2>Our research questions</h2>'
+              '<p>We work on several questions at once. Each project on the <a href="research.html">research page</a> addresses one or more of them.</p>'
+              '<ul class="topics qs">' + "".join(f"<li><b>{e(t)}</b>{e(d)}</li>" for t, d in questions) + '</ul>', alt=True)
 about += band('<h2>Recent</h2><ul class="clean">' + "".join(
     f'<li><span class="year">{e(d)}</span>{t if "<a " in t else e(t)}</li>' for d, t in news) + "</ul>")
 about += band('<h2>Join the lab</h2>'
@@ -207,8 +214,8 @@ def pubs(items):
     return "".join(out)
 
 research = hero("Research", "Projects and publications",
-                "Our projects combine many weak and varied sources of evidence into a single estimate. "
-                "In each one, we ask when the combination does better than one strong source, and how much the combined estimate can be trusted.")
+                "Our projects range from small reasoning models and AI agents to ocean sensing, imaging, cancer treatment "
+                "and the economics of generative AI.")
 research += band("<h2>Projects</h2><p>Please write to us for details on any project.</p>" + proj_html)
 research += band('<h2>Foundations</h2>'
                  '<p>Much of our imaging work builds on Plug-and-Play (PnP) Priors, which Prof. Sreehari developed during his PhD at Purdue. '

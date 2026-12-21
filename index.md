@@ -2,15 +2,11 @@
 layout: default
 title: Home
 permalink: /
+kicker: "Electrical and Computer Engineering · The University of Texas at El Paso"
+heading: "Suhas Sreehari, PhD"
+lead: "Assistant Professor of Electrical and Computer Engineering<br>CICI Lab: Computational Intelligence for <em>Collective</em> Impact"
+photo: true
 ---
-
-# Suhas Sreehari, PhD
-
-<p class="subtitle">
-  Assistant Professor, Electrical and Computer Engineering<br>
-  CICI Lab: Computational Intelligence for Collective Impact<br>
-  The University of Texas at El Paso
-</p>
 
 ## About
 
@@ -29,7 +25,7 @@ I developed the **Plug-and-Play Priors** framework, which more than 100 research
   <p><strong>Prospective students:</strong> I am recruiting two PhD students to start in 2027, as well as junior and senior undergraduates at UTEP. See the <a href="{{ '/group/' | relative_url }}">Group</a> page for how to apply, and the <a href="{{ site.lab_url | relative_url }}">CICI Lab site</a> for our current projects.</p>
 </div>
 
-## Recent Highlights
+## Recent highlights
 
 - **2027**: Teaching [Mathematics for Artificial Intelligence]({{ '/teaching/math-for-ai/' | relative_url }}) at UTEP in the spring semester
 - **2026**: Joined UTEP Electrical and Computer Engineering and founded the CICI Lab

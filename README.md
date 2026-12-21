@@ -2,7 +2,7 @@
 
 ## Theme and layout (December 2026)
 
-- The site is charcoal with two Greek blues. On charcoal, light Greek blue (#D7E6F7) is the main color and Greek blue (#0D5EAF) the accent; on the white variant (sun/moon button) the roles swap. The CICI Lab logo follows the same rule for its two big i-dots. All colors are at the top of `assets/css/main.css`.
+- The site uses the same theme and page structure as the CICI Lab site: a top bar, a header band with slanted lines on every page, and alternating bands for sections (each `##` heading in a page starts a new band). On charcoal, light Greek blue (#D7E6F7) is the main color and Greek blue (#0D5EAF) the accent; on paper the roles swap. Each page's header band comes from `kicker`, `heading` and `lead` in its front matter. All colors are at the top of `assets/css/main.css`.
 - Printing asks first ("Do you really want to print this page?") and then shows a white print version.
 - The CICI Lab site lives in `cicilab/` and is served at https://ssreehari.github.io/cicilab/. Its address is `lab_url` in `_config.yml`; if the lab site moves, change that one line. To edit the lab site, edit `cicilab/build.py` and run `python3 build.py` inside `cicilab/`.
 - The Mathematics for AI course page is `teaching/math-for-ai/index.html`, served at https://ssreehari.github.io/teaching/math-for-ai/. Its text lives in `teaching/math-for-ai/build.py`; run `python3 build.py` in that folder after editing. The Teaching tab stays highlighted on course pages.

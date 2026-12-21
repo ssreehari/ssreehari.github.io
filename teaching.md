@@ -2,15 +2,12 @@
 layout: default
 title: Teaching
 permalink: /teaching/
+kicker: "Teaching"
+heading: "Teaching"
+lead: "I teach mathematics through stories and examples first, and bring in the formal definitions once students have a feel for the idea. In my courses, students tie each concept to an application, write code alongside the theory, try ideas on real data, and build fluency through worked examples that grow harder step by step."
 ---
 
-## Teaching Philosophy
-
-I teach mathematics through stories and examples first, and bring in the formal definitions once students have a feel for the idea. In my courses, students tie each concept to an application, write code alongside the theory, try ideas on real data, and build fluency through worked examples that grow harder step by step.
-
----
-
-## Current Courses
+## Current courses
 
 ### The University of Texas at El Paso
 
@@ -26,7 +23,7 @@ I am also developing a new graduate course in Computational Imaging.
 
 ---
 
-## Previous Teaching
+## Previous teaching
 
 ### Wells Fargo (Corporate Education, 2020)
 
@@ -68,7 +65,7 @@ I am also developing a new graduate course in Computational Imaging.
 
 ---
 
-## Guest Lectures and Invited Talks
+## Guest lectures and invited talks
 
 I have given more than 15 invited talks, at places including:
 
@@ -81,7 +78,7 @@ I have given more than 15 invited talks, at places including:
 - Los Alamos National Laboratory
 - Oak Ridge National Laboratory
 
-### Recent Topics
+### Recent topics
 
 - "Are ground-up language models relevant in the age of ChatGPT?" (Toronto ML Summit, 2023)
 - "Plug and Play: A General Approach to AI & Sensor Model Fusion" (SIAM Prize Talk, 2020)
@@ -90,14 +87,14 @@ I have given more than 15 invited talks, at places including:
 
 ---
 
-## Educational Materials
+## Educational materials
 
-### Books in Progress
+### Books in progress
 
 - **A Computational Imaging Anthology** (expected 2027)
 - **Mathematical Fluency** (a textbook on mathematical foundations, expected 2027)
 
-### Open Educational Resources
+### Open educational resources
 
 I am writing open-source tutorials and code for:
 

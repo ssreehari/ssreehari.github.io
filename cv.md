@@ -2,15 +2,12 @@
 layout: default
 title: Curriculum Vitae
 permalink: /cv/
+kicker: "Curriculum vitae"
+heading: "Suhas Sreehari, PhD"
+lead: "Assistant Professor, Electrical and Computer Engineering, The University of Texas at El Paso"
+button_text: "Download the full CV (PDF)"
+button_url: "/assets/CV_Sreehari_March_2026.pdf"
 ---
-
-[Download Full CV (PDF)]({{ '/assets/CV_Sreehari_March_2026.pdf' | relative_url }})
-
-## Suhas Sreehari, PhD
-
-**Assistant Professor**  
-Electrical and Computer Engineering  
-The University of Texas at El Paso, El Paso, TX
 
 **Contact:**  
 Phone: +1 (865) 985-1885  
@@ -39,7 +36,7 @@ Visvesvaraya Technological University, India
 
 ---
 
-## Professional Experience
+## Professional experience
 
 **Assistant Professor** (2026–Present)  
 Electrical and Computer Engineering  
@@ -101,7 +98,7 @@ Purdue University, West Lafayette, IN
 
 ---
 
-## Honors and Awards
+## Honors and awards
 
 - **China-America Frontiers of Engineering**, National Academy of Engineering (2026)
 - **Distinguished Alumnus**, B.M.S. College of Engineering, India (2024)
@@ -115,7 +112,7 @@ Purdue University, West Lafayette, IN
 
 ---
 
-## Research Impact
+## Research impact
 
 - **Plug-and-Play Priors**: Used in 100+ scientific and engineering research labs worldwide
 - **Commercial Deployment**: Samsung Galaxy smartphone fingerprint sensors
@@ -125,7 +122,7 @@ Purdue University, West Lafayette, IN
 
 ---
 
-## Professional Service
+## Professional service
 
 - **Area Chair**, IEEE ICASSP Computational Imaging (2025, 2026)
 - **Elected Member**, IEEE Technical Committee on Computational Imaging (2025–)
@@ -135,7 +132,7 @@ Purdue University, West Lafayette, IN
 
 ---
 
-## Technical Expertise
+## Technical expertise
 
 **Research Areas:**  
 Generative AI, multi-modal models, Bayesian machine learning, deep learning, computational imaging, federated learning, explainable AI, optimization, inverse problems
@@ -148,7 +145,7 @@ MRI reconstruction, electron microscopy, super-resolution imaging, anomaly detec
 
 ---
 
-## Selected Publications
+## Selected publications
 
 1. Buzzard et al., "Plug-and-play unplugged: Optimization-free reconstruction using consensus equilibrium," *SIAM J. Imaging Sciences*, 2018
 

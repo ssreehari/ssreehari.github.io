@@ -3,99 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>
-    // Apply the saved theme before the page paints. Charcoal is the default.
-    try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark'); } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
-  </script>
   <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@200;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@200;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   {% seo %}
 </head>
 <body>
-  <div class="paperbar" role="region" aria-label="Print version">
-    <span>This is the print version, on a white background.</span>
-    <button class="btn" id="paper-print" type="button">Print</button>
-    <button class="btn ghost" id="paper-back" type="button">Back to the screen version</button>
-  </div>
+<div class="paperbar" role="region" aria-label="Print version">
+<span>This is the print version, on a white background.</span>
+<button class="btn" id="paper-print" type="button">Print</button>
+<button class="btn ghost" id="paper-back" type="button">Back to the screen version</button>
+</div>
 
-  <div class="wrapper">
-    <aside class="sidebar">
-      <div class="profile">
-        <a href="{{ '/' | relative_url }}"><img src="{{ '/assets/images/profile.jpg' | relative_url }}" alt="{{ site.author.name }}" class="profile-image"></a>
-        <p class="site-title">{{ site.author.name }}</p>
-        <p class="site-subtitle">{{ site.author.title }}</p>
-        <p class="site-affiliation">{{ site.author.affiliation }}</p>
-      </div>
+<header class="top"><div class="wrap">
+<a class="brand-me" href="{{ '/' | relative_url }}">
+<img src="{{ '/assets/images/profile.jpg' | relative_url }}" alt="" width="46" height="46">
+<span><b>{{ site.author.name }}</b><span class="brand-x">Electrical and Computer Engineering · UTEP</span></span>
+</a>
+{% assign nav = "About|/,Research|/research/,Publications|/publications/,Group|/group/,Teaching|/teaching/,Resources|/resources/,CV|/cv/" | split: "," %}
+<nav class="nav" aria-label="Main">
+{% for item in nav %}{% assign parts = item | split: "|" %}{% assign link = parts[1] %}{% assign active = false %}{% if page.url == link %}{% assign active = true %}{% endif %}{% if link != "/" %}{% assign prefix = page.url | slice: 0, link.size %}{% if prefix == link %}{% assign active = true %}{% endif %}{% endif %}<a href="{{ link | relative_url }}"{% if active %} aria-current="page"{% endif %}>{{ parts[0] }}</a>{% endfor %}
+<a class="lab-link" href="{{ site.lab_url | relative_url }}">CICI Lab</a>
+</nav>
+</div></header>
 
-      {% assign nav = "About|/,Research|/research/,Publications|/publications/,Group|/group/,Teaching|/teaching/,Resources|/resources/,CV|/cv/" | split: "," %}
-      <nav class="nav" aria-label="Site">
-        {% for item in nav %}
-          {% assign parts = item | split: "|" %}
-          {% assign link = parts[1] %}
-          {% assign active = false %}
-          {% if page.url == link %}{% assign active = true %}{% endif %}
-          {% if link != "/" %}
-            {% assign prefix = page.url | slice: 0, link.size %}
-            {% if prefix == link %}{% assign active = true %}{% endif %}
-          {% endif %}
-          <a href="{{ link | relative_url }}"{% if active %} class="active"{% if page.url == link %} aria-current="page"{% endif %}{% endif %}>{{ parts[0] }}</a>
-        {% endfor %}
-      </nav>
+<main>
+<section class="hero"><div class="stripes" aria-hidden="true"><svg viewBox="0 0 766 992" preserveAspectRatio="xMaxYMid slice">
+<polygon points="68,69 372,69 68,815" fill="#2F3236"></polygon>
+<polygon points="409,69 447,69 143,815 105,815" fill="#0D5EAF"></polygon>
+<polygon points="639,69 676,69 372,815 335,815" fill="#3A3D42"></polygon>
+<polygon points="696,113 696,815 409,815" fill="#2F3236"></polygon></svg></div>
+<div class="wrap">
+{% if page.photo %}<img class="hero-photo" src="{{ '/assets/images/profile.jpg' | relative_url }}" alt="{{ site.author.name }}" width="132" height="132">{% endif %}
+{% if page.kicker %}<p class="kicker">{{ page.kicker }}</p>{% endif %}
+<h1>{{ page.heading | default: page.title }}</h1>
+{% if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
+{% if page.button_url %}<p><a class="btn" href="{{ page.button_url | relative_url }}">{{ page.button_text }}</a></p>{% endif %}
+{% if page.photo %}<p class="hero-links"><a class="btn" href="{{ site.lab_url | relative_url }}">Visit the CICI Lab</a> <a class="btn ghost" href="{{ '/group/' | relative_url }}">Join the group</a></p>{% endif %}
+</div></section>
 
-      <a class="lab-card" href="{{ site.lab_url | relative_url }}" aria-label="CICI Lab: Computational Intelligence for Collective Impact">
-        <svg viewBox="0 0 3620 1110" class="logo-svg" role="img" aria-label="CICI Lab"><g style="fill:var(--logo-ink)"><rect x="0" y="122" width="762" height="60"></rect><rect x="2037" y="122" width="1583" height="60"></rect><rect x="0" y="122" width="60" height="988"></rect><rect x="3560" y="122" width="60" height="988"></rect><rect x="0" y="1050" width="3620" height="60"></rect></g><g style="fill:var(--logo-ink)" font-family="Montserrat, sans-serif" font-size="1000"><text x="170" y="920" font-weight="900">c</text><text x="775" y="920" font-weight="900">ı</text><text x="1091" y="920" font-weight="900">c</text><text x="1696" y="920" font-weight="900">ı</text><text x="2012" y="920" font-weight="200">l</text><text x="2257" y="920" font-weight="200">a</text><text x="2825" y="920" font-weight="200">b</text></g><g style="fill:var(--accent)"><circle cx="939" cy="152" r="117"></circle><circle cx="1860" cy="152" r="117"></circle></g><g style="fill:var(--logo-ink)"><circle cx="1237" cy="152" r="51"></circle><circle cx="1400" cy="152" r="51"></circle><circle cx="1562" cy="152" r="51"></circle></g></svg>
-        <span class="lab-x">Computational Intelligence<br>for <em>Collective</em> Impact</span>
-      </a>
+{% assign chunks = content | split: "<h2" %}
+{% for chunk in chunks %}{% assign t = chunk | strip %}{% if t != "" %}
+<section class="band{% cycle '', ' alt' %}"><div class="wrap prose">{% unless forloop.first %}<h2{% endunless %}{{ chunk }}</div></section>
+{% endif %}{% endfor %}
+</main>
 
-      <div class="social-links">
-        {% if site.email %}
-        <a href="mailto:{{ site.email }}" title="Email" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
-        {% endif %}
-        {% if site.google_scholar and site.google_scholar != "" %}
-        <a href="{{ site.google_scholar }}" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><i class="fa-brands fa-google-scholar"></i></a>
-        {% endif %}
-        {% if site.linkedin and site.linkedin != "" %}
-        <a href="{{ site.linkedin }}" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-        {% endif %}
-        {% if site.github_username and site.github_username != "" %}
-        <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-        {% endif %}
-        {% if site.orcid and site.orcid != "" %}
-        <a href="{{ site.orcid }}" target="_blank" rel="noopener" title="ORCID" aria-label="ORCID"><i class="fa-brands fa-orcid"></i></a>
-        {% endif %}
-      </div>
-    </aside>
+<footer><div class="wrap">
+<span>{{ site.author.name }} · Electrical and Computer Engineering · The University of Texas at El Paso · <a href="{{ site.lab_url | relative_url }}">CICI Lab</a></span>
+<span class="social">
+{% if site.email %}<a href="mailto:{{ site.email }}" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>{% endif %}
+{% if site.google_scholar and site.google_scholar != "" %}<a href="{{ site.google_scholar }}" aria-label="Google Scholar"><i class="fa-brands fa-google-scholar"></i></a>{% endif %}
+{% if site.linkedin and site.linkedin != "" %}<a href="{{ site.linkedin }}" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>{% endif %}
+{% if site.github_username and site.github_username != "" %}<a href="https://github.com/{{ site.github_username }}" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>{% endif %}
+{% if site.orcid and site.orcid != "" %}<a href="{{ site.orcid }}" aria-label="ORCID"><i class="fa-brands fa-orcid"></i></a>{% endif %}
+</span>
+<button class="btn ghost print-it" type="button">Print this page</button>
+</div></footer>
 
-    <main class="content">
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch between charcoal and light backgrounds">
-        <i class="fa-solid fa-sun"></i>
-      </button>
-
-      {{ content }}
-
-      <footer class="footer">
-        <p>&copy; {{ 'now' | date: "%Y" }} {{ site.author.name }} · <a href="{{ site.lab_url | relative_url }}">CICI Lab</a></p>
-        <button class="btn ghost print-it" type="button">Print this page</button>
-      </footer>
-    </main>
-  </div>
-
-  <div class="dlg" id="print-ask" role="dialog" aria-modal="true" aria-labelledby="print-q">
-    <div class="box">
-      <h2 id="print-q">Do you really want to print this page?</h2>
-      <p>Save paper, save the planet. This page stays up to date online, and it reads well on a phone.</p>
-      <p class="subtitle">If you still need a paper copy, the page switches to a white background first to save ink.</p>
-      <div class="row">
-        <button class="btn ghost" id="print-no" type="button">Keep it on screen</button>
-        <button class="btn" id="print-yes" type="button">Show the print version</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+<div class="dlg" id="print-ask" role="dialog" aria-modal="true" aria-labelledby="print-q">
+<div class="box">
+<h2 id="print-q">Do you really want to print this page?</h2>
+<p>Save paper, save the planet. This page stays up to date online, and it reads well on a phone.</p>
+<p class="muted">If you still need a paper copy, the page switches to a white background first to save ink.</p>
+<div class="row">
+<button class="btn ghost" id="print-no" type="button">Keep it on screen</button>
+<button class="btn" id="print-yes" type="button">Show the print version</button>
+</div>
+</div>
+</div>
+<script src="{{ '/assets/js/main.js' | relative_url }}"></script>
 </body>
 </html>
