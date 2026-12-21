@@ -54,3 +54,24 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+
+// Dark or light background, and people or dog colors. Both choices are remembered.
+{
+  const d = document.documentElement;
+  const labels = {
+    theme: v => v === 'light' ? 'Switch to dark mode' : 'Switch to light mode',
+    palette: v => v === 'dog' ? 'Switch to people view, with the red accent' : 'Switch to dog view, in colors a dog can see',
+  };
+  const other = { theme: { dark: 'light', light: 'dark' }, palette: { people: 'dog', dog: 'people' } };
+  const sync = () => document.querySelectorAll('[data-toggle]').forEach(b => {
+    const k = b.dataset.toggle, v = d.getAttribute('data-' + k);
+    b.setAttribute('aria-label', labels[k](v)); b.title = labels[k](v);
+  });
+  document.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.toggle, v = other[k][d.getAttribute('data-' + k)] || Object.keys(other[k])[1];
+    d.setAttribute('data-' + k, v);
+    try { localStorage.setItem('cici-' + k, v); } catch (e) {}
+    sync();
+  }));
+  sync();
+}

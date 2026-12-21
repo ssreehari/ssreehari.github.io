@@ -11,23 +11,25 @@ PAGES = [("index.html", "About"), ("research.html", "Research"), ("members.html"
          ("teaching.html", "Teaching"), ("resources.html", "Resources"), ("contact.html", "Contact")]
 
 e = html.escape
+import time
+VER = time.strftime("%Y%m%d%H%M")  # changes on every build, so browsers fetch the new stylesheet
 
-STRIPES = '''<div class="stripes" aria-hidden="true"><svg viewBox="0 0 766 992" preserveAspectRatio="xMaxYMid slice">
-<polygon points="68,69 372,69 68,815" fill="#2F3236"></polygon>
-<polygon points="409,69 447,69 143,815 105,815" fill="#0D5EAF"></polygon>
-<polygon points="639,69 676,69 372,815 335,815" fill="#3A3D42"></polygon>
-<polygon points="696,113 696,815 409,815" fill="#2F3236"></polygon></svg></div>'''
+STRIPES = '''<div class="stripes" aria-hidden="true" style="position:absolute;top:0;right:0;bottom:0;width:min(46%,560px);overflow:hidden"><svg viewBox="0 0 766 992" preserveAspectRatio="xMaxYMid slice" width="100%" height="100%">
+<polygon points="68,69 372,69 68,815" style="fill:var(--stripe-a)"></polygon>
+<polygon points="409,69 447,69 143,815 105,815" style="fill:var(--accent2)"></polygon>
+<polygon points="639,69 676,69 372,815 335,815" style="fill:var(--stripe-b)"></polygon>
+<polygon points="696,113 696,815 409,815" style="fill:var(--stripe-a)"></polygon></svg></div>'''
 
 def page(fname, title, desc, body):
     nav = "".join(f'<a href="{f}"{" aria-current=page" if f == fname else ""}>{n}</a>' for f, n in PAGES)
     full = "CICI Lab" if fname == "index.html" else f"{title} · CICI Lab"
     return f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-palette="people">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full)}</title>
-<meta name="claude:search" content="The CICI Lab website: a research group page with about, research, members, teaching, resources and contact pages, in charcoal with Greek blue accents. Visitors read about projects, publications and courses, and find talks and learning material.">
+<meta name="claude:search" content="The CICI Lab website: a research group page with about, research, members, teaching, resources and contact pages, in charcoal with light Greek blue and CICI red, plus a light mode and a dog view in Greek blue. Visitors read about projects, publications and courses, and find talks and learning material.">
 <meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(full)}">
 <meta property="og:description" content="{e(desc)}">
@@ -35,8 +37,9 @@ def page(fname, title, desc, body):
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@200;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:ital,wght@0,200;0,600;0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
+<script>try{{var d=document.documentElement,t=localStorage.getItem('cici-theme'),p=localStorage.getItem('cici-palette');if(t)d.setAttribute('data-theme',t);if(p)d.setAttribute('data-palette',p)}}catch(e){{}}</script>
+<link rel="stylesheet" href="assets/style.css?v={VER}">
 </head>
 <body>
 <div class="paperbar" role="region" aria-label="Print version">
@@ -47,6 +50,10 @@ def page(fname, title, desc, body):
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html" aria-label="CICI Lab, Computational Intelligence for Collective Impact, home">{LOGO}<span class="brand-x" aria-hidden="true">Computational Intelligence<br>for <em>Collective</em> Impact</span></a>
 <nav class="nav" aria-label="Main">{nav}</nav>
+<div class="modes">
+<button class="mode-btn" type="button" data-toggle="theme" aria-label="Switch to light mode" title="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-moon"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></g><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
+<button class="mode-btn" type="button" data-toggle="palette" aria-label="Switch to dog view, in colors a dog can see" title="Switch to dog view, in colors a dog can see"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-person"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4.1 3.4-7.5 7.5-7.5s7.5 3.4 7.5 7.5"/></g><g class="i-paw"><ellipse cx="12" cy="16.2" rx="4.6" ry="3.8"/><circle cx="5.6" cy="10.4" r="2"/><circle cx="9.6" cy="6.2" r="2"/><circle cx="14.4" cy="6.2" r="2"/><circle cx="18.4" cy="10.4" r="2"/></g></svg></button>
+</div>
 </div></header>
 <main>
 {body}
@@ -66,13 +73,13 @@ def page(fname, title, desc, body):
 </div>
 </div>
 </div>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v={VER}"></script>
 </body>
 </html>
 '''
 
 def hero(kicker, h1, lead, stripes=True):
-    return f'''<section class="hero">{STRIPES if stripes else ""}<div class="wrap">
+    return f'''<section class="hero" style="position:relative;overflow:hidden">{STRIPES if stripes else ""}<div class="wrap">
 <p class="kicker">{kicker}</p>
 <h1>{h1}</h1>
 <p class="lead">{lead}</p>
@@ -114,9 +121,11 @@ news = [
 ]
 about = hero(
     "The University of Texas at El Paso · Electrical and Computer Engineering",
-    "Computational Intelligence for Collective Impact",
-    "In the CICI Lab, we develop computational methods for small and efficient AI, for the health of the ocean, for imaging and medicine, "
-    "and for understanding how the economy changes after generative AI.")
+    "Computational Intelligence for <em>Collective</em> Impact",
+    "At the CICI Lab, we develop computational methods for sustainable and responsible AI, for planetary health, "
+    "and for human technology such as imaging and medicine. "
+    "Our work ranges from small language models that run on everyday devices to multi-modal sensor fusion algorithms "
+    "and inference for ocean and marine life health monitoring, cancer treatment and the economics of generative AI.")
 about += band('<h2>Three areas of work</h2><div class="grid">' + "".join(
     f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in pillars) + "</div>")
 questions = [
