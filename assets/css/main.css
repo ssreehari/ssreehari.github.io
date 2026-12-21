@@ -1,10 +1,12 @@
-/* ssreehari.github.io, in the CICI Lab theme. Charcoal by default, with a light mode and a dog view. White on paper.
-   Main color: light Greek blue (#D7E6F7) on charcoal and Greek blue (#0D5EAF) on paper.
-   Accent: CICI red (#CF2A3A) for the header stripe, bullets, the logo's i-dots and small rules.
-   In dog view the accent is Greek blue (#0D5EAF), since dogs see red poorly. */
+/* ssreehari.github.io, in the CICI Lab theme. Light mode by default, with a charcoal (dark) mode and a dog view. White on paper.
+   People view (default): CICI red (#CF2A3A) for buttons, the menu underline, tags, the header stripe,
+   bullets and the logo's i-dots. On charcoal, links are off-white with a red underline; on white they are red.
+   Dog view: dogs see blue well and red poorly, so the red becomes the two Greek blues:
+   light Greek blue (#D7E6F7) as the main color on charcoal, Greek blue (#0D5EAF) for accents and on white. */
 :root{
   --bg:#1C1D20; --panel:#26282B; --panel2:#2E3034; --line:#3A3D42;
-  --ink:#F2F1EE; --muted:#A9ACB1; --accent:#D7E6F7; --accent-ink:#1C1D20; --accent2:#CF2A3A;
+  --ink:#F2F1EE; --muted:#A9ACB1; --accent:#CF2A3A; --accent-ink:#FFFFFF; --accent2:#CF2A3A;
+  --link:#F2F1EE; --link-line:#CF2A3A; --link-hover:#CF2A3A;
   --logo-ink:#F2F1EE; --logo-dot:var(--accent2);
   --topbg:rgba(28,29,32,.94); --lead:#DADBD8; --stripe-a:#2F3236; --stripe-b:#3A3D42;
   color-scheme:dark;
@@ -12,8 +14,8 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--accent);text-underline-offset:3px}
-a:hover{color:var(--ink)}
+a{color:var(--link);text-decoration-color:var(--link-line);text-underline-offset:3px}
+a:hover{color:var(--link-hover)}
 h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.1;margin:0 0 .5em}
 h1{font-size:clamp(32px,5vw,50px);font-weight:800;letter-spacing:-.01em}
 h2{font-size:clamp(24px,3.2vw,32px);font-weight:800}
@@ -34,7 +36,7 @@ p{margin:0 0 1em;max-width:70ch}
 .nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
 .nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
 .nav a:hover{background:var(--panel2);color:var(--ink)}
-.nav a[aria-current=page]{color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent);border-radius:0}
+.nav a[aria-current=page]{color:var(--link);box-shadow:inset 0 -3px 0 var(--accent);border-radius:0}
 @media(max-width:760px){.nav{margin-left:0;overflow-x:auto;flex-wrap:nowrap;width:100%;padding-bottom:6px}.nav a{flex:none}}
 
 /* hero */
@@ -98,7 +100,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
 .paperbar{display:none}
 
 /* paper view: what a printed page looks like, shown on screen first */
-html.paper[data-theme]{--topbg:#FFFFFF;--lead:#1A1A1A;--bg:#FFFFFF;--panel:#FFFFFF;--panel2:#FFFFFF;--line:#D4D4D4;--ink:#1A1A1A;--muted:#555;--accent:#0D5EAF;--accent-ink:#FFFFFF;--accent2:#CF2A3A;--logo-ink:#26282B;color-scheme:light}
+html.paper[data-theme]{--topbg:#FFFFFF;--lead:#1A1A1A;--bg:#FFFFFF;--panel:#FFFFFF;--panel2:#FFFFFF;--line:#D4D4D4;--ink:#1A1A1A;--muted:#555;--accent:#CF2A3A;--accent-ink:#FFFFFF;--accent2:#CF2A3A;--link:#CF2A3A;--link-line:#CF2A3A;--link-hover:#1A1A1A;--logo-ink:#26282B;color-scheme:light}
 html.paper .hero .stripes{display:none}
 html.paper .top{position:static;background:#fff}
 html.paper .nav,html.paper footer .print-it{display:none}
@@ -107,7 +109,7 @@ html.paper .paperbar .btn.ghost{color:#F2F1EE}
 html.paper .hero p.lead{color:#1A1A1A}
 
 @media print{
-  :root,html.paper,html[data-theme]{--bg:#FFFFFF;--panel:#FFFFFF;--panel2:#FFFFFF;--line:#CCCCCC;--ink:#000;--muted:#444;--accent:#0D5EAF;--accent-ink:#fff;--accent2:#CF2A3A;--logo-ink:#26282B}
+  :root,html.paper,html[data-theme]{--bg:#FFFFFF;--panel:#FFFFFF;--panel2:#FFFFFF;--line:#CCCCCC;--ink:#000;--muted:#444;--accent:#CF2A3A;--accent-ink:#fff;--accent2:#CF2A3A;--link:#000;--link-line:#CF2A3A;--logo-ink:#26282B}
   body{font-size:11pt;background:#fff;color:#000}
   .top{position:static;border:0}
   .nav,.paperbar,.dlg,footer .print-it,.hero .stripes{display:none!important}
@@ -127,7 +129,7 @@ main li::marker{color:var(--accent2)}
 :root{
   /* names used by the course page */
   --bg-color:var(--bg); --bg-light:var(--panel2); --border-color:var(--line); --text-light:var(--muted);
-  --primary-color:var(--ink); --text-color:var(--ink); --link-color:var(--accent); --accent-color:var(--accent);
+  --primary-color:var(--ink); --text-color:var(--ink); --link-color:var(--link); --accent-color:var(--accent);
   --rule:var(--accent2); --highlight:transparent; --highlight-line:var(--accent2);
 }
 html.paper{--highlight:transparent;--highlight-line:var(--accent2);--rule:var(--accent2)}
@@ -210,18 +212,21 @@ html.paper footer .social{display:none}
 }
 @media print{.hero-photo,.hero-links,footer .social{display:none!important}.publication-item,.contact-box{break-inside:avoid}}
 
-/* Light mode. Greek blue becomes the main color; the accent stays as the visitor chose. */
+/* Light mode: white page. The colors still follow the people or dog choice. */
 [data-theme="light"]{
   --bg:#FFFFFF; --panel:#F4F4F2; --panel2:#F8F8F6; --line:#DEDEDA;
-  --ink:#1C1D20; --muted:#5E6166; --accent:#0D5EAF; --accent-ink:#FFFFFF;
+  --ink:#1C1D20; --muted:#5E6166;
+  --link:#CF2A3A; --link-line:#CF2A3A; --link-hover:#1C1D20;
   --logo-ink:#26282B; --topbg:rgba(255,255,255,.94); --lead:#2A2B2E;
   --stripe-a:#EDEDEA; --stripe-b:#E0E0DC;
   color-scheme:light;
 }
 [data-theme="light"] .band.alt .card,[data-theme="light"] .band.alt .topics li{background:#FFFFFF}
 
-/* Dog view: dogs see blue and yellow well and red poorly, so the red accent becomes Greek blue. */
-html[data-palette="dog"]{--accent2:#0D5EAF}
+/* Dog view: the red becomes Greek blue, since dogs see red poorly. */
+html[data-palette="dog"]{--accent:#D7E6F7;--accent-ink:#1C1D20;--accent2:#0D5EAF;--link:#D7E6F7;--link-line:#D7E6F7;--link-hover:#FFFFFF}
+html[data-theme="light"][data-palette="dog"],html.paper[data-palette="dog"]{--accent:#0D5EAF;--accent-ink:#FFFFFF;--accent2:#0D5EAF;--link:#0D5EAF;--link-line:#0D5EAF;--link-hover:#1C1D20}
+@media print{html[data-palette="dog"]{--accent:#0D5EAF;--accent2:#0D5EAF;--link:#000;--link-line:#0D5EAF}}
 
 /* the two mode buttons in the top bar */
 .modes{display:flex;gap:6px;order:3;margin-left:6px}

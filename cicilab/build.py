@@ -24,7 +24,7 @@ def page(fname, title, desc, body):
     nav = "".join(f'<a href="{f}"{" aria-current=page" if f == fname else ""}>{n}</a>' for f, n in PAGES)
     full = "CICI Lab" if fname == "index.html" else f"{title} · CICI Lab"
     return f'''<!DOCTYPE html>
-<html lang="en" data-theme="dark" data-palette="people">
+<html lang="en" data-theme="light" data-palette="people">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -146,7 +146,7 @@ about += band('<h2>Recent</h2><ul class="clean">' + "".join(
 about += band('<h2>Join the lab</h2>'
               '<p>We have two open PhD positions, and we take a few junior and senior undergraduates each year through the ECE undergraduate research program. '
               'Students in the lab work toward fluency in mathematics and clear technical writing.</p>'
-              '<p><a class="btn" href="https://www.utep.edu/graduate/apply-now/apply-now.html">How to apply</a> <a class="btn ghost" href="contact.html">Contact the lab</a></p>', alt=True)
+              '<p><a class="btn" href="https://www.utep.edu/graduate/apply-now/apply-now.html">How to apply</a> <a class="btn ghost" href="contact.html">Contact the lab</a></p>', alt=True, id="join")
 
 # ---------------------------------------------------------------- Research
 projects = [

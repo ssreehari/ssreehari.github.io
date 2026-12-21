@@ -22,7 +22,7 @@ My research spans:
 I developed the **Plug-and-Play Priors** framework, which more than 100 research laboratories have adopted and which runs in Samsung Galaxy smartphone fingerprint sensors.
 
 <div class="contact-box">
-  <p><strong>Prospective students:</strong> I am recruiting two PhD students to start in 2027, as well as junior and senior undergraduates at UTEP. See the <a href="{{ '/group/' | relative_url }}">Group</a> page for how to apply, and the <a href="{{ site.lab_url | relative_url }}">CICI Lab site</a> for our current projects.</p>
+  <p><strong>Prospective students:</strong> I am recruiting two PhD students to start in 2027, as well as junior and senior undergraduates at UTEP. The <a href="{{ site.lab_url | relative_url }}#join">CICI Lab site</a> explains how to apply and lists our current projects.</p>
 </div>
 
 ## Recent highlights

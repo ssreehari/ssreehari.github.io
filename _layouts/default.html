@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-palette="people">
+<html lang="en" data-theme="light" data-palette="people">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,7 +24,7 @@
 <img src="{{ '/assets/images/profile.jpg' | relative_url }}" alt="" width="46" height="46">
 <span><b>{{ site.author.name }}</b><span class="brand-x">Electrical and Computer Engineering · UTEP</span></span>
 </a>
-{% assign nav = "About|/,Research|/research/,Publications|/publications/,Group|/group/,Teaching|/teaching/,Resources|/resources/,CV|/cv/" | split: "," %}
+{% assign nav = "About|/,Research|/research/,Publications|/publications/,Teaching|/teaching/,Resources|/resources/,CV|/cv/" | split: "," %}
 <nav class="nav" aria-label="Main">
 {% for item in nav %}{% assign parts = item | split: "|" %}{% assign link = parts[1] %}{% assign active = false %}{% if page.url == link %}{% assign active = true %}{% endif %}{% if link != "/" %}{% assign prefix = page.url | slice: 0, link.size %}{% if prefix == link %}{% assign active = true %}{% endif %}{% endif %}<a href="{{ link | relative_url }}"{% if active %} aria-current="page"{% endif %}>{{ parts[0] }}</a>{% endfor %}
 <a class="lab-link" href="{{ site.lab_url | relative_url }}">CICI Lab</a>
@@ -47,7 +47,7 @@
 <h1>{{ page.heading | default: page.title }}</h1>
 {% if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
 {% if page.button_url %}<p><a class="btn" href="{{ page.button_url | relative_url }}">{{ page.button_text }}</a></p>{% endif %}
-{% if page.photo %}<p class="hero-links"><a class="btn" href="{{ site.lab_url | relative_url }}">Visit the CICI Lab</a> <a class="btn ghost" href="{{ '/group/' | relative_url }}">Join the group</a></p>{% endif %}
+{% if page.photo %}<p class="hero-links"><a class="btn" href="{{ site.lab_url | relative_url }}">Visit the CICI Lab</a> <a class="btn ghost" href="{{ site.lab_url | relative_url }}#join">Join the lab</a></p>{% endif %}
 </div></section>
 
 {% assign chunks = content | split: "<h2" %}
