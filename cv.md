@@ -44,25 +44,30 @@ Visvesvaraya Technological University, India
 **Assistant Professor** (2026–Present)  
 Electrical and Computer Engineering  
 The University of Texas at El Paso, El Paso, TX  
-- Lead the CICI Lab (Computational Intelligence for Collective Impact)
+
+- Lead the [CICI Lab]({{ site.lab_url | relative_url }}) (Computational Intelligence for Collective Impact)
 
 **Assistant Professor** (Dec 2025–2026)  
 Data Science Institute and Biomedical Engineering  
 Medical College of Wisconsin, Milwaukee, WI  
+
 - Multimodal modeling, computational imaging, biomedical informatics
 - Member, MCW Center for Imaging Research
 
 **Chief Scientist** (Jun 2025–Apr 2026)  
 Pelagia Labs (Stealth Mode)  
+
 - Multimodal analytics, computational imaging, differential geometry for explainable AI
 
 **Assistant Professor** (Aug 2023–May 2025)  
 Electrical Engineering and Computer Science  
 The University of Tennessee, Knoxville, TN  
+
 - Joint Faculty Appointment with Oak Ridge National Laboratory
 
 **Research Staff Scientist** (Jun 2021–May 2025)  
 Oak Ridge National Laboratory, TN  
+
 - Robust latent space representations in autoencoders for biological data
 - Lead investigator on federated learning for medical image super-resolution
 - Privacy-preserving face ID algorithms using generative networks
@@ -70,6 +75,7 @@ Oak Ridge National Laboratory, TN
 
 **Assistant Vice President, Quantitative Analytics** (Oct 2019–Apr 2021)  
 Wells Fargo, San Francisco, CA  
+
 - AI/ML anomaly detection models for financial crime/fraud
 - Explainable ML techniques and surrogate models for neural networks
 - Automated ML pipeline development
@@ -82,11 +88,13 @@ Wells Fargo, San Francisco, CA
 
 **Research Intern** (May 2016–Aug 2016)  
 Siemens Healthineers, Princeton, NJ  
+
 - Multi-prior Bayesian image reconstruction for MRI scanners
-- Pushed into production in 2017 – led to two inventions
+- Deployed in production in 2017; led to two inventions
 
 **Graduate Research Assistant** (Jan 2013–Apr 2017)  
 Purdue University, West Lafayette, IN  
+
 - Developed Plug-and-Play Priors algorithm
 - Created reconstruction algorithms for super-resolution, electron tomography
 - Funded by US Air Force Research and MURI
@@ -112,8 +120,8 @@ Purdue University, West Lafayette, IN
 - **Plug-and-Play Priors**: Used in 100+ scientific and engineering research labs worldwide
 - **Commercial Deployment**: Samsung Galaxy smartphone fingerprint sensors
 - **Research Funding**: Led to $1.2M NSF grant
-- **20+ Publications**: Highly cited work in computational imaging and ML
-- **3 US Patents**: Including innovative face recognition and imaging technologies
+- **20+ Publications** in computational imaging and machine learning
+- **Patents**: one granted US patent (beam-scanning microscopy), one pending (face ID), and one provisional (financial crime detection)
 
 ---
 
@@ -144,7 +152,7 @@ MRI reconstruction, electron microscopy, super-resolution imaging, anomaly detec
 
 1. Buzzard et al., "Plug-and-play unplugged: Optimization-free reconstruction using consensus equilibrium," *SIAM J. Imaging Sciences*, 2018
 
-2. Sreehari et al., "Plug-and-play priors for bright field electron tomography," *IEEE Trans. Computational Imaging*, 2016 ⭐ Best Paper Awards
+2. Sreehari et al., "Plug-and-play priors for bright field electron tomography," *IEEE Trans. Computational Imaging*, 2016 (SIAM and IEEE best paper awards)
 
 3. Sreehari et al., "Multi-resolution data fusion for super-resolution electron microscopy," *IEEE CVPR Workshops*, 2017
 

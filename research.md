@@ -6,23 +6,23 @@ permalink: /research/
 
 ## Research Themes
 
-My research develops principled computational frameworks that bridge physics-based models, statistical inference, and machine learning.
+I build computational methods that combine physical models of how data are measured with statistical inference and machine learning. The current projects of my group are on the [CICI Lab research page]({{ site.lab_url | relative_url }}research.html).
 
 ### Plug-and-Play Priors (PnP)
 
-The Plug-and-Play Priors framework enables flexible integration of powerful denoising algorithms as Bayesian priors in inverse problems. Adopted by 100+ research laboratories worldwide and implemented in Samsung Galaxy smartphone fingerprint sensors.
+Plug-and-Play Priors lets a denoising algorithm act as the prior model in a Bayesian inverse problem, so a reconstruction can use a good denoiser without an explicit probability model for the image. More than 100 research laboratories have adopted it, and it runs in Samsung Galaxy smartphone fingerprint sensors.
 
 ### Consensus Equilibrium
 
-Multi-agent optimization framework for modular integration of disparate sources of expertise. Led to a $1.2M NSF research grant.
+Consensus Equilibrium combines several models, each an expert in one part of a problem, by finding the point at which they all agree, without requiring a single cost function. This work led to a $1.2M NSF research grant.
 
 ### Latent Space Geometry for Explainable AI
 
-Using differential geometric tools (Fisher-Rao metric) to diagnose failures in representation learning networks.
+I use differential geometry, in particular the Fisher-Rao metric, to diagnose failures in networks that learn representations.
 
 ### Privacy-Preserving Machine Learning
 
-Privacy-preserving face identification using generative neural networks. Awarded Wells Fargo Medallion for Most Innovative Patent (2020).
+Face identification that protects privacy by passing faces through secure generative transforms. This work won the Wells Fargo Medallion for Most Innovative Patent (2020).
 
 ---
 
@@ -49,8 +49,8 @@ Privacy-preserving face identification using generative neural networks. Awarded
       <div class="publication-authors"><strong>S. Sreehari</strong>, S.V. Venkatakrishnan, B. Wohlberg, G.T. Buzzard, L.F. Drummy, J.P. Simmons, C.A. Bouman</div>
       <div class="publication-venue">IEEE Transactions on Computational Imaging, 2(4), 408-423, 2016</div>
       <div class="publication-awards">
-        <span class="award-badge">🏆 SIAM Best Paper 2020</span>
-        <span class="award-badge">🏆 IEEE Young Author 2018</span>
+        <span class="award-badge">SIAM Best Paper 2020</span>
+        <span class="award-badge">IEEE Young Author 2018</span>
       </div>
       <div class="publication-links">
         <a href="https://arxiv.org/pdf/1512.07331.pdf" target="_blank">PDF</a>
@@ -87,7 +87,7 @@ Privacy-preserving face identification using generative neural networks. Awarded
       <div class="publication-authors"><strong>S. Sreehari</strong>, H. Santos-Villalobos</div>
       <div class="publication-venue">SPIE Applications of Machine Learning, 2023</div>
       <div class="publication-awards">
-        <span class="award-badge">🏆 Wells Fargo Medallion</span>
+        <span class="award-badge">Wells Fargo Medallion</span>
       </div>
       <div class="publication-links">
         <a href="https://www.spiedigitallibrary.org/conference-proceedings-of-spie/12731/127310M/Bias-mitigated-face-ID-using-secure-generative-transforms/10.1117/12.2679449.short" target="_blank">SPIE</a>
@@ -101,7 +101,7 @@ Privacy-preserving face identification using generative neural networks. Awarded
       <div class="publication-authors">A. Geiger, J.A. Newman, <strong>S. Sreehari</strong>, S.Z. Sullivan, C.A. Bouman, G.J. Simpson</div>
       <div class="publication-venue">SPIE High-Speed Biomedical Imaging and Spectroscopy, vol. 10076, 2017</div>
       <div class="publication-awards">
-        <span class="award-badge">🏆 SPIE Best Paper</span>
+        <span class="award-badge">SPIE Best Paper</span>
       </div>
       <div class="publication-links">
         <a href="https://www.spiedigitallibrary.org/conference-proceedings-of-spie/10076/100760G/Sparse-sampling-image-reconstruction-in-Lissajous-trajectory-beam-scanning-multiphoton/10.1117/12.2251030.short" target="_blank">SPIE</a>

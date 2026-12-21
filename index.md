@@ -14,9 +14,10 @@ permalink: /
 
 ## About
 
-I am an Assistant Professor of Electrical and Computer Engineering at The University of Texas at El Paso (UTEP), where I lead the CICI Lab (Computational Intelligence for Collective Impact). The lab works in three areas: sustainable and responsible AI, planetary health such as the health of the oceans, and human technology such as imaging. Before UTEP, I was an Assistant Professor in the Data Science Institute and Biomedical Engineering at the Medical College of Wisconsin. I am also the Founder and CEO of Pelagia Labs, which builds personal life management tools and work automation.
+I am an Assistant Professor of Electrical and Computer Engineering at The University of Texas at El Paso (UTEP), where I lead the [CICI Lab]({{ site.lab_url | relative_url }}) (Computational Intelligence for Collective Impact). The lab works in three areas: sustainable and responsible AI, planetary health such as the health of the oceans, and human technology such as imaging. Before UTEP, I was an Assistant Professor in the Data Science Institute and Biomedical Engineering at the Medical College of Wisconsin. I am also the Founder and CEO of Pelagia Labs, which builds personal life management tools and work automation.
 
 My research spans:
+
 - **Computational Imaging**: reconstruction algorithms for MRI and electron microscopy
 - **Bayesian Machine Learning**: Plug-and-Play Priors and Consensus Equilibrium
 - **Explainable AI**: differential geometric tools for understanding neural network representations
@@ -25,11 +26,12 @@ My research spans:
 I developed the **Plug-and-Play Priors** framework, which more than 100 research laboratories have adopted and which runs in Samsung Galaxy smartphone fingerprint sensors.
 
 <div class="contact-box">
-  <p><strong>Prospective students:</strong> I am recruiting PhD students to start in 2027, as well as junior and senior undergraduates at UTEP. See the <a href="{{ '/group/' | relative_url }}">Group</a> page for how to apply.</p>
+  <p><strong>Prospective students:</strong> I am recruiting two PhD students to start in 2027, as well as junior and senior undergraduates at UTEP. See the <a href="{{ '/group/' | relative_url }}">Group</a> page for how to apply, and the <a href="{{ site.lab_url | relative_url }}">CICI Lab site</a> for our current projects.</p>
 </div>
 
 ## Recent Highlights
 
+- **2027**: Teaching [Mathematics for Artificial Intelligence]({{ '/teaching/math-for-ai/' | relative_url }}) at UTEP in the spring semester
 - **2026**: Joined UTEP Electrical and Computer Engineering and founded the CICI Lab
 - **2026**: Selected for the National Academy of Engineering's China-America Frontiers of Engineering symposium
 - **2024**: Distinguished Alumnus Award, B.M.S. College of Engineering

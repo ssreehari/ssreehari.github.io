@@ -4,14 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>
-    // Apply the saved theme before the page paints, so dark mode does not flash white.
-    try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'light'); } catch (e) {}
+    // Apply the saved theme before the page paints. Charcoal is the default.
+    try { document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark'); } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
   </script>
+  <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@200;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   {% seo %}
 </head>
 <body>
+  <div class="paperbar" role="region" aria-label="Print version">
+    <span>This is the print version, on a white background.</span>
+    <button class="btn" id="paper-print" type="button">Print</button>
+    <button class="btn ghost" id="paper-back" type="button">Back to the screen version</button>
+  </div>
+
   <div class="wrapper">
     <aside class="sidebar">
       <div class="profile">
@@ -22,13 +32,24 @@
       </div>
 
       {% assign nav = "About|/,Research|/research/,Publications|/publications/,Group|/group/,Teaching|/teaching/,Resources|/resources/,CV|/cv/" | split: "," %}
-      <nav class="nav">
+      <nav class="nav" aria-label="Site">
         {% for item in nav %}
           {% assign parts = item | split: "|" %}
           {% assign link = parts[1] %}
-          <a href="{{ link | relative_url }}"{% if page.url == link %} class="active" aria-current="page"{% endif %}>{{ parts[0] }}</a>
+          {% assign active = false %}
+          {% if page.url == link %}{% assign active = true %}{% endif %}
+          {% if link != "/" %}
+            {% assign prefix = page.url | slice: 0, link.size %}
+            {% if prefix == link %}{% assign active = true %}{% endif %}
+          {% endif %}
+          <a href="{{ link | relative_url }}"{% if active %} class="active"{% if page.url == link %} aria-current="page"{% endif %}{% endif %}>{{ parts[0] }}</a>
         {% endfor %}
       </nav>
+
+      <a class="lab-card" href="{{ site.lab_url | relative_url }}" aria-label="CICI Lab: Computational Intelligence for Collective Impact">
+        <svg viewBox="0 0 3620 1110" class="logo-svg" role="img" aria-label="CICI Lab"><g style="fill:var(--logo-ink)"><rect x="0" y="122" width="762" height="60"></rect><rect x="2037" y="122" width="1583" height="60"></rect><rect x="0" y="122" width="60" height="988"></rect><rect x="3560" y="122" width="60" height="988"></rect><rect x="0" y="1050" width="3620" height="60"></rect></g><g style="fill:var(--logo-ink)" font-family="Montserrat, sans-serif" font-size="1000"><text x="170" y="920" font-weight="900">c</text><text x="775" y="920" font-weight="900">ı</text><text x="1091" y="920" font-weight="900">c</text><text x="1696" y="920" font-weight="900">ı</text><text x="2012" y="920" font-weight="200">l</text><text x="2257" y="920" font-weight="200">a</text><text x="2825" y="920" font-weight="200">b</text></g><g style="fill:var(--accent)"><circle cx="939" cy="152" r="117"></circle><circle cx="1860" cy="152" r="117"></circle></g><g style="fill:var(--logo-ink)"><circle cx="1237" cy="152" r="51"></circle><circle cx="1400" cy="152" r="51"></circle><circle cx="1562" cy="152" r="51"></circle></g></svg>
+        <span class="lab-x">Computational Intelligence<br>for <em>Collective</em> Impact</span>
+      </a>
 
       <div class="social-links">
         {% if site.email %}
@@ -50,16 +71,29 @@
     </aside>
 
     <main class="content">
-      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
-        <i class="fa-solid fa-moon"></i>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch between charcoal and light backgrounds">
+        <i class="fa-solid fa-sun"></i>
       </button>
 
       {{ content }}
 
       <footer class="footer">
-        <p>&copy; {{ 'now' | date: "%Y" }} {{ site.author.name }}</p>
+        <p>&copy; {{ 'now' | date: "%Y" }} {{ site.author.name }} · <a href="{{ site.lab_url | relative_url }}">CICI Lab</a></p>
+        <button class="btn ghost print-it" type="button">Print this page</button>
       </footer>
     </main>
+  </div>
+
+  <div class="dlg" id="print-ask" role="dialog" aria-modal="true" aria-labelledby="print-q">
+    <div class="box">
+      <h2 id="print-q">Do you really want to print this page?</h2>
+      <p>Save paper, save the planet. This page stays up to date online, and it reads well on a phone.</p>
+      <p class="subtitle">If you still need a paper copy, the page switches to a white background first to save ink.</p>
+      <div class="row">
+        <button class="btn ghost" id="print-no" type="button">Keep it on screen</button>
+        <button class="btn" id="print-yes" type="button">Show the print version</button>
+      </div>
+    </div>
   </div>
 
   <script src="{{ '/assets/js/main.js' | relative_url }}"></script>

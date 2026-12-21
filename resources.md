@@ -8,6 +8,8 @@ permalink: /resources/
 
 Templates and materials from my lab that others are welcome to use. If you use one and find a problem, email me at ssreehari [at] utep [dot] edu.
 
+Talks I recommend, on whales, conservation, and the risks of AI, and learning resources sorted by topic are on the [CICI Lab resources page]({{ site.lab_url | relative_url }}resources.html).
+
 ## CICI Slides: a LaTeX slide theme
 
 CICI Slides is the LaTeX slide theme my lab uses for research talks, lectures, and handouts. It runs on the Beamer class, so `\pause`, overlays, and frames from existing Beamer decks keep working, while the slides take a clean, plain look modeled on my own research-talk decks. The whole theme is one file, `beamerthemecici.sty`, which sits next to your `.tex` file.

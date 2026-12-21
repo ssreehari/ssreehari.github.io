@@ -19,6 +19,10 @@ linkedin: "https://www.linkedin.com/in/suhas-sreehari/"
 github_username: "ssreehari"
 orcid: "https://orcid.org/0000-0002-7753-0160"
 
+# CICI Lab site. It lives in the cicilab/ folder of this repository.
+# If the lab site moves to its own address (for example https://cici-lab.github.io/), put that full address here.
+lab_url: "/cicilab/"
+
 # Build settings
 plugins:
   - jekyll-feed
@@ -35,3 +39,6 @@ exclude:
   - vendor
   - README.md
   - QUICKSTART.md
+  - cicilab/build.py
+  - cicilab/README.md
+  - teaching/math-for-ai/build.py

@@ -12,8 +12,8 @@ permalink: /publications/
    *Led to $1.2M NSF grant (Award #1763896)*
 
 2. **Sreehari, S., Venkatakrishnan, S.V., Wohlberg, B., Buzzard, G.T., Drummy, L.F., Simmons, J.P., and Bouman, C.A.** (2016). "Plug-and-play priors for bright field electron tomography and sparse interpolation." *IEEE Transactions on Computational Imaging*, 2(4), 408-423. [arXiv:1512.07331](https://arxiv.org/pdf/1512.07331.pdf)  
-   🏆 **2020 SIAM Imaging Sciences Best Paper Prize**  
-   🏆 **2018 IEEE Signal Processing Society Young Author Best Paper Award**
+   **2020 SIAM Imaging Sciences Best Paper Prize**  
+   **2018 IEEE Signal Processing Society Young Author Best Paper Award**
 
 3. **Sullivan, S.Z., Muir, R.D., Newman, J.A., Carlsen, M.S., Sreehari, S., Doerge, C., Begue, N.J., Everly, R.M., Bouman, C.A., and Simpson, G.J.** (2014). "High frame-rate multichannel beam-scanning microscopy based on Lissajous trajectories." *Optics Express*, 22(20), 24224-24234.
 
@@ -34,7 +34,7 @@ permalink: /publications/
 6. **Sreehari, S., Venkatakrishnan, S.V., Bouman, K.L., Simmons, J.P., Drummy, L.F., and Bouman, C.A.** (2017). "Multi-resolution data fusion for super-resolution electron microscopy." *IEEE Conference on Computer Vision and Pattern Recognition (CVPR) Workshops*, pp. 88-96.
 
 7. **Geiger, A., Newman, J.A., Sreehari, S., Sullivan, S.Z., Bouman, C.A., and Simpson, G.J.** (2017). "Sparse sampling image reconstruction in Lissajous trajectory beam-scanning multiphoton microscopy." *SPIE High-Speed Biomedical Imaging and Spectroscopy*, vol. 10076, p. 1007606.  
-   🏆 **SPIE Best Paper Award**
+   **SPIE Best Paper Award**
 
 8. **Sreehari, S., Venkatakrishnan, S.V., Drummy, L., Simmons, J., and Bouman, C.A.** (2015). "Rotationally-invariant non-local means for image denoising and tomography." *IEEE International Conference on Image Processing (ICIP)*, pp. 542-546.
 
@@ -42,7 +42,7 @@ permalink: /publications/
 
 10. **Sreehari, S., Wu, H., and Ahmadi, M.** (2012). "Fast modular reduction for large-integer multiplication for cryptosystem application." *Second International Conference on Digital Information and Communication Technology and its Applications (DICTAP)*, pp. 226-229.
 
-### Book in Preparation
+### Books in Preparation
 
 **Sreehari, S.** (Expected 2027). *Mathematical Fluency*.
 
@@ -53,7 +53,7 @@ permalink: /publications/
 1. **High frame-rate multichannel beam-scanning microscopy** (US Patent US10409047B2, 2019)
 
 2. **Bias-Mitigated Face ID Systems using Mix-and-Matched Generative Networks** (US Patent Pending, 2024; Provisional Patent 2023)  
-   🏆 **Wells Fargo Medallion for Most Innovative Patent (2020)**
+   **Wells Fargo Medallion for Most Innovative Patent (2020)**
 
 3. **Network Based Features for Financial Crime Detection** (US Provisional Patent, 2019)
 

@@ -6,7 +6,7 @@ permalink: /group/
 
 ## CICI Lab
 
-I lead the CICI Lab (Computational Intelligence for Collective Impact) in the Department of Electrical and Computer Engineering at The University of Texas at El Paso. The lab works in three areas: sustainable and responsible AI, planetary health such as the health of the oceans, and human technology such as imaging. Our methods come from computational imaging, Bayesian machine learning, and applied mathematics.
+I lead the CICI Lab (Computational Intelligence for Collective Impact) in the Department of Electrical and Computer Engineering at The University of Texas at El Paso. The lab works in three areas: sustainable and responsible AI, planetary health such as the health of the oceans, and human technology such as imaging. Our methods come from computational imaging, Bayesian machine learning, and applied mathematics. The lab's own site lists our projects, members, and collaborators: [CICI Lab]({{ site.lab_url | relative_url }}).
 
 ### Mentoring History
 
@@ -52,20 +52,16 @@ I lead the CICI Lab (Computational Intelligence for Collective Impact) in the De
 
 ## Join My Group
 
-I am recruiting two PhD students, one to start in Spring 2027 and one in Fall 2027, as well as junior and senior undergraduates at UTEP.
+I am recruiting two PhD students to start in 2027, as well as junior and senior undergraduates at UTEP.
 
 ### What I Look For
 
-I value students and researchers who:
-- Can bridge theory and implementation
-- Write clear, well-documented code
-- Communicate technical ideas effectively
-- Are curious about both mathematical foundations and real-world applications
-- Work collaboratively and support their peers
+I look for students with strong mathematics who can also turn an idea into working, documented code. I also value clear technical writing, curiosity about how the mathematics meets real data, and a habit of helping labmates.
 
 ### Research Areas
 
 Current and planned research projects include:
+
 - **Computational Imaging**: MRI reconstruction, super-resolution, inverse problems
 - **Bayesian Machine Learning**: Plug-and-Play methods, Consensus Equilibrium
 - **Explainable AI**: Information geometry, latent space analysis
@@ -84,8 +80,8 @@ If you are interested in joining the CICI Lab, please email me at **ssreehari [a
    - Your career goals
 3. **Any publications, preprints, or code repositories** (if applicable)
 
-PhD applicants should also apply to the [UTEP Electrical and Computer Engineering PhD program](https://www.utep.edu/engineering/ece/academic-programs/graduate-programs-1.html) and name me in the application.
+PhD applicants should also apply to the [UTEP Electrical and Computer Engineering PhD program](https://www.utep.edu/engineering/ece/academic-programs/graduate-programs-1.html) through the [UTEP Graduate School application](https://www.utep.edu/graduate/apply-now/apply-now.html) and name me in the application.
 
 <div class="contact-box">
-  <p><strong>Note for prospective students:</strong> I read all emails personally and respond to serious inquiries. Please take time to review my <a href="{{ '/research/' | relative_url }}">research page</a> and recent publications before reaching out, and explain specifically why you're interested in working with me.</p>
+  <p><strong>Note for prospective students:</strong> I read every email myself. Before you write, please read my <a href="{{ '/research/' | relative_url }}">research page</a> and a recent paper or two, and tell me which problem you would like to work on and why.</p>
 </div>

@@ -6,11 +6,7 @@ permalink: /teaching/
 
 ## Teaching Philosophy
 
-I believe in teaching through storytelling and building mathematical intuition before diving into formalism. My approach emphasizes:
-- Connecting abstract concepts to real-world applications
-- Developing computational thinking alongside theoretical understanding
-- Encouraging hands-on experimentation with code and data
-- Building fluency through worked examples and progressive complexity
+I teach mathematics through stories and examples first, and bring in the formal definitions once students have a feel for the idea. In my courses, students tie each concept to an application, write code alongside the theory, try ideas on real data, and build fluency through worked examples that grow harder step by step.
 
 ---
 
@@ -18,10 +14,13 @@ I believe in teaching through storytelling and building mathematical intuition b
 
 ### The University of Texas at El Paso
 
-**Mathematics for Artificial Intelligence** (ECE 4390/5390/6390, Spring 2027)
+**[Mathematics for Artificial Intelligence]({{ '/teaching/math-for-ai/' | relative_url }})** (ECE 4390/5390/6390, Spring 2027)
+
 - Cross-listed for upper-level undergraduates and graduate students; counts as an ECE elective
 - Five hands-on labs, a midterm, and an oral final exam with a presentation
-- Goal: students leave able to speak fluent math
+- By the end, students should be able to speak mathematics fluently
+
+<p><a class="download-button" href="{{ '/teaching/math-for-ai/' | relative_url }}">Course page</a></p>
 
 I am also developing a new graduate course in Computational Imaging.
 
@@ -29,43 +28,41 @@ I am also developing a new graduate course in Computational Imaging.
 
 ## Previous Teaching
 
-### University of Tennessee, Knoxville (2023–2025)
-
-Graduate-level courses in electrical engineering and computer science focusing on signal processing and machine learning.
-
-### Wells Fargo (Corporate Education, 2019–2021)
+### Wells Fargo (Corporate Education, 2020)
 
 **Learning to Teach Machines** (2020)
+
 - Corporate training program on machine learning model development
 - Designed for quantitative analysts and data scientists
 - Topics: ML fundamentals, model validation, explainability, production deployment
 
-**Python Programming & ML Modeling** (2019)
-- Intensive course for Decision Science & AI team
-- Hands-on training in Python, scikit-learn, and production ML workflows
-
 ### Purdue University (2012–2014)
 
 **MA 153: Algebra** (Spring 2013)
+
 - Sole instructor for undergraduate algebra course
 - Developed curriculum and assessments
 - Taught 40+ students per semester
 
 **ECE 637: Digital Image Processing** (Fall 2013)
+
 - Graduate teaching assistant
 - Led recitation sections and developed problem sets
 
 **MA 165: Calculus** (Fall 2012)
+
 - Teaching assistant for undergraduate calculus
 - Graded assignments and conducted help sessions
 
 ### University of Windsor, Canada (2010–2012)
 
 **ELEC 8550: Computer Arithmetic** (2011)
+
 - Teaching assistant for graduate-level course
 - Assisted with lab sessions on hardware implementation
 
 **Various Electrical Engineering Laboratories** (2011)
+
 - Supervised undergraduate laboratory sessions
 - Topics: circuits, signals and systems, digital logic
 
@@ -73,7 +70,8 @@ Graduate-level courses in electrical engineering and computer science focusing o
 
 ## Guest Lectures and Invited Talks
 
-Over 15 invited talks at leading institutions including:
+I have given more than 15 invited talks, at places including:
+
 - Stanford University
 - MIT
 - Caltech
@@ -101,7 +99,8 @@ Over 15 invited talks at leading institutions including:
 
 ### Open Educational Resources
 
-Developing open-source tutorials and code repositories for:
+I am writing open-source tutorials and code for:
+
 - Plug-and-Play Priors implementation
 - Consensus Equilibrium algorithms
 - Differential geometry for explainable AI
