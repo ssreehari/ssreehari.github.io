@@ -141,8 +141,8 @@ html.paper{--highlight:transparent;--highlight-line:var(--accent2);--rule:var(--
 .brand-me .brand-x{display:block;text-align:left;margin-top:3px}
 .nav a.lab-link{border:1px solid var(--line);margin-left:6px}
 @media(min-width:761px){.top .wrap{gap:14px;flex-wrap:nowrap}.top .nav{gap:0;flex-wrap:nowrap}.top .nav a{padding:10px 9px;font-size:14.5px}}
-@media(min-width:761px) and (max-width:1240px){.brand-me .brand-x{display:none}}
-@media(min-width:761px) and (max-width:1040px){.top .nav a.lab-link{display:none}.top .nav a{padding:10px 7px;font-size:14px}.brand-me b{white-space:nowrap}}
+@media(min-width:761px) and (max-width:900px){.top .nav a{padding:10px 7px;font-size:14px}}
+@media(min-width:761px){.top .nav{margin-left:auto}}
 .nav a.lab-link:hover{border-color:var(--accent2)}
 .hero-photo{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:3px solid var(--accent2);margin-bottom:22px;display:block;background:var(--panel2)}
 .hero-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
@@ -244,3 +244,9 @@ html[data-theme="light"][data-palette="dog"],html.paper[data-palette="dog"]{--ac
 html.paper .modes{display:none}
 @media(max-width:760px){.modes{order:1;margin-left:auto}.nav{order:3}}
 @media print{.modes{display:none!important}}
+@media(max-width:760px){.top .wrap{flex-wrap:nowrap;gap:6px;min-height:60px}.top .nav{order:1;width:auto;flex:1 1 auto;padding-bottom:0}.top .modes{order:2;margin-left:0;flex:none}.top .nav{min-width:0;overflow-x:auto}}
+
+/* name in the top bar on every page except the home page, which shows it in the header band */
+.brand-name{order:0;flex:none;font:700 17px/1.2 Montserrat,Inter,sans-serif;color:var(--ink);text-decoration:none;padding:12px 0;margin-right:10px}
+.brand-name:hover{color:var(--accent)}
+@media(max-width:760px){.top .wrap:has(.brand-name){flex-wrap:wrap}.brand-name{order:0;flex:1 1 auto}.top .wrap:has(.brand-name) .modes{order:1}.top .wrap:has(.brand-name) .nav{order:2;width:100%;flex:1 1 100%}}

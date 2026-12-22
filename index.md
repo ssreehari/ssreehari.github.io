@@ -3,7 +3,7 @@ layout: default
 title: Home
 permalink: /
 kicker: "Electrical and Computer Engineering · The University of Texas at El Paso"
-heading: "Suhas Sreehari, PhD"
+heading: "Suhas Sreehari"
 lead: "Assistant Professor of Electrical and Computer Engineering<br>CICI Lab: Computational Intelligence for <em>Collective</em> Impact"
 photo: true
 ---

@@ -3,7 +3,7 @@ layout: default
 title: Curriculum Vitae
 permalink: /cv/
 kicker: "Curriculum vitae"
-heading: "Suhas Sreehari, PhD"
+heading: "Suhas Sreehari"
 lead: "Assistant Professor, Electrical and Computer Engineering, The University of Texas at El Paso"
 button_text: "Download the full CV (PDF)"
 button_url: "/assets/CV_Sreehari_March_2026.pdf"
