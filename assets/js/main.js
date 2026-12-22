@@ -55,14 +55,13 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 
-// Dark or light background, and people or dog colors. Both choices are remembered.
+// Light or dark background. The choice is remembered.
 {
   const d = document.documentElement;
   const labels = {
     theme: v => v === 'light' ? 'Switch to dark mode' : 'Switch to light mode',
-    palette: v => v === 'dog' ? 'Switch to people view, with the red accent' : 'Switch to dog view, in colors a dog can see',
   };
-  const other = { theme: { dark: 'light', light: 'dark' }, palette: { people: 'dog', dog: 'people' } };
+  const other = { theme: { dark: 'light', light: 'dark' } };
   const sync = () => document.querySelectorAll('[data-toggle]').forEach(b => {
     const k = b.dataset.toggle, v = d.getAttribute('data-' + k);
     b.setAttribute('aria-label', labels[k](v)); b.title = labels[k](v);
@@ -75,3 +74,21 @@ document.addEventListener('DOMContentLoaded', function () {
   }));
   sync();
 }
+
+// Publications: buttons that open and close the Key idea, Applications and Cite panels
+document.querySelectorAll('.pub .pill[aria-controls]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const panel = document.getElementById(btn.getAttribute('aria-controls'));
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    panel.hidden = open;
+  });
+});
+document.querySelectorAll('.copy-bib').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const text = btn.parentElement.querySelector('code').textContent;
+    try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(btn.parentElement.querySelector('code')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected. Copy it now'; }
+    setTimeout(() => { btn.textContent = 'Copy BibTeX'; }, 2000);
+  });
+});

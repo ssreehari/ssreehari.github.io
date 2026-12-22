@@ -44,14 +44,13 @@
   });
 }
 
-// Dark or light background, and people or dog colors. Both choices are remembered.
+// Light or dark background. The choice is remembered.
 {
   const d = document.documentElement;
   const labels = {
     theme: v => v === 'light' ? 'Switch to dark mode' : 'Switch to light mode',
-    palette: v => v === 'dog' ? 'Switch to people view, with the red accent' : 'Switch to dog view, in colors a dog can see',
   };
-  const other = { theme: { dark: 'light', light: 'dark' }, palette: { people: 'dog', dog: 'people' } };
+  const other = { theme: { dark: 'light', light: 'dark' } };
   const sync = () => document.querySelectorAll('[data-toggle]').forEach(b => {
     const k = b.dataset.toggle, v = d.getAttribute('data-' + k);
     b.setAttribute('aria-label', labels[k](v)); b.title = labels[k](v);

@@ -14,22 +14,18 @@ e = html.escape
 import time
 VER = time.strftime("%Y%m%d%H%M")  # changes on every build, so browsers fetch the new stylesheet
 
-STRIPES = '''<div class="stripes" aria-hidden="true" style="position:absolute;top:0;right:0;bottom:0;width:min(46%,560px);overflow:hidden"><svg viewBox="0 0 766 992" preserveAspectRatio="xMaxYMid slice" width="100%" height="100%">
-<polygon points="68,69 372,69 68,815" style="fill:var(--stripe-a)"></polygon>
-<polygon points="409,69 447,69 143,815 105,815" style="fill:var(--accent2)"></polygon>
-<polygon points="639,69 676,69 372,815 335,815" style="fill:var(--stripe-b)"></polygon>
-<polygon points="696,113 696,815 409,815" style="fill:var(--stripe-a)"></polygon></svg></div>'''
+STRIPES = '''<div class="stripes" aria-hidden="true" style="position:absolute;top:0;right:0;bottom:0;width:min(46%,560px);overflow:hidden"><svg viewBox="0 0 700 900" preserveAspectRatio="xMaxYMin slice" width="100%" height="100%"><polygon points="150,0 152,0 -217,900 -219,900" style="fill:var(--stripe-b)" opacity="1"></polygon><polygon points="196,0 206,0 -163,900 -173,900" style="fill:var(--stripe-a)" opacity="1"></polygon><polygon points="262,0 308,0 -61,900 -107,900" style="fill:var(--stripe-a)" opacity="1"></polygon><polygon points="330,0 333,0 -36,900 -39,900" style="fill:var(--accent2)" opacity="0.45"></polygon><polygon points="352,0 367,0 -2,900 -17,900" style="fill:var(--accent2)" opacity="0.9"></polygon><polygon points="392,0 394,0 25,900 23,900" style="fill:var(--stripe-b)" opacity="1"></polygon><polygon points="430,0 460,0 91,900 61,900" style="fill:var(--stripe-b)" opacity="0.8"></polygon><polygon points="486,0 490,0 121,900 117,900" style="fill:var(--stripe-a)" opacity="1"></polygon><polygon points="520,0 630,0 261,900 151,900" style="fill:var(--stripe-a)" opacity="1"></polygon><polygon points="648,0 654,0 285,900 279,900" style="fill:var(--accent2)" opacity="0.35"></polygon><polygon points="672,0 674,0 305,900 303,900" style="fill:var(--stripe-b)" opacity="1"></polygon></svg></div>'''
 
 def page(fname, title, desc, body):
     nav = "".join(f'<a href="{f}"{" aria-current=page" if f == fname else ""}>{n}</a>' for f, n in PAGES)
     full = "CICI Lab" if fname == "index.html" else f"{title} · CICI Lab"
     return f'''<!DOCTYPE html>
-<html lang="en" data-theme="light" data-palette="people">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full)}</title>
-<meta name="claude:search" content="The CICI Lab website: a research group page with about, research, members, teaching, resources and contact pages, in charcoal with light Greek blue and CICI red, plus a light mode and a dog view in Greek blue. Visitors read about projects, publications and courses, and find talks and learning material.">
+<meta name="claude:search" content="The CICI Lab website: a research group page with about, research, members, teaching, resources and contact pages, in white or charcoal with Greek blue and light Greek blue. Visitors read about projects, publications and courses, and find talks and learning material.">
 <meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(full)}">
 <meta property="og:description" content="{e(desc)}">
@@ -38,7 +34,7 @@ def page(fname, title, desc, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:ital,wght@0,200;0,600;0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
-<script>try{{var d=document.documentElement,t=localStorage.getItem('cici-theme'),p=localStorage.getItem('cici-palette');if(t)d.setAttribute('data-theme',t);if(p)d.setAttribute('data-palette',p)}}catch(e){{}}</script>
+<script>try{{var d=document.documentElement,t=localStorage.getItem('cici-theme');if(t)d.setAttribute('data-theme',t)}}catch(e){{}}</script>
 <link rel="stylesheet" href="assets/style.css?v={VER}">
 </head>
 <body>
@@ -47,12 +43,11 @@ def page(fname, title, desc, body):
 <button class="btn" id="paper-print" type="button">Print</button>
 <button class="btn ghost" id="paper-back" type="button">Back to the screen version</button>
 </div>
-<header class="top"><div class="wrap">
+<header class="top"><div class="top-bars" aria-hidden="true"><svg viewBox="0 0 700 900" preserveAspectRatio="xMaxYMin slice" width="100%" height="100%"><polygon points="150,0 152,0 -217,900 -219,900" style="fill:var(--stripe-b)" opacity="1"></polygon><polygon points="196,0 206,0 -163,900 -173,900" style="fill:var(--stripe-a)" opacity="1"></polygon><polygon points="262,0 308,0 -61,900 -107,900" style="fill:var(--stripe-a)" opacity="1"></polygon><polygon points="330,0 333,0 -36,900 -39,900" style="fill:var(--accent2)" opacity="0.45"></polygon><polygon points="352,0 367,0 -2,900 -17,900" style="fill:var(--accent2)" opacity="0.9"></polygon><polygon points="392,0 394,0 25,900 23,900" style="fill:var(--stripe-b)" opacity="1"></polygon><polygon points="430,0 460,0 91,900 61,900" style="fill:var(--stripe-b)" opacity="0.8"></polygon><polygon points="486,0 490,0 121,900 117,900" style="fill:var(--stripe-a)" opacity="1"></polygon><polygon points="520,0 630,0 261,900 151,900" style="fill:var(--stripe-a)" opacity="1"></polygon><polygon points="648,0 654,0 285,900 279,900" style="fill:var(--accent2)" opacity="0.35"></polygon><polygon points="672,0 674,0 305,900 303,900" style="fill:var(--stripe-b)" opacity="1"></polygon></svg></div><div class="wrap">
 <a class="brand" href="index.html" aria-label="CICI Lab, Computational Intelligence for Collective Impact, home">{LOGO}<span class="brand-x" aria-hidden="true">Computational Intelligence<br>for <em>Collective</em> Impact</span></a>
 <nav class="nav" aria-label="Main">{nav}</nav>
 <div class="modes">
 <button class="mode-btn" type="button" data-toggle="theme" aria-label="Switch to light mode" title="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-moon"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></g><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
-<button class="mode-btn" type="button" data-toggle="palette" aria-label="Switch to dog view, in colors a dog can see" title="Switch to dog view, in colors a dog can see"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-person"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4.1 3.4-7.5 7.5-7.5s7.5 3.4 7.5 7.5"/></g><g class="i-paw"><ellipse cx="12" cy="16.2" rx="4.6" ry="3.8"/><circle cx="5.6" cy="10.4" r="2"/><circle cx="9.6" cy="6.2" r="2"/><circle cx="14.4" cy="6.2" r="2"/><circle cx="18.4" cy="10.4" r="2"/></g></svg></button>
 </div>
 </div></header>
 <main>
@@ -144,9 +139,9 @@ about += band('<h2>Our research questions</h2>'
 about += band('<h2>Recent</h2><ul class="clean">' + "".join(
     f'<li><span class="year">{e(d)}</span>{t if "<a " in t else e(t)}</li>' for d, t in news) + "</ul>")
 about += band('<h2>Join the lab</h2>'
-              '<p>We have two open PhD positions, and we take a few junior and senior undergraduates each year through the ECE undergraduate research program. '
+              '<p>We have <mark>two open PhD positions</mark>, and we take a few junior and senior undergraduates each year through the ECE undergraduate research program. '
               'Students in the lab work toward fluency in mathematics and clear technical writing.</p>'
-              '<p><a class="btn" href="https://www.utep.edu/graduate/apply-now/apply-now.html">How to apply</a> <a class="btn ghost" href="contact.html">Contact the lab</a></p>', alt=True, id="join")
+              '<p><a class="btn" href="apply.html">How to apply</a> <a class="btn ghost" href="contact.html">Contact the lab</a></p>', alt=True, id="join")
 
 # ---------------------------------------------------------------- Research
 projects = [
@@ -184,9 +179,11 @@ projects = [
 ]
 def tagcls(s):
     return {"Active": "tag", "Starting 2027": "tag soft", "In development": "tag soft"}.get(s, "tag dim")
-proj_html = '<div class="grid">' + "".join(
-    f'<article class="card"><span class="{tagcls(s)}">{e(s)}</span> <span class="tag dim">{e(a)}</span><h3>{e(t)}</h3><p>{e(d)}</p>'
-    + (f'<p class="muted">{e(n)}</p>' if n else "") + "</article>" for t, s, a, d, n in projects) + "</div>"
+from figures import FIGS, CSS as FIG_CSS
+assert len(FIGS) == len(projects)
+proj_html = '<div class="projects">' + "".join(
+    f'<article class="card proj"><div class="figbox">{fig()}</div><div class="ptext"><span class="{tagcls(s)}">{e(s)}</span> <span class="tag dim">{e(a)}</span><h3>{e(t)}</h3><p>{e(d)}</p>'
+    + (f'<p class="muted">{e(n)}</p>' if n else "") + "</div></article>" for (t, s, a, d, n), fig in zip(projects, FIGS)) + "</div>"
 
 JOURNALS = [
     ("2018", "Plug-and-play unplugged: optimization-free reconstruction using consensus equilibrium", "G. T. Buzzard, S. H. Chan, S. Sreehari, C. A. Bouman", "SIAM Journal on Imaging Sciences, 11(3), 2001–2020", "https://arxiv.org/abs/1705.08983"),
@@ -300,7 +297,7 @@ members += band('<h2>Past mentees</h2><p class="muted">People Prof. Sreehari men
 # ---------------------------------------------------------------- Teaching
 current = [
     ("ECE 4390 / 5390 / 6390", "Mathematics for Artificial Intelligence", "Spring 2027 · Tuesday and Thursday, 9:00 to 10:20 am · Classroom Building C304",
-     "A graduate-level course open to upper-level undergraduates and graduate students, and an ECE elective. It has five practical labs, an open-notes midterm, "
+     "A graduate-level course open to upper-level undergraduates and graduate students, and an ECE elective. It has four computer labs, an open-notes midterm, "
      "an oral final exam with a presentation and one field trip, with some classes taught outdoors around live examples. "
      "By the end of the course, students should be able to speak mathematics fluently.", TEACH + "math-for-ai/"),
 ]
@@ -391,9 +388,62 @@ contact += band('<div class="grid">'
                 '<div class="card"><h3>Prospective students</h3>'
                 '<p>We have two open PhD positions. Please email your CV, transcript, a one-page research statement, and any papers or code you have written. '
                 'Read the <a href="research.html">research page</a> first and tell us which project interests you and why. PhD applicants should also apply through the <a href="https://www.utep.edu/graduate/apply-now/apply-now.html">UTEP Graduate School application page</a>.</p>'
+                '<p><a class="btn" href="apply.html">How to apply</a></p>'
                 '<p>UTEP juniors and seniors can join through the ECE undergraduate research program. Email with your transcript and a few lines on what you want to learn.</p></div>'
                 "</div>")
 contact += band("<h2>Topics for collaboration</h2>" + TOPICS_NOTE + topics_html(), alt=True, id="collaborate")
+
+apply = hero("Join the lab", "How to apply",
+             "Please read this page before you write to us. It explains how we work, why we do this work, "
+             "and what we look for in a statement and in letters of reference.")
+apply += band("<h2>How we work</h2>"
+              "<p>We start from problems that matter to people and to the planet, and we work back to the mathematics and computing they need. "
+              "Good research often begins with a question you keep thinking about. We look for students who notice when a result looks odd "
+              "and keep asking why until they understand it.</p>"
+              "<p>Most of our problems have no clean answer at the start. You will try ideas that fail, and that is part of the work. "
+              "We value a careful attempt that did not work, together with an honest account of why it did not. "
+              "We also value students who help their labmates, since the problems we take on are larger than any one person.</p>")
+apply += band("<h2>Why we do this work</h2>"
+              "<p>AI and computing now affect how people receive medical care, how ships cross the ocean, and who can afford the newest tools. "
+              "We want these tools to cost little to run, to use less energy and water, and to reach people who are often left out, "
+              "such as small clinics, field stations and people whose only computer is a phone.</p>"
+              "<p>We want a future in which everyone shares the benefits of this technology and the planet stays healthy. "
+              "If you want to work toward that future, we would like to hear from you.</p>", alt=True)
+tips = [
+    "Begin with one problem you care about, and say why it matters to you. Be specific.",
+    "Describe something you built, proved or measured. Tell us what you learned from it, including what went wrong.",
+    "Make clear which parts of the work you did yourself and which parts others did.",
+    "Read our research page and name the project closest to your interests. Explain the connection in your own words.",
+    "Describe your record as it is. If you have not published yet, tell us what you have built or tried instead.",
+    "Keep the statement to one page. Plain words and short sentences are easier to read and easier to trust.",
+    "Write it yourself. You may use a tool to check grammar, but the ideas and the voice should be yours.",
+]
+apply += band("<h2>Writing your statement</h2>"
+              "<p>Your statement is the best way for us to get to know you before we meet. A strong statement is <mark>specific and honest</mark>.</p>"
+              "<ul class=\"plain\">" + "".join(f"<li>{e(t)}</li>" for t in tips) + "</ul>")
+letters = [
+    "How you approach a problem you have not seen before, with a specific example.",
+    "Your ability in mathematics, and how clearly you write and explain your work.",
+    "How you respond when an idea fails, and whether you keep going and try another way.",
+    "How you work with other people, and whether you help the people around you.",
+    "How the writer knows you, for how long, and how you compare with other students they have taught or supervised.",
+]
+apply += band("<h2>Letters of reference for the PhD</h2>"
+              "<p>PhD applicants need <mark>three letters of reference</mark>. Each letter should come from someone who knows your work closely, "
+              "such as a research supervisor, a professor whose course you took, or a manager at work. "
+              "Ask your writers to give specific examples. We find these more useful than general praise.</p>"
+              "<p>Together, the three letters should tell us about:</p>"
+              "<ul class=\"plain\">" + "".join(f"<li>{e(t)}</li>" for t in letters) + "</ul>"
+              "<p>A detailed letter from someone who supervised your project tells us more than a short letter from a well-known name.</p>", alt=True)
+apply += band("<h2>Applying</h2>"
+              "<ol class=\"plain\">"
+              f"<li>Email Prof. Sreehari at <a href=\"mailto:{EMAIL}\">{EMAIL}</a> with your CV, transcript, one-page statement, and any papers or code you have written. "
+              "Tell us which project interests you.</li>"
+              "<li>Apply to the PhD program in Electrical and Computer Engineering through the UTEP Graduate School, and name Prof. Sreehari in your application.</li>"
+              "</ol>"
+              f"<p><a class=\"btn\" href=\"https://www.utep.edu/graduate/apply-now/apply-now.html\">UTEP Graduate School application</a> <a class=\"btn ghost\" href=\"contact.html\">Contact the lab</a></p>"
+              "<p class=\"muted\">UTEP juniors and seniors can join the lab through the ECE undergraduate research program. "
+              "Email us your transcript and a few lines on what you want to learn.</p>")
 
 CONTENT = {
     "index.html": ("About", "The CICI Lab (Computational Intelligence for Collective Impact) at UTEP Electrical and Computer Engineering, directed by Prof. Suhas Sreehari.", about),
@@ -402,6 +452,7 @@ CONTENT = {
     "teaching.html": ("Teaching", "Courses taught by Prof. Suhas Sreehari, with links to course pages.", teaching),
     "resources.html": ("Resources", "Talks on whales, conservation and AI risk, and learning resources by topic.", resources),
     "contact.html": ("Contact", "How to reach the CICI Lab, apply, or propose a collaboration.", contact),
+    "apply.html": ("How to apply", "How to apply to the CICI Lab at UTEP: how we work, why we do this work, how to write a strong statement, and what PhD reference letters should cover.", apply),
 }
 for f, (t, d, b) in CONTENT.items():
     (ROOT / f).write_text(page(f, t, d, b))

@@ -40,5 +40,10 @@ exclude:
   - README.md
   - QUICKSTART.md
   - cicilab/build.py
+  - cicilab/figures.py
   - cicilab/README.md
   - teaching/math-for-ai/build.py
+  - teaching/math-for-ai/outcomes.py
+  - teaching/math-for-ai/__pycache__
+  - teaching/math-for-ai/lab_figures.json
+  - publications_build.py
