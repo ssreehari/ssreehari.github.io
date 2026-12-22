@@ -10,7 +10,7 @@ Before uploading, you need to add two files:
    - Format: JPG or PNG
 
 2. **CV PDF**
-   - Location: `assets/CV_Sreehari_March_2026.pdf`
+   - Location: `assets/CV_Sreehari_December_2026.pdf`
    - Your latest CV in PDF format
 
 ## Step 2: Create GitHub Repository

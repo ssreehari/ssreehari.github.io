@@ -36,7 +36,7 @@ p{margin:0 0 1em;max-width:70ch}
 .nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
 .nav a:hover{background:var(--panel2);color:var(--ink)}
 .nav a[aria-current=page]{color:var(--link);box-shadow:inset 0 -3px 0 var(--accent);border-radius:0}
-@media(max-width:760px){.nav{margin-left:0;overflow-x:auto;flex-wrap:nowrap;width:100%;padding-bottom:6px}.nav a{flex:none}}
+@media(max-width:1000px){.nav{margin-left:0;overflow-x:auto;flex-wrap:nowrap;width:100%;padding-bottom:6px}.nav a{flex:none}}
 
 /* hero */
 .hero{position:relative;background:var(--panel);border-bottom:1px solid var(--line);overflow:hidden}
@@ -152,7 +152,7 @@ main li::marker{color:var(--accent2)}
 [data-theme="light"] .mode-btn .i-moon{display:none}
 [data-theme="light"] .mode-btn .i-sun{display:inline}
 html.paper .modes{display:none}
-@media(max-width:760px){.modes{order:1;margin-left:auto}.nav{order:3}}
+@media(max-width:1000px){.modes{order:1;margin-left:auto}.nav{order:3}}
 @media print{.modes{display:none!important}}
 /* Project illustrations (figures.py). All colors come from the theme. */
 .figbox{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin:0 0 16px}
@@ -213,3 +213,9 @@ html.paper .modes{display:none}
 /* important text, marked sparingly */
 mark{background:#D7E6F7;color:#1C1D20;padding:0 .2em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 html.paper mark{background:#D7E6F7;color:#000}
+
+/* software page */
+.card.soft{display:flex;flex-direction:column}
+.card.soft h3{margin-top:10px}
+.soft-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}

@@ -8,7 +8,7 @@ TEACH = PI_SITE + "/teaching/"
 EMAIL = "ssreehari@utep.edu"
 
 PAGES = [("index.html", "About"), ("research.html", "Research"), ("members.html", "Members"),
-         ("teaching.html", "Teaching"), ("resources.html", "Resources"), ("contact.html", "Contact")]
+         ("teaching.html", "Teaching"), ("software.html", "Software"), ("resources.html", "Resources"), ("contact.html", "Contact")]
 
 e = html.escape
 import time
@@ -25,7 +25,7 @@ def page(fname, title, desc, body):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full)}</title>
-<meta name="claude:search" content="The CICI Lab website: a research group page with about, research, members, teaching, resources and contact pages, in white or charcoal with Greek blue and light Greek blue. Visitors read about projects, publications and courses, and find talks and learning material.">
+<meta name="claude:search" content="The CICI Lab website: a research group page with about, research, members, teaching, software, resources and contact pages, in white or charcoal with Greek blue and light Greek blue. Visitors read about projects, publications and courses, and find talks and learning material.">
 <meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(full)}">
 <meta property="og:description" content="{e(desc)}">
@@ -110,9 +110,9 @@ pillars = [
 ]
 news = [
     ("Dec 2026", "Prof. Sreehari presented the poster “Reasoning-Forward Models: Shrinking the Data Center Footprint of Super Intelligence by Separating Reasoning from Memorized Knowledge” at the AGU Fall Meeting in San Francisco."),
-    ("Dec 2026", "Prof. Sreehari was elected to the IEEE technical committee on computational imaging."),
     ("2026", "Prof. Sreehari was selected by the National Academy of Engineering for the China-America Frontiers of Engineering symposium."),
     ("Spring 2027", f'Prof. Sreehari teaches <a href="{TEACH}math-for-ai/">Mathematics for Artificial Intelligence</a> (ECE 4390/5390/6390) at UTEP.'),
+    ("Jan 2025", "Prof. Sreehari was elected to the IEEE technical committee on computational imaging."),
 ]
 about = hero(
     "The University of Texas at El Paso · Electrical and Computer Engineering",
@@ -185,32 +185,11 @@ proj_html = '<div class="projects">' + "".join(
     f'<article class="card proj"><div class="figbox">{fig()}</div><div class="ptext"><span class="{tagcls(s)}">{e(s)}</span> <span class="tag dim">{e(a)}</span><h3>{e(t)}</h3><p>{e(d)}</p>'
     + (f'<p class="muted">{e(n)}</p>' if n else "") + "</div></article>" for (t, s, a, d, n), fig in zip(projects, FIGS)) + "</div>"
 
-JOURNALS = [
-    ("2018", "Plug-and-play unplugged: optimization-free reconstruction using consensus equilibrium", "G. T. Buzzard, S. H. Chan, S. Sreehari, C. A. Bouman", "SIAM Journal on Imaging Sciences, 11(3), 2001–2020", "https://arxiv.org/abs/1705.08983"),
-    ("2016", "Plug-and-play priors for bright field electron tomography and sparse interpolation", "S. Sreehari, S. V. Venkatakrishnan, B. Wohlberg, G. T. Buzzard, L. F. Drummy, J. P. Simmons, C. A. Bouman", "IEEE Transactions on Computational Imaging, 2(4), 408–423", "https://arxiv.org/abs/1512.07331"),
-    ("2014", "High frame-rate multichannel beam-scanning microscopy based on Lissajous trajectories", "S. Z. Sullivan, R. D. Muir, J. A. Newman, M. S. Carlsen, S. Sreehari, C. Doerge, N. J. Begue, R. M. Everly, C. A. Bouman, G. J. Simpson", "Optics Express, 22(20), 24224–24234", ""),
-    ("2012", "Application of new classes of Mersenne primes for fast modular reduction for large-integer multiplication", "S. Sreehari, H. Wu, M. Ahmadi", "International Journal of Cyber-Security and Digital Forensics, 1(1), 15–19", ""),
-]
-CONFS = [
+# Only work published or presented since the lab was founded on September 1, 2026.
+# Earlier work is on Prof. Sreehari's own publications page.
+LAB_PUBS = [
     ("2026", "Reasoning-forward models: shrinking the data center footprint of super intelligence by separating reasoning from memorized knowledge", "S. Sreehari", "AGU Fall Meeting, poster U23B-2867", ""),
-    ("2025", "Differential geometric view of information flow in neural nets", "S. Sreehari, P. Ramuhalli, Liu", "IS&T Electronic Imaging, Computational Imaging", ""),
-    ("2025", "Can adversarial manipulations undermine super-resolution algorithms?", "L. Lunga, S. Sreehari", "IS&T Electronic Imaging, Computational Imaging", ""),
-    ("2023", "Bias-mitigated face ID using secure generative transforms", "S. Sreehari, H. Santos-Villalobos", "SPIE Applications of Machine Learning", ""),
-    ("2023", "Measuring transform invertibility with computational metrics", "A. Bhaduri, H. Santos-Villalobos, S. Sreehari", "SPIE Applications of Machine Learning", ""),
-    ("2020", "Visualization transforms of non-spatial data for convolutional neural networks", "S. Sreehari", "SPIE Applications of Machine Learning, vol. 11511, 115110K", ""),
-    ("2017", "Multi-resolution data fusion for super-resolution electron microscopy", "S. Sreehari, S. V. Venkatakrishnan, K. L. Bouman, J. P. Simmons, L. F. Drummy, C. A. Bouman", "CVPR Workshops, 88–96", ""),
-    ("2017", "Sparse sampling image reconstruction in Lissajous trajectory beam-scanning multiphoton microscopy", "Geiger, Newman, S. Sreehari, Sullivan, C. A. Bouman, G. J. Simpson", "SPIE High-Speed Biomedical Imaging and Spectroscopy, vol. 10076, 1007606", ""),
-    ("2015", "Rotationally-invariant non-local means for image denoising and tomography", "S. Sreehari, S. V. Venkatakrishnan, L. F. Drummy, J. P. Simmons, C. A. Bouman", "IEEE International Conference on Image Processing, 542–546", ""),
-    ("2015", "Advanced prior modeling for 3D bright field electron tomography", "S. Sreehari, S. V. Venkatakrishnan, L. F. Drummy, J. P. Simmons, C. A. Bouman", "SPIE Computational Imaging XIII, vol. 9401, 940108", ""),
-    ("2012", "Fast modular reduction for large-integer multiplication for cryptosystem application", "S. Sreehari, H. Wu, M. Ahmadi", "DICTAP, 226–229", ""),
 ]
-BOOKS = [("2027", "Mathematical Fluency", "S. Sreehari", "Book in preparation", ""),
-         ("2027", "A Computational Imaging Anthology", "S. Sreehari", "Book in preparation", "")]
-PATENTS = [("2024", "Bias-mitigated face ID systems using mix-and-matched generative networks", "", "US patent pending (provisional filed 2023)", ""),
-           ("2019", "High frame-rate multichannel beam-scanning microscopy", "", "US Patent 10,409,047 B2", ""),
-           ("2019", "Network based features for financial crime detection", "", "US provisional patent", "")]
-THESES = [("2017", "PhD dissertation", "S. Sreehari", "Purdue University", ""),
-          ("2012", "M.A.Sc. thesis", "S. Sreehari", "University of Windsor", "")]
 def pubs(items):
     out = []
     for y, t, a, v, link in items:
@@ -231,12 +210,10 @@ research += band('<h2>Foundations</h2>'
                  '<p>This work received the IEEE Signal Processing Society Young Author Best Paper Award (2018) and the SIAM Imaging Sciences Best Paper Prize (2020). '
                  'It has been applied to electron microscopy, MRI reconstruction and biometric sensing.</p>', alt=True)
 research += band("<h2>Topics for collaboration</h2>" + TOPICS_NOTE + topics_html(), id="collaborate")
-research += band('<h2>Publications</h2><p class="muted">For citation counts, see Google Scholar. Names of collaborators appear as in the published papers.</p>'
-                 "<h3 style=\"margin-top:28px\">Books in preparation</h3>" + pubs(BOOKS)
-                 + "<h3 style=\"margin-top:28px\">Select journal articles</h3>" + pubs(JOURNALS)
-                 + "<h3 style=\"margin-top:28px\">Select conference papers</h3>" + pubs(CONFS)
-                 + "<h3 style=\"margin-top:28px\">Patents</h3>" + pubs(PATENTS)
-                 + "<h3 style=\"margin-top:28px\">Theses</h3>" + pubs(THESES), alt=True, id="publications")
+research += band('<h2>Publications</h2>'
+                 '<p>This list contains only publications from September 1, 2026, when the lab was founded. '
+                 f'For a list of Prof. Sreehari’s publications, visit <a href="{PI_SITE}/publications/">his publications page</a>.</p>'
+                 + pubs(LAB_PUBS), alt=True, id="publications")
 
 # ---------------------------------------------------------------- Members
 pi_links = [("Personal site", PI_SITE), ("Google Scholar", "https://scholar.google.com/citations?view_op=search_authors&mauthors=Suhas+Sreehari"),
@@ -377,6 +354,43 @@ resources = hero("Resources", "Talks and learning resources",
 resources += band("<h2>Talks</h2>" + res_groups(videos))
 resources += band("<h2>Learning by topic</h2><p>Most of these are free. In each group, we suggest starting with the first item.</p>" + res_groups(learning), alt=True)
 
+# ---------------------------------------------------------------- Software
+COURSE = TEACH + "math-for-ai/"
+COLAB = "https://colab.research.google.com/github/ssreehari/ssreehari.github.io/blob/main/teaching/math-for-ai/files/"
+SOFTWARE = [  # group, note, [(name, status, description, [(link text, address)])]
+    ("Writing and presenting", "", [
+        ("CICI Slides", "Version 2.2",
+         "A LaTeX theme for research talks, lectures and handouts. We can explain the parts of an equation, build up a slide one click at a time, "
+         "and make a talk and its handout from the same file. It is built on Beamer.",
+         [("About the theme", PI_SITE + "/resources/"), ("Manual (PDF)", PI_SITE + "/assets/resources/cici-slides-manual.pdf")]),
+        ("CICI Slides app", "In development",
+         "A desktop app for people who would rather edit slides by pointing and typing. Each slide appears as LaTeX typesets it, "
+         "and every change is saved in the LaTeX file. We have run it on Linux, and we have not tested it on Mac or Windows yet.", []),
+    ]),
+    ("Teaching", "We wrote these for Mathematics for Artificial Intelligence. Anyone may use them to learn.", [
+        ("Shuttle launch lab", "Lab 1 of 4",
+         "A Python notebook in which we find the exhaust velocity of the space shuttle’s engines from NASA data, and use it to help a small neural network "
+         "tell a failing engine from a failed sensor. It includes simulated flights and a neural network written in NumPy.",
+         [("Open in Colab", COLAB + "lab-1/lab-1.ipynb"), ("Code (.zip)", COURSE + "files/lab-1/lab-1-code.zip"), ("Manual (PDF)", COURSE + "files/lab-1/lab-1-manual.pdf")]),
+        ("Python practice notebook", "Available",
+         "The examples from our Python primer for beginners, with practice problems and ten broken programs to fix.",
+         [("Open in Colab", COLAB + "primers/python-primer.ipynb"), ("Primers", COURSE + "#primers")]),
+    ]),
+]
+def soft_card(name, status, desc, links):
+    cls = "tag soft" if status == "In development" else "tag"
+    btns = "".join(f'<a class="btn ghost" href="{u}">{e(t)}</a>' for t, u in links)
+    return (f'<div class="card soft"><div><span class="{cls}">{e(status)}</span></div><h3>{e(name)}</h3><p>{e(desc)}</p>'
+            + (f'<div class="soft-links">{btns}</div>' if btns else "") + "</div>")
+software = hero("Software", "Software from the lab",
+                "Tools and notebooks we have made for our own work and teaching.", stripes=False)
+for n, (g, note, items) in enumerate(SOFTWARE):
+    software += band(f"<h2>{e(g)}</h2>" + (f"<p>{e(note)}</p>" if note else "")
+                     + '<div class="grid two">' + "".join(soft_card(*it) for it in items) + "</div>", alt=bool(n % 2))
+software += band("<h2>Research code</h2>"
+                 "<p>We will list the code from our <a href=\"research.html\">research projects</a> here as we release it. "
+                 f"If you would like to ask about the code for a project, please write to Prof. Sreehari at <a href=\"mailto:{EMAIL}\">{EMAIL}</a>.</p>")
+
 # ---------------------------------------------------------------- Contact
 contact = hero("Contact", "Get in touch",
                "Write to Prof. Sreehari about collaboration, joining the lab or the courses.", stripes=False)
@@ -450,6 +464,7 @@ CONTENT = {
     "research.html": ("Research", "Projects, publications and collaboration topics of the CICI Lab at UTEP.", research),
     "members.html": ("Members", "The director, students and collaborators of the CICI Lab at UTEP.", members),
     "teaching.html": ("Teaching", "Courses taught by Prof. Suhas Sreehari, with links to course pages.", teaching),
+    "software.html": ("Software", "Software from the CICI Lab: the CICI Slides theme for LaTeX, and Python notebooks for teaching.", software),
     "resources.html": ("Resources", "Talks on whales, conservation and AI risk, and learning resources by topic.", resources),
     "contact.html": ("Contact", "How to reach the CICI Lab, apply, or propose a collaboration.", contact),
     "apply.html": ("How to apply", "How to apply to the CICI Lab at UTEP: how we work, why we do this work, how to write a strong statement, and what PhD reference letters should cover.", apply),

@@ -2,18 +2,20 @@
 
 The website of the CICI Lab (Computational Intelligence for Collective Impact), Department of Electrical and Computer Engineering, The University of Texas at El Paso.
 
-It is a plain static site: six HTML pages, one stylesheet and one small script. GitHub Pages serves it as is, with no build step on GitHub.
+It is a plain static site: eight HTML pages, one stylesheet and one small script. GitHub Pages serves it as is, with no build step on GitHub.
 
 ## Pages
 
 | File | Page |
 | --- | --- |
 | `index.html` | About |
-| `research.html` | Projects, foundations, collaboration topics, publications |
+| `research.html` | Projects, foundations, collaboration topics, publications since the lab was founded |
 | `members.html` | Director, students, collaborators, past mentees |
 | `teaching.html` | Courses, each linking to the course page on ssreehari.github.io |
+| `software.html` | Software: CICI Slides and teaching notebooks |
 | `resources.html` | Talks on whales, conservation and AI risk; learning resources by topic |
-| `contact.html` | Contact details, how to apply, collaboration topics |
+| `contact.html` | Contact details, collaboration topics |
+| `apply.html` | How to apply |
 
 ## Putting it online
 

@@ -63,3 +63,7 @@
   }));
   sync();
 }
+
+/* On a phone, scroll the menu so that the current tab is in view. */
+(function(){var n=document.querySelector('.nav'),a=n&&n.querySelector('[aria-current=page]');
+if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-a.offsetWidth)/2})();

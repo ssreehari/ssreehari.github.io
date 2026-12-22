@@ -80,7 +80,7 @@ Edit `_config.yml`:
 ### Add Your CV PDF
 
 1. Copy your CV PDF to `assets/`
-2. Name it `CV_Sreehari_March_2026.pdf` (or update the links in `cv.md`)
+2. Name it `CV_Sreehari_December_2026.pdf` (or update the links in `cv.md`)
 
 ### Update Content
 
@@ -114,7 +114,7 @@ Edit `assets/css/style.css` to modify:
 │   │   └── style.css    # Custom styles
 │   ├── images/
 │   │   └── profile.jpg  # Your photo (add this)
-│   └── CV_Sreehari_March_2026.pdf  # Your CV PDF (add this)
+│   └── CV_Sreehari_December_2026.pdf  # Your CV PDF (add this)
 └── README.md            # This file
 ```
 

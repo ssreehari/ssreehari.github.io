@@ -258,10 +258,10 @@ lead: "Journal articles, conference papers, books in preparation, patents and th
 
 1. **High frame-rate multichannel beam-scanning microscopy** (US Patent US10409047B2, 2019)
 
-2. **Bias-Mitigated Face ID Systems using Mix-and-Matched Generative Networks** (US Patent Pending, 2024; Provisional Patent 2023)  
-   **Wells Fargo Medallion for Most Innovative Patent (2020)**
+2. **Bias-Mitigated Face ID Systems using Mix-and-Matched Generative Networks** (US Patent Pending, 2024; Provisional Patent 2023)
 
-3. **Network Based Features for Financial Crime Detection** (US Provisional Patent, 2019)
+3. **Network Based Features for Financial Crime Detection** (US Provisional Patent, 2019)  
+   **Wells Fargo Medallion for Most Innovative Patent (2020)**
 
 ## Theses
 
