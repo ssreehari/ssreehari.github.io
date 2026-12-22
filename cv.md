@@ -195,7 +195,7 @@ MRI reconstruction, electron microscopy, super-resolution imaging, anomaly detec
 
 3. Sreehari et al., "Multi-resolution data fusion for super-resolution electron microscopy," *IEEE CVPR Workshops*, 2017
 
-[Publications, books and patents]({{ '/publications/' | relative_url }})
+[Publications, books and patents]({{ '/research/' | relative_url }}#publications)
 
 ---
 

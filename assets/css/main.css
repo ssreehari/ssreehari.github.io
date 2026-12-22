@@ -141,11 +141,11 @@ html.paper{--highlight:transparent;--highlight-line:var(--accent2);--rule:var(--
 .brand-me img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid var(--accent2);background:var(--panel2);font-size:0}
 .brand-me b{display:block;font:700 17px/1.2 Montserrat,Inter,sans-serif}
 .brand-me .brand-x{display:block;text-align:left;margin-top:3px}
-.nav a.lab-link{border:1px solid var(--line);margin-left:6px}
+.nav a.lab-link,.nav a.lab-link:hover{border:1px solid #0D5EAF;background:#0D5EAF;color:#fff;margin-left:6px}
 @media(min-width:761px){.top .wrap{gap:14px;flex-wrap:nowrap}.top .nav{gap:0;flex-wrap:nowrap}.top .nav a{padding:10px 9px;font-size:14.5px}}
 @media(min-width:761px) and (max-width:900px){.top .nav a{padding:10px 7px;font-size:14px}}
 @media(min-width:761px){.top .nav{margin-left:auto}}
-.nav a.lab-link:hover{border-color:var(--accent2)}
+.nav a.lab-link:hover{background:#0A4C8E;border-color:#0A4C8E}
 .hero-photo{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:3px solid var(--accent2);margin-bottom:22px;display:block;background:var(--panel2)}
 .hero-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .kicker a{color:inherit}

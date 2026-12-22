@@ -86,7 +86,7 @@ Edit `_config.yml`:
 
 - **Home page:** Edit `index.md`
 - **Research:** Edit `research.md`
-- **Publications:** Edit `publications.md`
+- **Publications:** Edit the entries in `publications_build.py` and run it. It writes them into `research.md`
 - **Teaching:** Edit `teaching.md`
 - **CV:** Edit `cv.md`
 
@@ -106,7 +106,7 @@ Edit `assets/css/style.css` to modify:
 ├── Gemfile              # Ruby dependencies
 ├── index.md             # Home page
 ├── research.md          # Research page
-├── publications.md      # Publications page
+├── publications.html    # Sends old links to the Research page
 ├── teaching.md          # Teaching page
 ├── cv.md                # CV page
 ├── assets/

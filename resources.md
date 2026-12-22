@@ -4,29 +4,29 @@ title: Resources
 permalink: /resources/
 kicker: "Resources"
 heading: "Resources"
-lead: "Templates and materials from my lab that others are welcome to use. If you use one and find a problem, email me at ssreehari [at] utep [dot] edu."
+lead: "These are templates and materials from my lab, and you are welcome to use them. If you find a problem, please email me at ssreehari [at] utep [dot] edu."
 ---
 
-Talks I recommend, on whales, conservation, and the risks of AI, and learning resources sorted by topic are on the [CICI Lab resources page]({{ site.lab_url | relative_url }}resources.html).
+I also recommend some talks on whales, conservation, and the risks of AI, and some books and courses. You will find them on the [CICI Lab resources page]({{ site.lab_url | relative_url }}resources.html).
 
 ## CICI Slides: a LaTeX slide theme
 
-CICI Slides is the LaTeX slide theme my lab uses for research talks, lectures, and handouts. It runs on the Beamer class, so `\pause`, overlays, and frames from existing Beamer decks keep working, while the slides take a clean, plain look modeled on my own research-talk decks. The whole theme is one file, `beamerthemecici.sty`, which sits next to your `.tex` file.
+We use CICI Slides in my lab for research talks, lectures, and handouts. It is a LaTeX theme built on Beamer, so you can still use `\pause`, overlays, and frames from your old Beamer slides. I based the look on the slides I make for my own research talks. The whole theme is one file, `beamerthemecici.sty`. Put it in the same folder as your `.tex` file.
 
-The theme has three looks, chosen with one option:
+You can choose one of three looks:
 
 | Look | Option | Use it for |
 | --- | --- | --- |
 | Standard | `look=standard` (default) | Research talks, lectures, group meetings |
-| Plenary | `look=plenary` | Keynote-style talks: dark slides, large centered type, one idea per slide |
-| Handout | `look=handout` | Pages people read later: a cover, then dense three-column notes |
+| Plenary | `look=plenary` | Keynote-style talks with dark slides and large centered type |
+| Handout | `look=handout` | Handouts with a cover page and three columns |
 
-Along with the usual Beamer pieces, it adds two slide layouts (title on top, or title at the left with highlights under it), tags, a question bar that leads into the next slide, takeaway bars, image stacks, boxes and arrows, explained equations, citations printed at the bottom of each slide, a spotlight, quizzes, video and GIFs, and a named color palette with a pine green accent.
+You can put the title at the top of the slide, or at the left with your main points under it. There are commands for explaining the parts of an equation, drawing boxes and arrows, stacking images, adding videos and quizzes, and printing citations at the bottom of a slide. The default color is pine green, and you can change it.
 
 ### Downloads
 
 <ul class="download-list">
-{% include download.html file="/assets/resources/cici-theme-v2.2.zip" label="CICI Slides theme, v2.2 (.zip)" note="The theme file, a starter deck, and the three demo decks with their sources" %}
+{% include download.html file="/assets/resources/cici-slides-v2.2.zip" label="CICI Slides, version 2.2 (.zip)" note="The theme file, a starter deck, and the three demo decks with their sources" %}
 {% include download.html file="/assets/resources/cici-slides-manual.pdf" label="User manual (PDF)" note="Install, options, every command, and troubleshooting" %}
 {% include download.html file="/assets/resources/demo.pdf" label="Sample deck: standard look (PDF)" %}
 {% include download.html file="/assets/resources/demo-plenary.pdf" label="Sample deck: plenary look (PDF)" %}
@@ -41,7 +41,7 @@ You need a full TeX distribution (TeX Live, MacTeX, or MiKTeX). Unzip the theme,
 latexmk -lualatex talk.tex
 ```
 
-Compile at least twice, because equation labels, pinned images, and arrows take their positions from the second run. A minimal deck looks like this:
+Compile at least twice, because the labels on equations, the arrows, and some images are only in the right place after the second run. Here is a short example:
 
 ```latex
 \documentclass[aspectratio=169,9pt]{beamer}
@@ -64,10 +64,10 @@ Compile at least twice, because equation labels, pinned images, and arrows take 
     \item First point
     \item Second point, with \important{the key term} marked
   \end{itemize}
-  \takeaway{The one sentence this slide should leave behind.}
+  \takeaway{The one sentence you want people to remember.}
 \end{frame}
 
 \end{document}
 ```
 
-Options go in the brackets of `\usetheme`, for example `\usetheme[look=plenary, accent=GreekBlue, logo=first]{cici}`. The manual lists every option and command, and `starter.tex` in the zip is a fuller first deck to copy from.
+Options go in the brackets of `\usetheme`, for example `\usetheme[look=plenary, accent=GreekBlue, logo=first]{cici}`. You will find every option and command in the manual. For a longer example, open `starter.tex` in the zip file.

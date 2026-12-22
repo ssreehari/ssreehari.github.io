@@ -1,4 +1,4 @@
-# Builds publications.md. Edit the entries below, then run: python3 publications_build.py
+# Builds the publications part of research.md. Edit the entries below, then run: python3 publications_build.py
 # Each paper gets small buttons: Abstract (opens the official abstract page), Key idea,
 # Applications, Cite (BibTeX) and Full paper. A button is left out when its field is empty.
 import html, pathlib, re
@@ -245,11 +245,14 @@ def section(items):
     return '{% raw %}<div class="pub-list">\n' + "\n".join(entry(p) for p in items) + "\n</div>{% endraw %}"
 
 
-md = pathlib.Path(__file__).with_name("publications.md")
+md = pathlib.Path(__file__).with_name("research.md")
 s = md.read_text()
-front = s[: s.index("\n---\n", 4) + 5]
-books_patents = s[s.index("## Books in preparation"): s.index("## Theses")]
-body = (front + "\n## Journal articles\n\n" + section(JOURNALS) + "\n\n## Conference proceedings\n\n" + section(CONFS)
-        + "\n\n" + books_patents + "## Theses\n\n" + section(THESES) + "\n")
-md.write_text(body)
+START = "<!-- publications: start. This part is written by publications_build.py -->\n"
+END = "<!-- publications: end -->"
+i, j = s.index(START) + len(START), s.index(END)
+old = s[i:j]
+books_patents = old[old.index("### Books in preparation"): old.index("### Theses")]
+new = ("\n### Journal articles\n\n" + section(JOURNALS) + "\n\n### Conference proceedings\n\n" + section(CONFS)
+       + "\n\n" + books_patents + "### Theses\n\n" + section(THESES) + "\n\n")
+md.write_text(s[:i] + new + s[j:])
 print("wrote", md, len(JOURNALS) + len(CONFS) + len(THESES), "entries")

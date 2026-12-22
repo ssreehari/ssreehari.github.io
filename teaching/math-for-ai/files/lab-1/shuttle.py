@@ -196,6 +196,62 @@ def _sigmoid(z):
     return 1 / (1 + np.exp(-np.clip(z, -40, 40)))
 
 
+# ---- The chatbot ----------------------------------------------------------------------------
+def llm_prompt(flights, examples=20, hint="", column=None, title=""):
+    """Write a prompt for a chatbot. The first flights come with the right answer.
+
+    hint     extra sentences that we add to the instructions
+    column   one more number for every reading, with the same shape as flights.accel
+    title    the name of that column
+    """
+    lines = [
+        "Below are readings from simulated space shuttle flights. In every flight, both",
+        "temperature sensors on one engine start to climb after about 4 seconds. In some",
+        "flights, that engine is failing and has lost 3% to 20% of its thrust (answer E).",
+        "In the others, the engine is fine and its two sensors have failed (answer S).",
+        "Each flight has one row for each second, with the time after liftoff in seconds,",
+        "the acceleration in m/s^2, and six temperatures, two for each engine (1.00 is normal).",
+        f"The first {examples} flights come with the right answer. For flights {examples + 1} to {len(flights)},",
+        "please answer E or S, one line for each flight, for example: 21 E",
+        "Please do not write or run any code.",
+    ]
+    if title:
+        lines.append(f"The last column is {title}.")
+    if hint:
+        lines.append(hint)
+
+    def seconds(x):  # the average of the five readings in each second
+        return x.reshape(*x.shape[:-1], -1, 5).mean(-1)
+
+    a, temp, time = seconds(flights.accel), seconds(flights.temperature), seconds(flights.time)
+    extra = None if column is None else seconds(np.asarray(column, float))
+    for i in range(len(flights)):
+        answer = f", answer {'E' if flights.failing[i] else 'S'}" if i < examples else ""
+        lines.append(f"\nFlight {i + 1}{answer}")
+        for k in range(a.shape[1]):
+            row = [f"{time[i, k]:.1f}", f"{a[i, k]:.2f}"] + [f"{x:.2f}" for x in temp[i, :, k]]
+            if extra is not None:
+                row.append(f"{extra[i, k]:.4f}")
+            lines.append(" ".join(row))
+    return "\n".join(lines)
+
+
+def read_answers(text, flights, examples=20):
+    """Count how many of the chatbot's answers are right. Missing answers count as wrong."""
+    import re
+
+    found = {int(i): x.upper() for i, x in re.findall(r"(\d+)\W+([ESes])\b", text)}
+    numbers = range(examples + 1, len(flights) + 1)
+    if not any(i in found for i in numbers):
+        print("Not yet. Paste the chatbot's answers between the quotation marks first.")
+        return None
+    missing = [i for i in numbers if i not in found]
+    if missing:
+        print(f"{len(missing)} answers are missing, and we count them as wrong.")
+    right = [found.get(i) == ("E" if flights.failing[i - 1] else "S") for i in numbers]
+    return np.array(right)
+
+
 # ---- Checks ---------------------------------------------------------------------------------
 def _filled(*values):
     if any(v is None or v is Ellipsis for v in values):

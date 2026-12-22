@@ -4,7 +4,7 @@ title: Teaching
 permalink: /teaching/
 kicker: "Teaching"
 heading: "Teaching"
-lead: "I teach mathematics through stories and examples first, and bring in the formal definitions once students have a feel for the idea. In my courses, students tie each concept to an application, write code alongside the theory, try ideas on real data, and build fluency through worked examples that grow harder step by step."
+lead: "I like to begin with a story or an example, and I give the formal definition once students have a feel for the idea. In my courses, students write code, work with real data, and practice with examples that get harder as we go."
 ---
 
 ## Current courses

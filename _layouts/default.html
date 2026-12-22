@@ -21,7 +21,7 @@
 
 <header class="top"><div class="top-bars" aria-hidden="true"><svg viewBox="0 0 700 900" preserveAspectRatio="xMaxYMin slice" width="100%" height="100%"><polygon points="150,0 152,0 -217,900 -219,900" style="fill:var(--stripe-b)" opacity="1"></polygon><polygon points="196,0 206,0 -163,900 -173,900" style="fill:var(--stripe-a)" opacity="1"></polygon><polygon points="262,0 308,0 -61,900 -107,900" style="fill:var(--stripe-a)" opacity="1"></polygon><polygon points="330,0 333,0 -36,900 -39,900" style="fill:var(--accent2)" opacity="0.45"></polygon><polygon points="352,0 367,0 -2,900 -17,900" style="fill:var(--accent2)" opacity="0.9"></polygon><polygon points="392,0 394,0 25,900 23,900" style="fill:var(--stripe-b)" opacity="1"></polygon><polygon points="430,0 460,0 91,900 61,900" style="fill:var(--stripe-b)" opacity="0.8"></polygon><polygon points="486,0 490,0 121,900 117,900" style="fill:var(--stripe-a)" opacity="1"></polygon><polygon points="520,0 630,0 261,900 151,900" style="fill:var(--stripe-a)" opacity="1"></polygon><polygon points="648,0 654,0 285,900 279,900" style="fill:var(--accent2)" opacity="0.35"></polygon><polygon points="672,0 674,0 305,900 303,900" style="fill:var(--stripe-b)" opacity="1"></polygon></svg></div><div class="wrap">
 {% unless page.url == "/" %}<a class="brand-name" href="{{ '/' | relative_url }}">{{ site.author.name }}</a>{% endunless %}
-{% assign nav = "About|/,Research|/research/,Publications|/publications/,Teaching|/teaching/,Resources|/resources/,CV|/cv/" | split: "," %}
+{% assign nav = "About|/,Research|/research/,Teaching|/teaching/,Resources|/resources/,CV|/cv/" | split: "," %}
 <nav class="nav" aria-label="Main">
 {% for item in nav %}{% assign parts = item | split: "|" %}{% assign link = parts[1] %}{% assign active = false %}{% if page.url == link %}{% assign active = true %}{% endif %}{% if link != "/" %}{% assign prefix = page.url | slice: 0, link.size %}{% if prefix == link %}{% assign active = true %}{% endif %}{% endif %}<a href="{{ link | relative_url }}"{% if active %} aria-current="page"{% endif %}>{{ parts[0] }}</a>{% endfor %}
 <a class="lab-link" href="{{ site.lab_url | relative_url }}">CICI Lab</a>
@@ -63,8 +63,8 @@
 <div class="dlg" id="print-ask" role="dialog" aria-modal="true" aria-labelledby="print-q">
 <div class="box">
 <h2 id="print-q">Do you really want to print this page?</h2>
-<p>Save paper, save the planet. This page stays up to date online, and it reads well on a phone.</p>
-<p class="muted">If you still need a paper copy, the page switches to a white background first to save ink.</p>
+<p>Save paper, save the planet. You can always find the latest version online, and it is easy to read on a phone.</p>
+<p class="muted">If you still need a paper copy, we will switch the page to a white background first to save ink.</p>
 <div class="row">
 <button class="btn ghost" id="print-no" type="button">Keep it on screen</button>
 <button class="btn" id="print-yes" type="button">Show the print version</button>

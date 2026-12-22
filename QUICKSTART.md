@@ -94,7 +94,7 @@ bundle exec jekyll serve
 2. **Edit pages:**
    - `index.md` - Home page
    - `research.md` - Research interests
-   - `publications.md` - Your papers
+   - `research.md` - Your research and papers
    - `teaching.md` - Teaching experience
    - `cv.md` - CV summary
 

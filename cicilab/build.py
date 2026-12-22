@@ -8,7 +8,7 @@ TEACH = PI_SITE + "/teaching/"
 EMAIL = "ssreehari@utep.edu"
 
 PAGES = [("index.html", "About"), ("research.html", "Research"), ("members.html", "Members"),
-         ("teaching.html", "Teaching"), ("software.html", "Software"), ("resources.html", "Resources"), ("contact.html", "Contact")]
+         ("teaching.html", "Teaching"), ("resources.html", "Resources"), ("contact.html", "Contact")]
 
 e = html.escape
 import time
@@ -25,7 +25,7 @@ def page(fname, title, desc, body):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full)}</title>
-<meta name="claude:search" content="The CICI Lab website: a research group page with about, research, members, teaching, software, resources and contact pages, in white or charcoal with Greek blue and light Greek blue. Visitors read about projects, publications and courses, and find talks and learning material.">
+<meta name="claude:search" content="The CICI Lab website: a research group page with about, research, members, teaching, resources and contact pages, in white or charcoal with Greek blue and light Greek blue. Visitors read about projects, publications and courses, and find talks and learning material.">
 <meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(full)}">
 <meta property="og:description" content="{e(desc)}">
@@ -60,7 +60,7 @@ def page(fname, title, desc, body):
 <div class="dlg" id="print-ask" role="dialog" aria-modal="true" aria-labelledby="print-q">
 <div class="box">
 <h2 id="print-q">Do you really want to print this page?</h2>
-<p>Save paper, save the planet. Everything here stays up to date online, and it reads well on a phone.</p>
+<p>Save paper, save the planet. You can always find the latest version online, and it is easy to read on a phone.</p>
 <p class="muted">If you still need a paper copy, we will switch the page to a white background first to save ink.</p>
 <div class="row">
 <button class="btn ghost" id="print-no" type="button">Keep it on screen</button>
@@ -86,14 +86,14 @@ def band(inner, alt=False, id=None):
 
 # ---------------------------------------------------------------- shared content
 TOPICS = [
-    ("Small reasoning models on everyday devices", "Models that reason well with little memorized knowledge, small enough to run on a phone or laptop."),
-    ("Learning without sharing data", "Separable and federated learning for institutions that cannot share raw data, such as hospitals and field stations."),
-    ("Multimodal sensing for ocean health", "Combining satellite imagery, animal tag telemetry, hydrophones and weather records to understand whale movement and ocean condition."),
-    ("Computational imaging and inverse problems", "Reconstruction for MRI and microscopy, building on Plug-and-Play Priors and Consensus Equilibrium."),
-    ("Learning across patients to adapt cancer treatment", "Using treatment records from a cohort to propose better next steps for an individual patient."),
-    ("Reliable agents built from small, tested parts", "Composing AI agents from units that can each be tested, then reused across tasks."),
-    ("The energy and water cost of AI", "Measuring the energy and water that large models use, and designing methods that solve the same problems with far less."),
-    ("Economics after generative AI", "The state an economy settles into after a sequence of new technologies, regulations and ways of living."),
+    ("Small reasoning models on everyday devices", "We want models that can reason well without memorizing much, and that are small enough for a phone or a laptop."),
+    ("Learning without sharing data", "We work on separable and federated learning for places that cannot share their data, such as hospitals and field stations."),
+    ("Multimodal sensing for ocean health", "We want to combine satellite images, whale tags, underwater recordings and weather data to study whales and the health of the ocean."),
+    ("Computational imaging and inverse problems", "We reconstruct images in MRI and microscopy, often with Plug-and-Play Priors or Consensus Equilibrium."),
+    ("Learning across patients to adapt cancer treatment", "We use the treatment records of many patients to suggest the next step for one patient."),
+    ("Reliable agents built from small, tested parts", "We build AI agents from small parts that we can test one at a time and use again."),
+    ("The energy and water cost of AI", "We measure how much energy and water we use when we run large models, and we look for ways to solve the same problems with much less."),
+    ("Economics after generative AI", "We study how the economy may settle after new technologies, new regulation and new ways of life."),
 ]
 def topics_html():
     return '<ul class="topics">' + "".join(f"<li><b>{e(t)}</b>{e(d)}</li>" for t, d in TOPICS) + "</ul>"
@@ -104,9 +104,9 @@ TOPICS_NOTE = (f'<p>If one of these is close to your work, please write to Prof.
 
 # ---------------------------------------------------------------- About
 pillars = [
-    ("Sustainable and responsible AI", "We build small models that keep reasoning separate from memorized facts. Such models can run on phones and laptops and use far less power and water than models in data centers."),
-    ("Planetary health", "We are starting an ocean research program that will combine satellite, tag and acoustic data to study how whales move and how human activity changes their behavior."),
-    ("Human technology", "We reconstruct images from incomplete measurements, and we study how treatment records from many patients can guide care for a new patient."),
+    ("Sustainable and responsible AI", "We build small models in which we keep reasoning apart from memorized facts. We can run them on phones and laptops, with far less power and water than we need for the models in data centers."),
+    ("Planetary health", "We are starting a research program on the ocean. We will use satellite images, whale tags and underwater sound to study where whales go, and how their behavior changes because of what people do."),
+    ("Human technology", "We make images from incomplete measurements, for example in MRI. We also study how doctors can use the treatment records of many patients to care for a new one."),
 ]
 news = [
     ("Dec 2026", "Prof. Sreehari presented the poster “Reasoning-Forward Models: Shrinking the Data Center Footprint of Super Intelligence by Separating Reasoning from Memorized Knowledge” at the AGU Fall Meeting in San Francisco."),
@@ -125,57 +125,55 @@ about += band('<h2>Three areas of work</h2><div class="grid">' + "".join(
     f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in pillars) + "</div>")
 questions = [
     ("Combining imperfect evidence",
-     "When many weak and varied sources of evidence, such as satellite images, animal tags, sensors and patient records, give a better estimate than one strong source, and how far the combined estimate can be trusted. We study how to combine such records without moving all the data to one place."),
+     "We often have many sources of evidence, such as satellite images, animal tags and patient records, and none of them is very good alone. We study how to combine them, when we do better with all of them than with one good source, and how far we can trust the result. We also want to do this without moving all the data to one place."),
     ("Separating reasoning from knowledge",
-     "How to keep a model's reasoning apart from the facts it has memorized, so that a small model can reason well within a field and retrieve facts only when a question needs them."),
+     "People can reason well about a subject and look up the facts they have forgotten. We want to build small models that work in the same way."),
     ("Training small language models",
-     "How to train small language models that run on phones and laptops, use far less energy and water than models in data centers, and still solve hard reasoning problems."),
+     "We study how to train language models that are small enough for a phone or a laptop and can still solve hard problems. We need much less energy and water to run them."),
     ("The economy after generative AI",
-     "The state an economy settles into after generative AI and the changes that follow it, such as new technologies, new ways of working, regulation and government action."),
+     "We study how the economy may settle after generative AI, and how this depends on new technologies, new ways of working, regulation and government action."),
 ]
 about += band('<h2>Our research questions</h2>'
-              '<p>We work on several questions at once. Each project on the <a href="research.html">research page</a> addresses one or more of them.</p>'
+              '<p>These are the questions we work on now. You can read about our projects on the <a href="research.html">research page</a>.</p>'
               '<ul class="topics qs">' + "".join(f"<li><b>{e(t)}</b>{e(d)}</li>" for t, d in questions) + '</ul>', alt=True)
 about += band('<h2>Recent</h2><ul class="clean">' + "".join(
     f'<li><span class="year">{e(d)}</span>{t if "<a " in t else e(t)}</li>' for d, t in news) + "</ul>")
 about += band('<h2>Join the lab</h2>'
               '<p>We have <mark>two open PhD positions</mark>, and we take a few junior and senior undergraduates each year through the ECE undergraduate research program. '
-              'Students in the lab work toward fluency in mathematics and clear technical writing.</p>'
+              'In the lab, you will learn to speak mathematics fluently and to write clearly.</p>'
               '<p><a class="btn" href="apply.html">How to apply</a> <a class="btn ghost" href="contact.html">Contact the lab</a></p>', alt=True, id="join")
 
 # ---------------------------------------------------------------- Research
 projects = [
     ("ENTIRE: An Ensemble of Tiny Reasoners", "Active", "Sustainable AI",
-     "Large language models store facts and reasoning in the same weights, which makes them large and expensive to run. In ENTIRE, we separate the two. "
-     "Small expert reasoners for physics, mathematics, biology, economics and other fields hold the rules of their domain, a router chooses the expert for each question, "
-     "and a knowledge fetcher retrieves facts only when a question needs them. A small language model converts the question into a graph of entities and relations. "
-     "Each model reports when it does not know an answer. Our goal is to show that models small enough for a phone can solve most reasoning problems that today need a data center.",
+     "In a large language model, facts and reasoning are stored together. This is one reason why these models are so large and expensive to run. In ENTIRE, we keep the two apart. "
+     "We train a small model to reason in each field, such as physics, mathematics, biology or economics. When we get a question, we turn it into a graph with a small language model, "
+     "and we choose the right expert for it. We look up facts only when we need them. If a model does not know the answer, we want it to say so. "
+     "We hope to show that we can solve most reasoning problems with models small enough for a phone.",
      "First presented at the AGU Fall Meeting, December 2026."),
     ("AI for Everyone", "Active", "Sustainable AI",
-     "Hospitals, field stations and companies often cannot share their data. We study separable learning, in which the data stays at each site and only trained models are shared, "
-     "together with federated learning under differential privacy. The central question is how a model trained on one site's data should change what we learn from another site's data, "
-     "so that small local models can be merged into one shared model.", ""),
+     "Hospitals, field stations and companies often cannot share their data. We want to help them learn from each other anyway. In separable learning, the data stays at each site, and we share only the trained models. "
+     "We also work on federated learning with differential privacy. Our main question is how to combine the small models from different sites into one model that works for everyone.", ""),
     ("Multimodal fusion for ocean health", "Starting 2027", "Planetary health",
-     "We are starting an ocean research program within the lab. It will combine satellite imagery, whale tag telemetry, hydrophone recordings, weather and seasonal data "
-     "to map whale activity and migration, beginning with the North Atlantic right whale and the Rice's whales and sperm whales of the Gulf of Mexico. "
-     "We want to help plan shipping routes that protect wildlife at little added cost. We also plan to estimate, as an inverse problem, "
-     "the smallest change in human activity that would produce a specific improvement in ocean condition.", ""),
+     "We are starting a research program on the ocean. We will combine satellite images, whale tags, underwater recordings and weather data to map where whales are and how they migrate. "
+     "We begin with the North Atlantic right whale, and with the Rice's whales and sperm whales of the Gulf of Mexico. We want to help plan shipping routes that are safer for whales and cost only a little more. "
+     "We also want to work out the smallest change in human activity that would make a part of the ocean healthier.", ""),
     ("Atomic Agents: Light, Testable, Reusable", "Active", "Sustainable AI",
-     "AI agents fail in ways that are hard to trace. We build agents from small units we call atoms. Each atom makes one call to the outside world or one decision, "
-     "has fixed inputs and outputs, and has a post-condition, so it can be tested on its own. We select a dictionary of atoms from logged agent traces "
-     "and compose new agents from it. Joint work with Shruthi Kubatur.", ""),
+     "When an AI agent fails, it is often hard to find out why. We build agents from small parts that we call atoms. In each atom, we make one decision or one call to the outside world. "
+     "We fix its inputs and outputs and give it a post-condition, so that we can test it by itself. We choose our atoms from the logs of earlier agents, and we build new agents from them. "
+     "This is joint work with Shruthi Kubatur.", ""),
     ("Learning the rules of cancer evolution", "In development", "Human technology",
-     "We are developing methods that learn from treatment records across many patients and propose the next treatment step for an individual patient, starting with lung cancer. "
-     "Pooling evidence across patients gives clinicians an advantage over a disease that evolves separately in each person. "
-     "Joint work with Daniel Heller (Memorial Sloan Kettering Cancer Center).", ""),
+     "We learn from the treatment records of many patients, and we use this to suggest the next step for one patient. We are starting with lung cancer. "
+     "A cancer evolves separately in each person, but doctors can learn from all of their patients, and we want to use that advantage. "
+     "This is joint work with Daniel Heller (Memorial Sloan Kettering Cancer Center).", ""),
     ("Tracing artifacts in generated images", "Active", "Human technology",
-     "Diffusion models build an image through many denoising steps. When an image contains an artifact or a hallucinated object, "
-     "we trace it to the step that introduced it and to the assumption about the image made at that step, so that the step can be corrected.", ""),
+     "In a diffusion model, we make an image in many small steps. Sometimes we see something in the image that should not be there. "
+     "We trace it back to the step where it first appeared, and to the assumption we made about the image in that step. We can then correct the step.", ""),
     ("Acoustic treatment for solid tumors", "Planned", "Human technology",
-     "We plan to study focused ultrasound treatment for solid tumors, with treatment planned for each patient. This work begins in the lab's third year.", ""),
+     "We plan to study how to treat solid tumors with focused ultrasound, with a treatment plan for each patient. We will begin this work in the lab's third year.", ""),
     ("Economics after generative AI", "Early stage", "Collective impact",
-     "We study the state an economy converges to after a sequence of interventions, such as new technologies, new ways of life, regulation and government action. "
-     "We draw on economic theory, control theory, behavioral science and history.", ""),
+     "We study how the economy may settle after generative AI, as we get new technologies, new ways of life, new regulation and new government policies. "
+     "We use ideas from economics, control theory, behavioral science and history.", ""),
 ]
 def tagcls(s):
     return {"Active": "tag", "Starting 2027": "tag soft", "In development": "tag soft"}.get(s, "tag dim")
@@ -186,7 +184,7 @@ proj_html = '<div class="projects">' + "".join(
     + (f'<p class="muted">{e(n)}</p>' if n else "") + "</div></article>" for (t, s, a, d, n), fig in zip(projects, FIGS)) + "</div>"
 
 # Only work published or presented since the lab was founded on September 1, 2026.
-# Earlier work is on Prof. Sreehari's own publications page.
+# Earlier work is on Prof. Sreehari's own research page.
 LAB_PUBS = [
     ("2026", "Reasoning-forward models: shrinking the data center footprint of super intelligence by separating reasoning from memorized knowledge", "S. Sreehari", "AGU Fall Meeting, poster U23B-2867", ""),
 ]
@@ -199,20 +197,20 @@ def pubs(items):
     return "".join(out)
 
 research = hero("Research", "Projects and publications",
-                "Our projects range from small reasoning models and AI agents to ocean sensing, imaging, cancer treatment "
+                "We work on small reasoning models, AI agents, ocean health, imaging, cancer treatment "
                 "and the economics of generative AI.")
-research += band("<h2>Projects</h2><p>Please write to us for details on any project.</p>" + proj_html)
+research += band("<h2>Projects</h2><p>If you would like to know more about a project, please write to us.</p>" + proj_html)
 research += band('<h2>Foundations</h2>'
                  '<p>Much of our imaging work builds on Plug-and-Play (PnP) Priors, which Prof. Sreehari developed during his PhD at Purdue. '
-                 'With PnP, a denoiser can act as the prior model in an imaging inverse problem, so a reconstruction method can use the best available denoiser without changing the physical model. '
+                 'To reconstruct an image from few measurements, we need to know something about what the image should look like. With PnP, we use a denoiser for this. We can then choose the best denoiser we have, and we do not need to change our model of the physics. '
                  'PnP is used in more than 100 research labs and in Samsung Galaxy fingerprint sensors. '
-                 'Consensus Equilibrium, developed with colleagues, extends the idea to several models that must agree on one answer.</p>'
+                 'Prof. Sreehari later worked with colleagues on Consensus Equilibrium, in which we combine several models and look for an answer on which they all agree.</p>'
                  '<p>This work received the IEEE Signal Processing Society Young Author Best Paper Award (2018) and the SIAM Imaging Sciences Best Paper Prize (2020). '
                  'It has been applied to electron microscopy, MRI reconstruction and biometric sensing.</p>', alt=True)
 research += band("<h2>Topics for collaboration</h2>" + TOPICS_NOTE + topics_html(), id="collaborate")
 research += band('<h2>Publications</h2>'
                  '<p>This list contains only publications from September 1, 2026, when the lab was founded. '
-                 f'For a list of Prof. Sreehari’s publications, visit <a href="{PI_SITE}/publications/">his publications page</a>.</p>'
+                 f'For a list of Prof. Sreehari’s publications, visit <a href="{PI_SITE}/research/#publications">his research page</a>.</p>'
                  + pubs(LAB_PUBS), alt=True, id="publications")
 
 # ---------------------------------------------------------------- Members
@@ -236,7 +234,7 @@ mentees = [
     ("Maliha Hossein", "Purdue University, 2016", "Undergraduate research in image processing"),
 ]
 members = hero("Members", "People of the CICI Lab",
-               "The lab began at UTEP in 2026. Its members are its director, two undergraduate researchers and collaborators at UTEP and other institutions.", stripes=False)
+               "The lab began at UTEP in 2026. We have two undergraduate researchers, and we work with collaborators at UTEP and other institutions.", stripes=False)
 members += band('<div class="grid" style="grid-template-columns:minmax(0,1fr)"><div class="card person">'
                 '<span class="role">Director and principal investigator</span><h2 style="margin-bottom:6px">Prof. Suhas Sreehari</h2>'
                 '<p>Prof. Sreehari is an Assistant Professor of Electrical and Computer Engineering at The University of Texas at El Paso. '
@@ -275,7 +273,7 @@ members += band('<h2>Past mentees</h2><p class="muted">People Prof. Sreehari men
 current = [
     ("ECE 4390 / 5390 / 6390", "Mathematics for Artificial Intelligence", "Spring 2027 · Tuesday and Thursday, 9:00 to 10:20 am · Classroom Building C304",
      "A graduate-level course open to upper-level undergraduates and graduate students, and an ECE elective. It has four computer labs, an open-notes midterm, "
-     "an oral final exam with a presentation and one field trip, with some classes taught outdoors around live examples. "
+     "an oral final exam with a presentation, and one field trip, and we have some classes outdoors. "
      "By the end of the course, students should be able to speak mathematics fluently.", TEACH + "math-for-ai/"),
 ]
 past = [
@@ -309,14 +307,14 @@ videos = [
     ]),
     ("Risks and responsibilities of AI", [
         ("The catastrophic risks of AI, and a safer path", "Yoshua Bengio · TED2025", "One of the founders of deep learning explains why agentic AI worries him and describes a safer direction.", "https://www.ted.com/talks/yoshua_bengio_the_catastrophic_risks_of_ai_and_a_safer_path"),
-        ("3 principles for creating safer AI", "Stuart Russell · TED2017", "Russell argues that machines should remain uncertain about human preferences, and explains why that makes them safer.", "https://www.ted.com/talks/stuart_russell_3_principles_for_creating_safer_ai"),
+        ("3 principles for creating safer AI", "Stuart Russell · TED2017", "Russell explains why a machine is safer when it is not sure about what people want.", "https://www.ted.com/talks/stuart_russell_3_principles_for_creating_safer_ai"),
         ("AI is dangerous, but not for the reasons you think", "Sasha Luccioni · TEDWomen 2023", "The present-day costs of AI, including carbon emissions, energy use, copyright and bias.", "https://www.ted.com/talks/119420"),
-        ("How I'm fighting bias in algorithms", "Joy Buolamwini · TEDxBeaconStreet 2016", "How a face detector that could not see her face led to the Algorithmic Justice League.", "https://www.ted.com/talks/joy_buolamwini_how_i_m_fighting_bias_in_algorithms"),
+        ("How I'm fighting bias in algorithms", "Joy Buolamwini · TEDxBeaconStreet 2016", "Buolamwini found that a face detector could not see her face, and she went on to start the Algorithmic Justice League.", "https://www.ted.com/talks/joy_buolamwini_how_i_m_fighting_bias_in_algorithms"),
     ]),
 ]
 learning = [
     ("Linear algebra", [
-        ("Essence of Linear Algebra", "Grant Sanderson (3Blue1Brown) · video series", "The geometric picture behind matrices, determinants and eigenvectors. Watch this before any course.", "https://www.3blue1brown.com/topics/linear-algebra"),
+        ("Essence of Linear Algebra", "Grant Sanderson (3Blue1Brown) · video series", "Short animated videos on matrices, determinants and eigenvectors. Watch these before you take a course.", "https://www.3blue1brown.com/topics/linear-algebra"),
         ("18.06 Linear Algebra", "Gilbert Strang · MIT OpenCourseWare", "The classic full course, with lectures and problem sets.", "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"),
     ]),
     ("Probability and statistics", [
@@ -331,10 +329,10 @@ learning = [
         ("Signals and Systems (RES.6-007)", "Alan V. Oppenheim · MIT OpenCourseWare", "Video lectures on the foundations of signal processing.", "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/"),
     ]),
     ("Machine learning", [
-        ("Mathematics for Machine Learning", "Deisenroth, Faisal, Ong · free book", "The linear algebra, calculus and probability that machine learning uses, in one place.", "https://mml-book.github.io/"),
+        ("Mathematics for Machine Learning", "Deisenroth, Faisal, Ong · free book", "The linear algebra, calculus and probability you need for machine learning, in one book.", "https://mml-book.github.io/"),
         ("Deep Learning: Foundations and Concepts", "Chris Bishop and Hugh Bishop · book, free to read online", "A modern textbook on deep learning.", "https://www.bishopbook.com/"),
         ("Neural Networks: Zero to Hero", "Andrej Karpathy · video course", "Build neural networks and a small language model from scratch, in code.", "https://karpathy.ai/zero-to-hero.html"),
-        ("Practical Deep Learning for Coders", "fast.ai · free course", "A top-down course that gets you training models in the first lesson.", "https://course.fast.ai/"),
+        ("Practical Deep Learning for Coders", "fast.ai · free course", "A practical course in which you train a model in the first lesson.", "https://course.fast.ai/"),
     ]),
     ("Information theory", [
         ("Information Theory, Inference, and Learning Algorithms", "David MacKay · free book", "Information theory and Bayesian inference in one book.", "https://www.inference.org.uk/itila/book.html"),
@@ -349,11 +347,6 @@ def res_groups(groups):
         out += f'<h3 style="margin-top:30px">{e(g)}</h3><div class="grid">' + "".join(
             f'<div class="card res"><a class="t" href="{u}">{e(t)}</a><span class="meta">{e(m)}</span><span>{e(d)}</span></div>' for t, m, d, u in items) + "</div>"
     return out
-resources = hero("Resources", "Talks and learning resources",
-                 "Talks on whales, the ocean, conservation and the risks of AI, and free material we recommend to students learning the mathematics behind our work.", stripes=False)
-resources += band("<h2>Talks</h2>" + res_groups(videos))
-resources += band("<h2>Learning by topic</h2><p>Most of these are free. In each group, we suggest starting with the first item.</p>" + res_groups(learning), alt=True)
-
 # ---------------------------------------------------------------- Software
 COURSE = TEACH + "math-for-ai/"
 COLAB = "https://colab.research.google.com/github/ssreehari/ssreehari.github.io/blob/main/teaching/math-for-ai/files/"
@@ -362,7 +355,7 @@ SOFTWARE = [  # group, note, [(name, status, description, [(link text, address)]
         ("CICI Slides", "Version 2.2",
          "A LaTeX theme for research talks, lectures and handouts. We can explain the parts of an equation, build up a slide one click at a time, "
          "and make a talk and its handout from the same file. It is built on Beamer.",
-         [("About the theme", PI_SITE + "/resources/"), ("Manual (PDF)", PI_SITE + "/assets/resources/cici-slides-manual.pdf")]),
+         [("Download (.zip)", PI_SITE + "/assets/resources/cici-slides-v2.2.zip"), ("User manual (PDF)", PI_SITE + "/assets/resources/cici-slides-manual.pdf"), ("Sample slides (PDF)", PI_SITE + "/assets/resources/demo.pdf"), ("About the theme", PI_SITE + "/resources/")]),
         ("CICI Slides app", "In development",
          "A desktop app for people who would rather edit slides by pointing and typing. Each slide appears as LaTeX typesets it, "
          "and every change is saved in the LaTeX file. We have run it on Linux, and we have not tested it on Mac or Windows yet.", []),
@@ -370,7 +363,7 @@ SOFTWARE = [  # group, note, [(name, status, description, [(link text, address)]
     ("Teaching", "We wrote these for Mathematics for Artificial Intelligence. Anyone may use them to learn.", [
         ("Shuttle launch lab", "Lab 1 of 4",
          "A Python notebook in which we find the exhaust velocity of the space shuttle’s engines from NASA data, and use it to help a small neural network "
-         "tell a failing engine from a failed sensor. It includes simulated flights and a neural network written in NumPy.",
+         "work out whether an engine or its sensors have failed. It includes simulated flights and a neural network written in NumPy.",
          [("Open in Colab", COLAB + "lab-1/lab-1.ipynb"), ("Code (.zip)", COURSE + "files/lab-1/lab-1-code.zip"), ("Manual (PDF)", COURSE + "files/lab-1/lab-1-manual.pdf")]),
         ("Python practice notebook", "Available",
          "The examples from our Python primer for beginners, with practice problems and ten broken programs to fix.",
@@ -382,14 +375,21 @@ def soft_card(name, status, desc, links):
     btns = "".join(f'<a class="btn ghost" href="{u}">{e(t)}</a>' for t, u in links)
     return (f'<div class="card soft"><div><span class="{cls}">{e(status)}</span></div><h3>{e(name)}</h3><p>{e(desc)}</p>'
             + (f'<div class="soft-links">{btns}</div>' if btns else "") + "</div>")
-software = hero("Software", "Software from the lab",
-                "Tools and notebooks we have made for our own work and teaching.", stripes=False)
-for n, (g, note, items) in enumerate(SOFTWARE):
-    software += band(f"<h2>{e(g)}</h2>" + (f"<p>{e(note)}</p>" if note else "")
-                     + '<div class="grid two">' + "".join(soft_card(*it) for it in items) + "</div>", alt=bool(n % 2))
-software += band("<h2>Research code</h2>"
-                 "<p>We will list the code from our <a href=\"research.html\">research projects</a> here as we release it. "
-                 f"If you would like to ask about the code for a project, please write to Prof. Sreehari at <a href=\"mailto:{EMAIL}\">{EMAIL}</a>.</p>")
+PRIMERS = ("Mathematics, Python and LaTeX", [
+    ("Why study mathematics in the age of AI", "Suhas Sreehari · one page", "Four reasons to learn mathematics yourself, with an example from our first computer lab.", COURSE + "files/why-study-mathematics.pdf"),
+    ("Python for beginners", "Suhas Sreehari · 40 pages, with a cheat sheet", "From a first line of code to matrices, data files and plots, with ten bugs to find.", COURSE + "files/primers/python-primer.pdf"),
+    ("LaTeX for beginners", "Suhas Sreehari · 25 pages, with a cheat sheet", "Reports with equations, tables and figures, and slides with CICI Slides.", COURSE + "files/primers/latex-primer.pdf"),
+    ("CICI Lab Technical Writing Framework", "Suhas Sreehari · 11 pages", "The guide we use when we write papers, proposals and theses, with a checklist.", COURSE + "files/final-project/cici-lab-writing-framework.pdf"),
+])
+resources = hero("Resources", "Software, learning and inspiration",
+                 "Software we have made, books and courses we recommend, and talks that inspire us.", stripes=False)
+resources += band('<p class="jumps"><a class="btn ghost" href="#software">Software</a> <a class="btn ghost" href="#learning">Learning</a> <a class="btn ghost" href="#inspiration">Inspiration</a></p>'
+                  '<h2 id="software">Software</h2><p>We made these for our own work and teaching. You are welcome to use them.</p>'
+                  + "".join(f'<h3 style="margin-top:30px">{e(g)}</h3><div class="grid two">' + "".join(soft_card(*it) for it in items) + "</div>" for g, note, items in SOFTWARE)
+                  + '<h3 style="margin-top:30px">Research code</h3><p>We will list the code from our <a href="research.html">research projects</a> here as we release it. '
+                  f'If you would like to ask about the code for a project, please write to Prof. Sreehari at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>')
+resources += band("<p>Most of these are free. In each group, we suggest starting with the first item.</p>".join(["<h2>Learning</h2>", ""]) + res_groups([PRIMERS] + learning), alt=True, id="learning")
+resources += band("<h2>Inspiration</h2><p>These are talks we like on whales, the ocean, and the future of AI.</p>" + res_groups(videos), id="inspiration")
 
 # ---------------------------------------------------------------- Contact
 contact = hero("Contact", "Get in touch",
@@ -408,15 +408,15 @@ contact += band('<div class="grid">'
 contact += band("<h2>Topics for collaboration</h2>" + TOPICS_NOTE + topics_html(), alt=True, id="collaborate")
 
 apply = hero("Join the lab", "How to apply",
-             "Please read this page before you write to us. It explains how we work, why we do this work, "
-             "and what we look for in a statement and in letters of reference.")
+             "Please read this page before you write to us. You will find out how we work, why we do this work, "
+             "and what we look for in your statement and your letters of reference.")
 apply += band("<h2>How we work</h2>"
               "<p>We start from problems that matter to people and to the planet, and we work back to the mathematics and computing they need. "
               "Good research often begins with a question you keep thinking about. We look for students who notice when a result looks odd "
-              "and keep asking why until they understand it.</p>"
-              "<p>Most of our problems have no clean answer at the start. You will try ideas that fail, and that is part of the work. "
-              "We value a careful attempt that did not work, together with an honest account of why it did not. "
-              "We also value students who help their labmates, since the problems we take on are larger than any one person.</p>")
+              "and want to find out why.</p>"
+              "<p>At the start, we usually do not know how to solve the problem. You will try ideas that fail, and that is part of the work. "
+              "If you tried something carefully and it did not work, we want to hear about that too. "
+              "We also like working with students who help their labmates, because nobody can solve these problems alone.</p>")
 apply += band("<h2>Why we do this work</h2>"
               "<p>AI and computing now affect how people receive medical care, how ships cross the ocean, and who can afford the newest tools. "
               "We want these tools to cost little to run, to use less energy and water, and to reach people who are often left out, "
@@ -424,16 +424,16 @@ apply += band("<h2>Why we do this work</h2>"
               "<p>We want a future in which everyone shares the benefits of this technology and the planet stays healthy. "
               "If you want to work toward that future, we would like to hear from you.</p>", alt=True)
 tips = [
-    "Begin with one problem you care about, and say why it matters to you. Be specific.",
+    "Begin with one problem you care about, and tell us why you care about it.",
     "Describe something you built, proved or measured. Tell us what you learned from it, including what went wrong.",
-    "Make clear which parts of the work you did yourself and which parts others did.",
-    "Read our research page and name the project closest to your interests. Explain the connection in your own words.",
-    "Describe your record as it is. If you have not published yet, tell us what you have built or tried instead.",
-    "Keep the statement to one page. Plain words and short sentences are easier to read and easier to trust.",
-    "Write it yourself. You may use a tool to check grammar, but the ideas and the voice should be yours.",
+    "If you worked with other people, tell us which parts you did yourself.",
+    "Read our research page, and tell us which project interests you most and why.",
+    "If you have not published a paper yet, that is fine. Tell us what you have built or tried.",
+    "Keep the statement to one page, and use plain words and short sentences.",
+    "Write it yourself. You may use a tool to check grammar, but the ideas and the words should be yours.",
 ]
 apply += band("<h2>Writing your statement</h2>"
-              "<p>Your statement is the best way for us to get to know you before we meet. A strong statement is <mark>specific and honest</mark>.</p>"
+              "<p>Your statement is the best way for us to get to know you before we meet. Please be <mark>specific and honest</mark>.</p>"
               "<ul class=\"plain\">" + "".join(f"<li>{e(t)}</li>" for t in tips) + "</ul>")
 letters = [
     "How you approach a problem you have not seen before, with a specific example.",
@@ -448,12 +448,12 @@ apply += band("<h2>Letters of reference for the PhD</h2>"
               "Ask your writers to give specific examples. We find these more useful than general praise.</p>"
               "<p>Together, the three letters should tell us about:</p>"
               "<ul class=\"plain\">" + "".join(f"<li>{e(t)}</li>" for t in letters) + "</ul>"
-              "<p>A detailed letter from someone who supervised your project tells us more than a short letter from a well-known name.</p>", alt=True)
+              "<p>We learn more from a detailed letter by someone who supervised your project than from a short letter by someone famous.</p>", alt=True)
 apply += band("<h2>Applying</h2>"
               "<ol class=\"plain\">"
               f"<li>Email Prof. Sreehari at <a href=\"mailto:{EMAIL}\">{EMAIL}</a> with your CV, transcript, one-page statement, and any papers or code you have written. "
               "Tell us which project interests you.</li>"
-              "<li>Apply to the PhD program in Electrical and Computer Engineering through the UTEP Graduate School, and name Prof. Sreehari in your application.</li>"
+              "<li>Apply to the PhD program in Electrical and Computer Engineering through the UTEP Graduate School, and mention Prof. Sreehari in your application.</li>"
               "</ol>"
               f"<p><a class=\"btn\" href=\"https://www.utep.edu/graduate/apply-now/apply-now.html\">UTEP Graduate School application</a> <a class=\"btn ghost\" href=\"contact.html\">Contact the lab</a></p>"
               "<p class=\"muted\">UTEP juniors and seniors can join the lab through the ECE undergraduate research program. "
@@ -464,11 +464,12 @@ CONTENT = {
     "research.html": ("Research", "Projects, publications and collaboration topics of the CICI Lab at UTEP.", research),
     "members.html": ("Members", "The director, students and collaborators of the CICI Lab at UTEP.", members),
     "teaching.html": ("Teaching", "Courses taught by Prof. Suhas Sreehari, with links to course pages.", teaching),
-    "software.html": ("Software", "Software from the CICI Lab: the CICI Slides theme for LaTeX, and Python notebooks for teaching.", software),
-    "resources.html": ("Resources", "Talks on whales, conservation and AI risk, and learning resources by topic.", resources),
+    "resources.html": ("Resources", "Software from the CICI Lab, books and courses we recommend, and talks that inspire us.", resources),
     "contact.html": ("Contact", "How to reach the CICI Lab, apply, or propose a collaboration.", contact),
     "apply.html": ("How to apply", "How to apply to the CICI Lab at UTEP: how we work, why we do this work, how to write a strong statement, and what PhD reference letters should cover.", apply),
 }
 for f, (t, d, b) in CONTENT.items():
     (ROOT / f).write_text(page(f, t, d, b))
+(ROOT / "software.html").write_text('<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Software | CICI Lab</title>'
+    '<meta http-equiv="refresh" content="0; url=resources.html#software"></head><body><p>Our software is now on the <a href="resources.html#software">Resources page</a>.</p></body></html>\n')
 print("built", len(CONTENT), "pages")
