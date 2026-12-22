@@ -278,3 +278,83 @@ html.paper .pills,html.paper .pub-panel{display:none!important}
 @media print{.pills,.pub-panel{display:none!important}.pub{break-inside:avoid}}
 .pub-awards .award-badge{border-radius:14px}
 .pub-panel .panel-label{font:600 12px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text);margin-bottom:6px}
+
+/* Pages shared with the lab site: written by cicilab/build.py */
+
+.figbox{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin:0 0 16px}
+.band.alt .figbox{background:var(--panel2)}
+.fig{display:block;width:100%;height:auto}
+.fig text{fill:var(--ink);font-family:Inter,system-ui,sans-serif}
+.fig .t2{fill:var(--muted)}
+.fig .bx{fill:var(--panel2);stroke:var(--muted);stroke-width:1.1}
+.band.alt .fig .bx{fill:var(--bg)}
+.fig .bxd{fill:none;stroke:var(--muted);stroke-width:1.1;stroke-dasharray:4 3}
+.fig .bxa{fill:var(--panel2);stroke:var(--accent2);stroke-width:2}
+.band.alt .fig .bxa{fill:var(--bg)}
+.fig .ar{fill:none;stroke:var(--muted);stroke-width:1.4}
+.fig .arA{fill:none;stroke:var(--accent2);stroke-width:1.8}
+.fig .thin{fill:none;stroke:var(--muted);stroke-width:1.1;opacity:.45}
+.fig .mk{fill:var(--muted)}
+.fig .mka{fill:var(--accent2)}
+.fig .edge{stroke:var(--muted);stroke-width:1;opacity:.7}
+.fig .node{fill:var(--ink)}
+.fig .db{fill:var(--panel);stroke:var(--muted);stroke-width:1.1}
+.fig .lock{fill:var(--accent2)}
+.fig .lockh{fill:none;stroke:var(--accent2);stroke-width:1.6}
+.fig .sea{fill:var(--panel);stroke:var(--line)}
+.fig .land{fill:var(--line)}
+.fig .heat{fill:var(--accent2)}
+.fig .route{fill:none;stroke:var(--ink);stroke-width:2}
+.fig .route-old{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4}
+.fig .step{fill:var(--muted)}
+.fig .check{fill:none;stroke:var(--accent2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fig .pt{fill:var(--muted)}
+.fig .s1{fill:var(--ink)}
+.fig .s2{fill:var(--muted)}
+.fig .s3{fill:var(--panel2);stroke:var(--ink);stroke-width:1.4}
+.fig .next{fill:var(--panel2);stroke:var(--accent2);stroke-width:2;stroke-dasharray:3 2}
+.fig .frame{fill:var(--panel);stroke:var(--line)}
+.fig .sun{fill:var(--muted)}
+.fig .hill{fill:var(--muted);opacity:.8}
+.fig .art{fill:var(--accent2)}
+.fig .noise{fill:var(--ink);opacity:.55}
+.fig .hl{fill:none;stroke:var(--accent2);stroke-width:2}
+.fig .tissue{fill:var(--panel);stroke:var(--line)}
+.fig .beam{stroke:var(--accent2);stroke-width:1;opacity:.45}
+.fig .trans{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round}
+.fig .tumor{fill:var(--muted);stroke:var(--ink);stroke-width:1.2;opacity:.9}
+.fig .focus{fill:var(--accent2)}
+.fig .vline{stroke:var(--line);stroke-width:1.2;stroke-dasharray:3 3}
+.fig .traj{fill:none;stroke:var(--ink);stroke-width:2.2}
+.fig .settle{stroke:var(--accent2);stroke-width:2;stroke-dasharray:6 4}
+@media print{.figbox{break-inside:avoid}}
+
+.projects{display:grid;gap:22px}
+.proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:center}
+.proj .figbox{margin:0}
+.proj .ptext p:last-child{margin-bottom:0}
+@media(max-width:860px){.proj{grid-template-columns:1fr;gap:16px}}
+@media(max-width:600px){.proj .figbox{margin:-22px -22px 0;border-width:0 0 1px;border-radius:14px 14px 0 0;padding:8px 4px}}
+
+/* software blocks, software pages, past research */
+.card.soft{display:flex;flex-direction:column}
+.card.soft h3{margin-top:10px}
+.soft-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px;max-width:none}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.jumps{display:flex;flex-wrap:wrap;gap:8px}
+a.block{text-decoration:none;color:var(--ink);gap:8px}
+a.block:hover{border-color:var(--accent2);color:var(--ink)}
+a.block .tag{margin-bottom:0}
+a.block .name{font:700 20px/1.2 Montserrat,Inter,sans-serif}
+a.block .line{color:var(--muted)}
+a.block .go{margin-top:auto;padding-top:8px;font-weight:600;color:var(--link)}
+a.block .go::after{content:" →"}
+.card.look img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:8px;margin-bottom:14px}
+.shot{display:block;width:100%;max-width:820px;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;margin:8px 0 10px}
+.prose .card h3,.prose .card.soft h3{margin-top:0}
+.prose .card.soft h3,.prose .proj h3{margin-top:10px}
+.prose .topics{padding:0}
+.pub-group{font:700 17px/1.2 Montserrat,Inter,sans-serif;margin:1.8em 0 .6em}
+
+/* headings of projects, past research and topics: Greek blue on white, light Greek blue on charcoal */
+.proj h3,.card.soft h3,.topics b,.prose .proj h3,.prose .card.soft h3{color:var(--accent-text)}

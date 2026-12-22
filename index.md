@@ -11,14 +11,9 @@ photo: true
 
 I am an Assistant Professor of Electrical and Computer Engineering at The University of Texas at El Paso (UTEP), where I lead the [CICI Lab]({{ site.lab_url | relative_url }}) (Computational Intelligence for Collective Impact). The lab works in three areas: sustainable and responsible AI, planetary health such as the health of the oceans, and human technology such as imaging. Before UTEP, I was an Assistant Professor in the Data Science Institute and Biomedical Engineering at the Medical College of Wisconsin. I am also the Founder and CEO of Pelagia Labs, which builds personal life management tools and work automation.
 
-I work on:
+I work on multimodal learning and inference, optimization, machine learning, small language and reasoning models, and computational imaging. You can read about my [current and past research]({{ '/research/' | relative_url }}).
 
-- **Computational Imaging**: reconstruction algorithms for MRI and electron microscopy
-- **Bayesian Machine Learning**: Plug-and-Play Priors and Consensus Equilibrium
-- **Explainable AI**: using differential geometry to understand how neural networks represent data
-- **Inverse Problems**: model-based optimization for scientific imaging
-
-I developed the **Plug-and-Play Priors** framework. It is used in more than 100 research laboratories and in the fingerprint sensors of Samsung Galaxy phones.
+During my PhD, I developed the **Plug-and-Play Priors** framework. It is used in more than 100 research laboratories and in the fingerprint sensors of Samsung Galaxy phones.
 
 <div class="contact-box">
   <p><strong>Prospective students:</strong> I am recruiting <mark>two PhD students</mark> to start in 2027, as well as junior and senior undergraduates at UTEP. Please read <a href="{{ site.lab_url | relative_url }}apply.html">how to apply</a> on the CICI Lab site.</p>

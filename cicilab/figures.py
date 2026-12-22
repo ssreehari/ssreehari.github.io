@@ -1,7 +1,9 @@
 # Illustrations for the eight project cards on research.html.
 # Each figure is an inline SVG drawn in a 420 x 240 box. Colors come from the page theme
-# (classes styled in assets/style.css), so the figures follow light/dark and people/dog view.
+# (classes styled in assets/style.css), so the figures follow light and dark mode.
+import math
 import random
+import re
 from html import escape as e
 
 W, H = 420, 240
@@ -10,10 +12,6 @@ W, H = 420, 240
 def svg(key, title, body):
     return (f'<svg class="fig" viewBox="0 0 {W} {H}" role="img" aria-labelledby="fig-{key}-t">'
             f'<title id="fig-{key}-t">{e(title)}</title>'
-            f'<defs><marker id="ah-{key}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
-            f'<path class="mk" d="M0,0 L10,5 L0,10 z"/></marker>'
-            f'<marker id="aa-{key}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
-            f'<path class="mka" d="M0,0 L10,5 L0,10 z"/></marker></defs>'
             + body + '</svg>')
 
 
@@ -31,9 +29,23 @@ def box(x, y, w, h, lines=(), cls="bx", size=12.5, weight=600, sub=None, r=7):
 
 
 def arrow(key, d, accent=False, dashed=False, width=None):
-    cls = "arA" if accent else "ar"
+    """A line or curve with an arrowhead of fixed size. The tip is exactly at the end of the path.
+
+    We draw the head ourselves, because browsers scale SVG markers with the width of the line."""
+    long, half = (8.5, 4.2) if accent else (7, 3.4)
+    n = [float(v) for v in re.findall(r"-?\d+(?:\.\d+)?", d)]
+    (px, py), (x, y) = n[-4:-2], n[-2:]                       # the point before the end gives the direction
+    size = math.hypot(x - px, y - py)
+    ux, uy = (x - px) / size, (y - py) / size
+    bx, by = x - long * ux, y - long * uy                     # the line stops at the base of the head
+    if "C" in d:
+        n[-4:] = [px - long * ux, py - long * uy, bx, by]
+        line = f"M{n[0]:g},{n[1]:g} C" + " ".join(f"{a:.1f},{b:.1f}" for a, b in zip(n[2::2], n[3::2]))
+    else:
+        line = f"M{n[0]:g},{n[1]:g} L{bx + .5 * ux:.1f},{by + .5 * uy:.1f}"
     st = (' stroke-dasharray="4 3"' if dashed else '') + (f' style="stroke-width:{width}"' if width else '')
-    return f'<path class="{cls}" d="{d}"{st} marker-end="url(#{"aa" if accent else "ah"}-{key})"/>'
+    head = f"M{x:.1f},{y:.1f} L{bx - half * uy:.1f},{by + half * ux:.1f} L{bx + half * uy:.1f},{by - half * ux:.1f} z"
+    return f'<path class="{"arA" if accent else "ar"}" d="{line}"{st}/><path class="{"mka" if accent else "mk"}" d="{head}"/>'
 
 
 def text(x, y, t, cls="", size=12, anchor="start", weight=None, italic=False):
@@ -45,41 +57,41 @@ def text(x, y, t, cls="", size=12, anchor="start", weight=None, italic=False):
 # 1. ENTIRE ---------------------------------------------------------------
 def fig_entire():
     k = "entire"
-    b = box(6, 96, 62, 48, ["Question"])
-    b += arrow(k, "M68,120 L82,120")
+    b = box(3, 96, 60, 48, ["Question"], size=12)
+    b += arrow(k, "M63,120 L81,120")
     # small language model turning the question into a graph
-    b += f'<rect class="bx" x="84" y="72" width="88" height="96" rx="7"/>'
-    b += text(128, 92, "Small LM", anchor="middle", size=12.5, weight=600)
-    nodes = [(104, 120), (128, 108), (152, 122), (118, 146), (144, 148)]
+    b += f'<rect class="bx" x="82" y="72" width="84" height="96" rx="7"/>'
+    b += text(124, 92, "Small LM", anchor="middle", size=12.5, weight=600)
+    nodes = [(101, 120), (124, 108), (147, 122), (114, 146), (139, 148)]
     for a, c in [(0, 1), (1, 2), (0, 3), (3, 4), (2, 4), (1, 3)]:
         b += f'<line class="edge" x1="{nodes[a][0]}" y1="{nodes[a][1]}" x2="{nodes[c][0]}" y2="{nodes[c][1]}"/>'
     for x, y in nodes:
         b += f'<circle class="node" cx="{x}" cy="{y}" r="4.5"/>'
-    b += text(128, 162, "as a graph", cls="t2", size=10.5, anchor="middle")
-    b += arrow(k, "M172,120 L180,120")
+    b += text(124, 162, "as a graph", cls="t2", size=10.5, anchor="middle")
+    b += arrow(k, "M166,120 L183,120")
     # router
-    b += '<path class="bx" d="M208,94 L234,120 L208,146 L182,120 z"/>'
-    b += text(208, 124, "Router", anchor="middle", size=10.5, weight=600)
+    b += '<path class="bx" d="M210,94 L236,120 L210,146 L184,120 z"/>'
+    b += text(210, 124, "Router", anchor="middle", size=10.5, weight=600)
     # expert reasoners
     ys = [14, 46, 78, 110, 142]
     names = ["more fields", "Physics", "Mathematics", "Biology", "Economics"]
     for i, (y, n) in enumerate(zip(ys, names)):
         if i == 0:
-            b += box(248, y, 86, 26, [n], cls="bxd", size=11, weight=500)
+            b += box(262, y, 78, 26, [n], cls="bxd", size=11, weight=500)
         else:
-            b += box(248, y, 86, 26, [n], cls="bxa" if n == "Economics" else "bx", size=11.5)
+            b += box(262, y, 78, 26, [n], cls="bxa" if n == "Economics" else "bx", size=11)
         if n == "Economics":
-            b += arrow(k, f"M234,120 C240,120 240,{y + 13} 246,{y + 13}", accent=True, width=2)
+            b += arrow(k, f"M236,120 C247,120 242,{y + 13} 260.5,{y + 13}", accent=True, width=2)
         else:
-            b += f'<path class="thin" d="M234,120 C240,120 240,{y + 13} 246,{y + 13}"/>'
-    b += text(291, 8, "expert reasoners", cls="t2", size=10.5, anchor="middle")
+            b += f'<path class="thin" d="M236,120 C248,120 246,{y + 13} 262,{y + 13}"/>'
+    b += text(301, 8, "expert reasoners", cls="t2", size=10.5, anchor="middle")
     # knowledge fetcher, used only when needed
-    b += box(248, 198, 86, 36, ["Knowledge", "fetcher"], size=11)
-    b += arrow(k, "M291,197 L291,170", dashed=True)
-    b += text(280, 186, "facts, only when needed", cls="t2", size=10.5, anchor="end")
+    b += box(262, 198, 78, 36, ["Knowledge", "fetcher"], size=11)
+    b += arrow(k, "M301,198 L301,170", dashed=True)
+    b += text(291, 187, "facts, only when needed", cls="t2", size=10.5, anchor="end")
     # answer
-    b += arrow(k, "M334,155 L342,155", accent=True, width=2)
-    b += box(344, 128, 72, 54, ["Answer"], sub="or “not sure”", size=12)
+    b += arrow(k, "M341,155 L356.5,155", accent=True, width=2)
+    b += box(357, 128, 61, 54, ["Answer"], sub="or “not sure”", size=11)
     return svg(k, "ENTIRE: a small language model turns the question into a graph, a router sends it to one expert reasoner, "
                   "a knowledge fetcher supplies facts only when needed, and the model answers or says it is not sure.", b)
 
@@ -110,7 +122,7 @@ def fig_everyone():
         b += text(mx, 222, "local model", cls="t2", size=9.5, anchor="middle")
         # only the model goes up
         tx = {10: 160, 150: 210, 290: 260}[x]
-        b += arrow(k, f"M{mx},{156} C{mx},{100} {tx},{100} {tx},{62}", accent=True, width=2)
+        b += arrow(k, f"M{mx},{156} C{mx},{100} {tx},{100} {tx},{59}", accent=True, width=2)
     b += text(414, 84, "models only", anchor="end", size=11.5, weight=600)
     b += text(414, 98, "with differential", cls="t2", size=10.5, anchor="end")
     b += text(414, 111, "privacy", cls="t2", size=10.5, anchor="end")
@@ -126,10 +138,10 @@ def fig_ocean():
     for i, t in enumerate(ins):
         y = 14 + i * 38
         b += box(6, y, 120, 30, [t], size=11)
-        b += arrow(k, f"M126,{y + 15} C140,{y + 15} 140,104 150,104")
+        b += arrow(k, f"M126,{y + 15} C140,{y + 15} 140,104 150.5,104")
     b += '<circle class="bxa" cx="170" cy="104" r="19"/>'
     b += text(170, 108, "fuse", anchor="middle", size=11.5, weight=600)
-    b += arrow(k, "M189,104 L206,104")
+    b += arrow(k, "M189,104 L207,104")
     # map
     b += '<rect class="sea" x="208" y="10" width="206" height="160" rx="8"/>'
     b += '<path class="land" d="M208,18 a8,8 0 0,1 8,-8 L270,10 C264,36 244,48 234,72 C226,92 216,98 208,102 z"/>'
@@ -167,27 +179,27 @@ def fig_atoms():
         for _ in range(rnd.randint(4, 6)):
             b += f'<rect class="step" x="{x}" y="{y}" width="8" height="8" rx="2"/>'
             x += rnd.randint(11, 15)
-    b += arrow(k, "M110,91 L126,91")
+    b += arrow(k, "M110,91 L127,91")
     b += f'<rect class="bx" x="128" y="26" width="118" height="130" rx="8"/>'
     b += text(187, 44, "Dictionary of atoms", anchor="middle", size=11, weight=600)
     for r in range(3):
         for c in range(3):
             b += tile(138 + c * 36, 56 + r * 32, accent=(r, c) in [(0, 1), (1, 2), (2, 0)])
-    b += arrow(k, "M246,91 L262,91")
+    b += arrow(k, "M246,91 L265,91")
     b += text(338, 44, "New agent", anchor="middle", size=11.5, weight=600)
     xs = [266, 318, 370]
     for i, x in enumerate(xs):
         b += tile(x, 79, w=40, h=26, accent=True)
         if i < 2:
-            b += arrow(k, f"M{x + 40},92 L{x + 50},92")
+            b += arrow(k, f"M{x + 40},92 L{x + 51},92")
     b += text(338, 124, "composed from tested atoms", cls="t2", size=10.5, anchor="middle")
     # one atom, opened up
     b += f'<line class="edge" x1="6" y1="172" x2="414" y2="172" stroke-dasharray="3 3"/>'
     b += text(6, 190, "One atom", size=10.5, weight=600)
     b += box(6, 198, 54, 30, ["input"], size=11, weight=500)
-    b += arrow(k, "M60,213 L78,213")
+    b += arrow(k, "M60,213 L78.5,213")
     b += box(80, 196, 160, 34, ["one call or one decision"], cls="bxa", size=11.5)
-    b += arrow(k, "M240,213 L258,213")
+    b += arrow(k, "M240,213 L259,213")
     b += box(260, 198, 56, 30, ["output"], size=11, weight=500)
     b += '<path class="check" d="M326,209 l4,4 l8,-9" style="stroke-width:2.2"/>'
     b += text(342, 217, "post-condition", size=10.5, weight=600)
@@ -210,7 +222,7 @@ def fig_cancer():
         while x < 158:
             b += f'<circle class="{rnd.choice(shades)}" cx="{x}" cy="{y}" r="5.5"/>'
             x += rnd.randint(22, 34)
-    b += arrow(k, "M166,110 L184,110")
+    b += arrow(k, "M166,110 L185,110")
     b += box(186, 84, 78, 52, ["Learned", "model"], size=12)
     b += arrow(k, "M264,110 L282,110")
     b += text(350, 74, "One patient", anchor="middle", size=11.5, weight=600)

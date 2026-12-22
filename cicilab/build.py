@@ -1,5 +1,5 @@
 """Builds the CICI Lab site. Edit the content below, then run: python3 build.py"""
-import html, pathlib
+import html, pathlib, re
 
 ROOT = pathlib.Path(__file__).parent
 LOGO = (ROOT / "assets" / "logo-inline.svg.txt").read_text()
@@ -16,8 +16,8 @@ VER = time.strftime("%Y%m%d%H%M")  # changes on every build, so browsers fetch t
 
 STRIPES = '''<div class="stripes" aria-hidden="true" style="position:absolute;top:0;right:0;bottom:0;width:min(46%,560px);overflow:hidden"><svg viewBox="0 0 700 900" preserveAspectRatio="xMaxYMin slice" width="100%" height="100%"><polygon points="150,0 152,0 -217,900 -219,900" style="fill:var(--stripe-b)" opacity="1"></polygon><polygon points="196,0 206,0 -163,900 -173,900" style="fill:var(--stripe-a)" opacity="1"></polygon><polygon points="262,0 308,0 -61,900 -107,900" style="fill:var(--stripe-a)" opacity="1"></polygon><polygon points="330,0 333,0 -36,900 -39,900" style="fill:var(--accent2)" opacity="0.45"></polygon><polygon points="352,0 367,0 -2,900 -17,900" style="fill:var(--accent2)" opacity="0.9"></polygon><polygon points="392,0 394,0 25,900 23,900" style="fill:var(--stripe-b)" opacity="1"></polygon><polygon points="430,0 460,0 91,900 61,900" style="fill:var(--stripe-b)" opacity="0.8"></polygon><polygon points="486,0 490,0 121,900 117,900" style="fill:var(--stripe-a)" opacity="1"></polygon><polygon points="520,0 630,0 261,900 151,900" style="fill:var(--stripe-a)" opacity="1"></polygon><polygon points="648,0 654,0 285,900 279,900" style="fill:var(--accent2)" opacity="0.35"></polygon><polygon points="672,0 674,0 305,900 303,900" style="fill:var(--stripe-b)" opacity="1"></polygon></svg></div>'''
 
-def page(fname, title, desc, body):
-    nav = "".join(f'<a href="{f}"{" aria-current=page" if f == fname else ""}>{n}</a>' for f, n in PAGES)
+def page(fname, title, desc, body, parent=""):
+    nav = "".join(f'<a href="{f}"{" aria-current=page" if f in (fname, parent) else ""}>{n}</a>' for f, n in PAGES)
     full = "CICI Lab" if fname == "index.html" else f"{title} · CICI Lab"
     return f'''<!DOCTYPE html>
 <html lang="en" data-theme="light">
@@ -83,6 +83,28 @@ def hero(kicker, h1, lead, stripes=True):
 def band(inner, alt=False, id=None):
     i = f' id="{id}"' if id else ""
     return f'<section class="band{" alt" if alt else ""}"{i}><div class="wrap">{inner}</div></section>'
+
+# ---------------------------------------------------------------- pages that both sites show
+# Research and Resources are written once, in this file. Each one is a list of parts: (id, title, content).
+# lab_page() puts the parts into the lab site, and personal_page() writes the same parts for Prof. Sreehari's site.
+def lab_page(kicker, h1, lead, parts, jump=True):
+    links = "".join(f'<a class="btn ghost" href="#{i}">{e(t)}</a> ' for i, t, _ in parts)
+    out = hero(kicker, h1, lead + (f'</p><p class="jumps">{links}' if jump else ""), stripes=False)
+    return out + "".join(band(f"<h2>{e(t)}</h2>{c}", alt=bool(n % 2), id=i) for n, (i, t, c) in enumerate(parts))
+
+def personal_page(name, title, lead, parts, button=None, extra=""):
+    if not (ROOT.parent / "_config.yml").exists():      # the lab folder on its own has no personal site next to it
+        return
+    links = " ".join(f'<a class="btn ghost" href="#{i}">{e(t)}</a>' for i, t, _ in parts)
+    front = [("layout", "default"), ("title", title), ("permalink", f"/{name}/"), ("heading", title), ("lead", lead + f'</p><p class="jumps">{links}')]
+    if button:
+        front += [("button_text", button[0]), ("button_url", button[1])]
+    head = "\n".join(f"{k}: {v}" if k in ("layout", "permalink") else f"{k}: {v!r}" for k, v in front)
+    body = "\n".join(f'<h2 id="{i}">{e(t)}</h2>\n{c}' for i, t, c in parts)
+    (ROOT.parent / f"{name}.html").write_text(
+        f"---\n{head}\n---\n{{% comment %}} Written by cicilab/build.py. Edit the content there. {{% endcomment %}}\n{body}\n{extra}\n")
+
+AREAS = "multimodal learning and inference, optimization, machine learning, small language and reasoning models, and computational imaging"
 
 # ---------------------------------------------------------------- shared content
 TOPICS = [
@@ -196,22 +218,53 @@ def pubs(items):
                    + (f'<div>{e(a)}</div>' if a else "") + f'<div class="v">{e(v)}</div></div>')
     return "".join(out)
 
-research = hero("Research", "Projects and publications",
-                "We work on small reasoning models, AI agents, ocean health, imaging, cancer treatment "
-                "and the economics of generative AI.")
-research += band("<h2>Projects</h2><p>If you would like to know more about a project, please write to us.</p>" + proj_html)
-research += band('<h2>Foundations</h2>'
-                 '<p>Much of our imaging work builds on Plug-and-Play (PnP) Priors, which Prof. Sreehari developed during his PhD at Purdue. '
-                 'To reconstruct an image from few measurements, we need to know something about what the image should look like. With PnP, we use a denoiser for this. We can then choose the best denoiser we have, and we do not need to change our model of the physics. '
-                 'PnP is used in more than 100 research labs and in Samsung Galaxy fingerprint sensors. '
-                 'Prof. Sreehari later worked with colleagues on Consensus Equilibrium, in which we combine several models and look for an answer on which they all agree.</p>'
-                 '<p>This work received the IEEE Signal Processing Society Young Author Best Paper Award (2018) and the SIAM Imaging Sciences Best Paper Prize (2020). '
-                 'It has been applied to electron microscopy, MRI reconstruction and biometric sensing.</p>', alt=True)
-research += band("<h2>Topics for collaboration</h2>" + TOPICS_NOTE + topics_html(), id="collaborate")
-research += band('<h2>Publications</h2>'
-                 '<p>This list contains only publications from September 1, 2026, when the lab was founded. '
-                 f'For a list of Prof. Sreehari’s publications, visit <a href="{PI_SITE}/research/#publications">his research page</a>.</p>'
-                 + pubs(LAB_PUBS), alt=True, id="publications")
+# Work from before the lab began: title, text, papers (key on Prof. Sreehari's list of publications, year). {I}, {my}, {me} depend on the site.
+PAST = [
+    ("Plug-and-Play (PnP) Priors",
+     "To reconstruct an image from few measurements, we need to know something about what the image should look like. For many of the best denoisers, nobody has written this down as a probability model. "
+     "With PnP, we use the denoiser itself. {I} developed PnP during {my} PhD at Purdue. It is used in more than 100 research labs and in the fingerprint sensors of Samsung Galaxy phones. "
+     "This work received the SIAM Imaging Sciences Best Paper Prize (2020) and the IEEE Signal Processing Society Young Author Best Paper Award (2018).",
+     [("sreehari2016plug", "2016"), ("sreehari2017multi", "2017")]),
+    ("Consensus Equilibrium (CE)",
+     "Sometimes we have several models, and each of them is good at one part of a problem. With CE, we look for the answer on which they all agree, and we do not need to write down a single cost function. "
+     "The National Science Foundation funded further work on this idea with a $1.2M grant.",
+     [("buzzard2018plug", "2018")]),
+    ("Privacy-preserving imaging",
+     "We turn a face into a different image, such as a landscape, with generative networks. We can then check who a person is without showing their face. We also measured how hard it is to get the face back.",
+     [("sreehari2023bias", "2023"), ("bhaduri2023measuring", "2023")]),
+    ("Geometry of neural networks",
+     "When a neural network has learned a poor representation of the data, we want to know where it went wrong. We used differential geometry, and in particular the Fisher-Rao metric, to find out.",
+     [("sreehari2025differential", "2025")]),
+    ("Fast microscopy",
+     "We scanned a laser across a sample along Lissajous curves and measured only some of the pixels. We estimated the rest with a model of the image, and recorded microscope video at up to about a thousand frames per second.",
+     [("sullivan2014high", "2014"), ("geiger2017sparse", "2017")]),
+    ("Fast arithmetic for cryptography",
+     "In public-key cryptography, we multiply very large integers and reduce them again and again. We chose numbers related to Mersenne primes, so that we could do this faster.",
+     [("sreehari2012mersenne", "2012"), ("sreehari2012fast", "2012")]),
+]
+def past_html(I, my, base):
+    cards = ""
+    for t, d, papers in PAST:
+        links = "".join(f'<a class="btn ghost" href="{base}#{k}">Paper, {y}</a>' for k, y in papers)
+        cards += (f'<div class="card soft"><div><span class="tag dim">Past research</span></div><h3>{e(t)}</h3>'
+                  f'<p>{e(d.replace("{I}", I).replace("{my}", my))}</p><div class="soft-links">{links}</div></div>')
+    return ("<p>This is work from before the CICI Lab began in September 2026. We still use some of these methods in our current projects.</p>"
+            f'<div class="grid two">{cards}</div>')
+
+def research_parts(I, my, base, pubs_html):
+    return [
+        ("current", "Current research", "<p>These are the projects in the CICI Lab now. If you would like to know more about one of them, please write to us.</p>" + proj_html),
+        ("past", "Past research", past_html(I, my, base)),
+        ("publications", "Publications", pubs_html),
+    ]
+research = lab_page("Research", "Research", f"We work on {AREAS}.", research_parts(
+    "Prof. Sreehari", "his", PI_SITE + "/research/",
+    "<p>This list contains only publications from September 1, 2026, when the lab was founded. "
+    f'For a list of Prof. Sreehari’s publications, visit <a href="{PI_SITE}/research/#publications">his personal site</a>.</p>' + pubs(LAB_PUBS)))
+personal_page("research", "Research", f"I work on {AREAS}.", research_parts(
+    "I", "my", "", "<h3>Since the CICI Lab began in September 2026</h3>" + pubs(LAB_PUBS)
+    + "<h3>Earlier publications</h3><p>Citation counts are on <a href=\"https://scholar.google.com/citations?view_op=search_authors&amp;mauthors=Suhas+Sreehari\">Google Scholar</a>.</p>\n{% include publications.html %}"),
+    button=("Visit CICI Lab", "/cicilab/"))
 
 # ---------------------------------------------------------------- Members
 pi_links = [("Personal site", PI_SITE), ("Google Scholar", "https://scholar.google.com/citations?view_op=search_authors&mauthors=Suhas+Sreehari"),
@@ -344,52 +397,99 @@ learning = [
 def res_groups(groups):
     out = ""
     for g, items in groups:
-        out += f'<h3 style="margin-top:30px">{e(g)}</h3><div class="grid">' + "".join(
+        out += f'<h3 style="margin-top:30px">{e(g)}</h3><div class="grid{" two" if len(items) == 4 else ""}">' + "".join(
             f'<div class="card res"><a class="t" href="{u}">{e(t)}</a><span class="meta">{e(m)}</span><span>{e(d)}</span></div>' for t, m, d, u in items) + "</div>"
     return out
 # ---------------------------------------------------------------- Software
 COURSE = TEACH + "math-for-ai/"
 COLAB = "https://colab.research.google.com/github/ssreehari/ssreehari.github.io/blob/main/teaching/math-for-ai/files/"
-SOFTWARE = [  # group, note, [(name, status, description, [(link text, address)])]
-    ("Writing and presenting", "", [
-        ("CICI Slides", "Version 2.2",
-         "A LaTeX theme for research talks, lectures and handouts. We can explain the parts of an equation, build up a slide one click at a time, "
-         "and make a talk and its handout from the same file. It is built on Beamer.",
-         [("Download (.zip)", PI_SITE + "/assets/resources/cici-slides-v2.2.zip"), ("User manual (PDF)", PI_SITE + "/assets/resources/cici-slides-manual.pdf"), ("Sample slides (PDF)", PI_SITE + "/assets/resources/demo.pdf"), ("About the theme", PI_SITE + "/resources/")]),
-        ("CICI Slides app", "In development",
-         "A desktop app for people who would rather edit slides by pointing and typing. Each slide appears as LaTeX typesets it, "
-         "and every change is saved in the LaTeX file. We have run it on Linux, and we have not tested it on Mac or Windows yet.", []),
-    ]),
-    ("Teaching", "We wrote these for Mathematics for Artificial Intelligence. Anyone may use them to learn.", [
-        ("Shuttle launch lab", "Lab 1 of 4",
-         "A Python notebook in which we find the exhaust velocity of the space shuttle’s engines from NASA data, and use it to help a small neural network "
-         "work out whether an engine or its sensors have failed. It includes simulated flights and a neural network written in NumPy.",
-         [("Open in Colab", COLAB + "lab-1/lab-1.ipynb"), ("Code (.zip)", COURSE + "files/lab-1/lab-1-code.zip"), ("Manual (PDF)", COURSE + "files/lab-1/lab-1-manual.pdf")]),
-        ("Python practice notebook", "Available",
-         "The examples from our Python primer for beginners, with practice problems and ten broken programs to fix.",
-         [("Open in Colab", COLAB + "primers/python-primer.ipynb"), ("Primers", COURSE + "#primers")]),
-    ]),
+RES = PI_SITE + "/assets/resources/"
+def buttons(links):
+    return '<p class="soft-links">' + "".join(f'<a class="btn{"" if n == 0 else " ghost"}" href="{u}">{e(t)}</a>' for n, (t, u) in enumerate(links)) + "</p>"
+
+# Each piece of software has a block on the Resources page and a page of its own: file, name, status, one sentence, page content.
+SOFTWARE = [
+    ("cici-slides.html", "CICI Slides", "Version 2.2", "A LaTeX theme for research talks, lectures and handouts.",
+     buttons([("Download (.zip)", RES + "cici-slides-v2.2.zip"), ("User manual (PDF)", RES + "cici-slides-manual.pdf")])
+     + "<p>We use CICI Slides in the lab for research talks, lectures and handouts. It is built on Beamer, so you can still use <code>\\pause</code>, overlays and frames from your old Beamer slides. "
+       "Prof. Sreehari based the look on the slides he makes for his own research talks.</p>"
+       "<p>You can explain the parts of an equation, draw boxes and arrows, stack images, add videos and quizzes, and print citations at the bottom of a slide. The default color is pine green, and you can change it.</p>"
+       "<h2>Three looks</h2><div class=\"grid\">"
+       + "".join(f'<div class="card look"><a href="{RES}{pdf}"><img src="assets/{img}" alt="{e(n)} look, sample page" loading="lazy"></a><h3>{e(n)}</h3><p><code>{o}</code></p><p>{e(d)}</p><p><a href="{RES}{pdf}">See the sample (PDF)</a></p></div>'
+                 for n, o, d, img, pdf in [
+                     ("Standard", "look=standard", "For research talks, lectures and group meetings. You get this look if you do not choose one.", "slides-standard.png", "demo.pdf"),
+                     ("Plenary", "look=plenary", "For keynote-style talks, with dark slides and large centered type.", "slides-plenary.png", "demo-plenary.pdf"),
+                     ("Handout", "look=handout", "For pages to read later, with a cover page and three columns.", "slides-handout.png", "demo-handout.pdf")])
+     + """</div><h2>Getting started</h2>
+<ol class="plain">
+<li>Install a full TeX distribution, such as TeX Live, MacTeX or MiKTeX.</li>
+<li>Unzip the theme, and put <code>beamerthemecici.sty</code> in the folder with your slides.</li>
+<li>Compile with LuaLaTeX or XeLaTeX. Do this at least twice, because the labels on equations and the arrows are only in the right place after the second run.</li>
+</ol>
+<pre><code>latexmk -lualatex talk.tex</code></pre>
+<p>Here is a short example. For a longer one, open <code>starter.tex</code> in the zip file.</p>
+<pre><code>\\documentclass[aspectratio=169,9pt]{beamer}
+\\usetheme[accent=GreekBlue, logo=first]{cici}
+
+\\title{Title of the talk}
+\\author{Your name}
+\\institute{Your institution}
+
+\\begin{document}
+
+\\begin{frame}[plain]
+  \\titlepage
+\\end{frame}
+
+\\begin{frame}{Slide title}{Optional subtitle}
+  \\begin{itemize}
+    \\item First point
+    \\item Second point, with \\important{the key term} marked
+  \\end{itemize}
+  \\takeaway{The one sentence you want people to remember.}
+\\end{frame}
+
+\\end{document}</code></pre>
+<p>You will find every option and command in the manual. If you find a problem, please write to <a href="mailto:""" + EMAIL + """">""" + EMAIL + "</a>.</p>"),
+    ("cici-slides-app.html", "CICI Slides app", "In development", "A desktop app in which you edit CICI Slides by pointing and typing.",
+     "<p>We are making a desktop app for people who would rather edit slides by pointing and typing. You see each slide as LaTeX typesets it, and we save every change in the LaTeX file. You can go back to the file at any time.</p>"
+     "<p>We have run the app on Linux. We have not tested it on Mac or Windows yet, and you cannot download it yet.</p>"
+     f'<p>If you would like to try it when it is ready, please write to <a href="mailto:{EMAIL}">{EMAIL}</a>. The app uses the <a href="cici-slides.html">CICI Slides</a> theme, which you can download now.</p>'),
+    ("shuttle-launch-lab.html", "Shuttle launch lab", "Lab 1 of 4", "A Python notebook with NASA data from a real launch, simulated flights and a small neural network.",
+     buttons([("Open in Colab", COLAB + "lab-1/lab-1.ipynb"), ("Code (.zip)", COURSE + "files/lab-1/lab-1-code.zip"), ("Manual (PDF)", COURSE + "files/lab-1/lab-1-manual.pdf")])
+     + "<p>In this notebook, we find the exhaust velocity of the space shuttle’s engines from NASA data. We then use it to help a small neural network work out whether an engine is failing or only its sensors. "
+       "We wrote it for the first computer lab in Mathematics for Artificial Intelligence, and anyone may use it to learn.</p>"
+       '<img class="shot" src="assets/lab-1-flights.png" alt="Temperatures and acceleration in two simulated flights" loading="lazy"><p class="muted">Two simulated flights from the lab. In one of them, an engine is failing. In the other, its sensors have failed.</p>'
+       "<h2>What is in it</h2><ul class=\"plain\"><li>NASA’s data for the climb of Discovery on July 4, 2006 (STS-121).</li><li>A function that makes simulated flights, so that you can train and test on as many as you like.</li>"
+       "<li>A small neural network written in NumPy, with every step of the training in view.</li><li>A function that writes the same problem as a prompt for a chatbot, so that you can compare.</li></ul>"
+       f'<p>You need Python 3 with NumPy, Matplotlib and Seaborn, or a Google account for Colab. We will add the other three labs during Spring 2027. See the <a href="{COURSE}">course page</a>.</p>'),
+    ("python-practice-notebook.html", "Python practice notebook", "Available", "Examples, practice problems and ten broken programs to fix, for beginners.",
+     buttons([("Open in Colab", COLAB + "primers/python-primer.ipynb"), ("Notebook (.ipynb)", COURSE + "files/primers/python-primer.ipynb"), ("Python primer (PDF)", COURSE + "files/primers/python-primer.pdf")])
+     + "<p>This notebook goes with our Python primer for beginners. You will find every example from the primer in the same order. We use everyday examples, such as a road trip, a credit card balance and an electricity bill.</p>"
+       "<p>At the end, there are ten practice problems and ten broken programs to fix. They become harder as you go. The answers are in the primer.</p>"),
 ]
-def soft_card(name, status, desc, links):
+def soft_block(prefix, f, name, status, line):
     cls = "tag soft" if status == "In development" else "tag"
-    btns = "".join(f'<a class="btn ghost" href="{u}">{e(t)}</a>' for t, u in links)
-    return (f'<div class="card soft"><div><span class="{cls}">{e(status)}</span></div><h3>{e(name)}</h3><p>{e(desc)}</p>'
-            + (f'<div class="soft-links">{btns}</div>' if btns else "") + "</div>")
+    return (f'<a class="card soft block" href="{prefix}{f}"><span><span class="{cls}">{e(status)}</span></span><b class="name">{e(name)}</b><span class="line">{e(line)}</span>'
+            '<span class="go">Open</span></a>')
+
 PRIMERS = ("Mathematics, Python and LaTeX", [
     ("Why study mathematics in the age of AI", "Suhas Sreehari · one page", "Four reasons to learn mathematics yourself, with an example from our first computer lab.", COURSE + "files/why-study-mathematics.pdf"),
     ("Python for beginners", "Suhas Sreehari · 40 pages, with a cheat sheet", "From a first line of code to matrices, data files and plots, with ten bugs to find.", COURSE + "files/primers/python-primer.pdf"),
     ("LaTeX for beginners", "Suhas Sreehari · 25 pages, with a cheat sheet", "Reports with equations, tables and figures, and slides with CICI Slides.", COURSE + "files/primers/latex-primer.pdf"),
     ("CICI Lab Technical Writing Framework", "Suhas Sreehari · 11 pages", "The guide we use when we write papers, proposals and theses, with a checklist.", COURSE + "files/final-project/cici-lab-writing-framework.pdf"),
 ])
-resources = hero("Resources", "Software, learning and inspiration",
-                 "Software we have made, books and courses we recommend, and talks that inspire us.", stripes=False)
-resources += band('<p class="jumps"><a class="btn ghost" href="#software">Software</a> <a class="btn ghost" href="#learning">Learning</a> <a class="btn ghost" href="#inspiration">Inspiration</a></p>'
-                  '<h2 id="software">Software</h2><p>We made these for our own work and teaching. You are welcome to use them.</p>'
-                  + "".join(f'<h3 style="margin-top:30px">{e(g)}</h3><div class="grid two">' + "".join(soft_card(*it) for it in items) + "</div>" for g, note, items in SOFTWARE)
-                  + '<h3 style="margin-top:30px">Research code</h3><p>We will list the code from our <a href="research.html">research projects</a> here as we release it. '
-                  f'If you would like to ask about the code for a project, please write to Prof. Sreehari at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>')
-resources += band("<p>Most of these are free. In each group, we suggest starting with the first item.</p>".join(["<h2>Learning</h2>", ""]) + res_groups([PRIMERS] + learning), alt=True, id="learning")
-resources += band("<h2>Inspiration</h2><p>These are talks we like on whales, the ocean, and the future of AI.</p>" + res_groups(videos), id="inspiration")
+def resource_parts(prefix):
+    return [
+        ("software", "Software", "<p>We made these for our own work and teaching. You are welcome to use them.</p>"
+         '<div class="grid two">' + "".join(soft_block(prefix, f, n, st, li) for f, n, st, li, _ in SOFTWARE) + "</div>"
+         f'<p style="margin-top:24px">We will add the code from our <a href="{prefix}research.html">research projects</a> here as we release it.</p>'),
+        ("learning", "Learning", "<p>Most of these are free. In each group, we suggest starting with the first item.</p>" + res_groups([PRIMERS] + learning)),
+        ("inspiration", "Inspiration", "<p>These are talks we like on whales, the ocean, and the future of AI.</p>" + res_groups(videos)),
+    ]
+RES_LEAD = "Software we have made, books and courses we recommend, and talks that inspire us."
+resources = lab_page("Resources", "Resources", RES_LEAD, resource_parts(""))
+personal_page("resources", "Resources", RES_LEAD, resource_parts("/cicilab/"))
 
 # ---------------------------------------------------------------- Contact
 contact = hero("Contact", "Get in touch",
@@ -461,7 +561,7 @@ apply += band("<h2>Applying</h2>"
 
 CONTENT = {
     "index.html": ("About", "The CICI Lab (Computational Intelligence for Collective Impact) at UTEP Electrical and Computer Engineering, directed by Prof. Suhas Sreehari.", about),
-    "research.html": ("Research", "Projects, publications and collaboration topics of the CICI Lab at UTEP.", research),
+    "research.html": ("Research", "Current research, past research and publications of the CICI Lab at UTEP.", research),
     "members.html": ("Members", "The director, students and collaborators of the CICI Lab at UTEP.", members),
     "teaching.html": ("Teaching", "Courses taught by Prof. Suhas Sreehari, with links to course pages.", teaching),
     "resources.html": ("Resources", "Software from the CICI Lab, books and courses we recommend, and talks that inspire us.", resources),
@@ -470,6 +570,12 @@ CONTENT = {
 }
 for f, (t, d, b) in CONTENT.items():
     (ROOT / f).write_text(page(f, t, d, b))
+for f, name, status, line, content in SOFTWARE:
+    parts = re.split(r"<h2>(.*?)</h2>", content)
+    b = hero('<a href="resources.html#software">Software</a>', e(name), e(line), stripes=False) + band(parts[0])
+    for n in range(1, len(parts), 2):
+        b += band(f"<h2>{parts[n]}</h2>{parts[n + 1]}", alt=bool(n % 4 == 1))
+    (ROOT / f).write_text(page(f, name, line, b, parent="resources.html"))
 (ROOT / "software.html").write_text('<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Software | CICI Lab</title>'
     '<meta http-equiv="refresh" content="0; url=resources.html#software"></head><body><p>Our software is now on the <a href="resources.html#software">Resources page</a>.</p></body></html>\n')
-print("built", len(CONTENT), "pages")
+print("built", len(CONTENT) + len(SOFTWARE), "pages")

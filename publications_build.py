@@ -1,4 +1,4 @@
-# Builds the publications part of research.md. Edit the entries below, then run: python3 publications_build.py
+# Builds _includes/publications.html, the list of earlier publications on the Research page. Edit the entries below, then run: python3 publications_build.py
 # Each paper gets small buttons: Abstract (opens the official abstract page), Key idea,
 # Applications, Cite (BibTeX) and Full paper. A button is left out when its field is empty.
 import html, pathlib, re
@@ -245,14 +245,15 @@ def section(items):
     return '{% raw %}<div class="pub-list">\n' + "\n".join(entry(p) for p in items) + "\n</div>{% endraw %}"
 
 
-md = pathlib.Path(__file__).with_name("research.md")
-s = md.read_text()
-START = "<!-- publications: start. This part is written by publications_build.py -->\n"
-END = "<!-- publications: end -->"
-i, j = s.index(START) + len(START), s.index(END)
-old = s[i:j]
-books_patents = old[old.index("### Books in preparation"): old.index("### Theses")]
-new = ("\n### Journal articles\n\n" + section(JOURNALS) + "\n\n### Conference proceedings\n\n" + section(CONFS)
-       + "\n\n" + books_patents + "### Theses\n\n" + section(THESES) + "\n\n")
-md.write_text(s[:i] + new + s[j:])
-print("wrote", md, len(JOURNALS) + len(CONFS) + len(THESES), "entries")
+BOOKS = [("Mathematical Fluency", "Expected 2027"), ("A Computational Imaging Anthology", "Expected 2027")]
+PATENTS = [
+    ("High frame-rate multichannel beam-scanning microscopy", "US Patent US10409047B2, 2019", ""),
+    ("Bias-Mitigated Face ID Systems using Mix-and-Matched Generative Networks", "US Patent Pending, 2024; Provisional Patent 2023", ""),
+    ("Network Based Features for Financial Crime Detection", "US Provisional Patent, 2019", "Wells Fargo Medallion for Most Innovative Patent (2020)"),
+]
+books = "<ul>" + "".join(f"<li><strong>Sreehari, S.</strong> ({y}). <em>{e(b)}</em>.</li>" for b, y in BOOKS) + "</ul>"
+patents = "<ol>" + "".join(f"<li><strong>{e(n)}</strong> ({e(d)})" + (f"<br><strong>{e(a)}</strong>" if a else "") + "</li>" for n, d, a in PATENTS) + "</ol>"
+out = pathlib.Path(__file__).parent / "_includes" / "publications.html"
+out.write_text("\n".join(f"<h4 class=\"pub-group\">{t}</h4>\n{c}" for t, c in [
+    ("Journal articles", section(JOURNALS)), ("Conference papers", section(CONFS)), ("Books in preparation", books), ("Patents", patents), ("Theses", section(THESES))]) + "\n")
+print("wrote", out, len(JOURNALS) + len(CONFS) + len(THESES), "entries")

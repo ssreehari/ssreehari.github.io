@@ -9,11 +9,12 @@ It is a plain static site: eight HTML pages, one stylesheet and one small script
 | File | Page |
 | --- | --- |
 | `index.html` | About |
-| `research.html` | Projects, foundations, collaboration topics, publications since the lab was founded |
+| `research.html` | Current research, past research and publications. The same page is written for the personal site |
 | `members.html` | Director, students, collaborators, past mentees |
 | `teaching.html` | Courses, each linking to the course page on ssreehari.github.io |
-| `software.html` | Software: CICI Slides and teaching notebooks |
-| `resources.html` | Talks on whales, conservation and AI risk; learning resources by topic |
+| `cici-slides.html`, `cici-slides-app.html`, `shuttle-launch-lab.html`, `python-practice-notebook.html` | One page for each piece of software. They open from the blocks on Resources |
+| `software.html` | Sends old links to Resources |
+| `resources.html` | Software, learning and inspiration. The same page is written for the personal site |
 | `contact.html` | Contact details, collaboration topics |
 | `apply.html` | How to apply |
 
