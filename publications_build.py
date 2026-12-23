@@ -1,9 +1,36 @@
-# Builds _includes/publications.html, the list of earlier publications on the Research page. Edit the entries below, then run: python3 publications_build.py
+# Builds _includes/publications.html, the list on research-publications.html (/research/publications/). Edit the entries below, then run: python3 publications_build.py
 # Each paper gets small buttons: Abstract (opens the official abstract page), Key idea,
 # Applications, Cite (BibTeX) and Full paper. A button is left out when its field is empty.
 import html, pathlib, re
 
 e = html.escape
+
+POSTERS = [
+    dict(key="sreehari2026reasoning", kind="misc", authors=["S. Sreehari"],
+         title="Reasoning-forward models: shrinking the data center footprint of super intelligence by separating reasoning from memorized knowledge",
+         venue="AGU Fall Meeting, poster U23B-2867, San Francisco", year=2026,
+         poster="/assets/posters/agu-2026-reasoning-forward-models.pdf",
+         idea=("In a large language model, reasoning and facts are stored in the same parameters. In this work, we keep them "
+              "apart. We build the rules of reasoning into a small network, and we fetch the facts when a question needs them. "
+              "In our first tests, mostly on synthetic data, networks with a few hundred parameters could reason with facts "
+              "they had not seen in training."),
+         apps=("We want to answer questions with models that need less electricity and cooling water than the large ones in data "
+              "centers. We can also change a fact, such as an alarm level for a river, without training the network again. So "
+              "far, we have tried this on rivers, ocean moorings, and problems in physics and mathematics. We have counted "
+              "operations and timed the answers, and we will measure the energy next.")),
+    dict(key="sreehari2026medical", kind="misc", authors=["S. Sreehari"],
+         title="Medical imaging: are we actually leaving something on the table?",
+         venue="National Academy of Engineering, China-America Frontiers of Engineering, Hong Kong", year=2026,
+         poster="/assets/posters/nae-2026-medical-imaging.pdf",
+         idea=("When we reconstruct an image with a neural network and the result is distorted, we want to know whether to "
+              "blame the data or the network. In this work, we treat the distortion as curvature and write it in the form of "
+              "Einstein's field equations, with one term for the network and one for the data. From these terms, we get two "
+              "scores. With one, we can tell how badly the network fits the problem, and with the other, where we need better "
+              "data."),
+         apps=("In MRI, we usually keep only the magnitude of the signal and discard its phase. Without the phase, it is hard to "
+              "tell bleeding from calcium deposits. We want to use our scores to decide when to collect more data and when to "
+              "change the network. So far, we have tested the scores on CIFAR-10, a public set of small photographs.")),
+]
 
 JOURNALS = [
     dict(key="buzzard2018plug", kind="article",
@@ -189,6 +216,8 @@ def bibtex(p):
         f.append(("journal", p["venue"]))
     elif p["kind"] == "inproceedings":
         f.append(("booktitle", p["venue"]))
+    elif p["kind"] == "misc":
+        f.append(("howpublished", p["venue"]))
     else:
         f.append(("school", p["school"]))
     for k in ("volume", "number", "pages"):
@@ -230,6 +259,8 @@ def entry(p):
     link = p.get("paper") or (f'https://doi.org/{p["doi"]}' if p.get("doi") else "")
     if link:
         pills.append(f'<a class="pill pill-main" href="{e(link)}">Full paper</a>')
+    if p.get("poster"):
+        pills.append(f'<a class="pill pill-main" href="{p["poster"]}">Poster (PDF)</a>')
     out.append('<div class="pills">' + "".join(pills) + "</div>")
     for name, field in (("Key idea", "idea"), ("Applications", "apps")):
         if p.get(field):
@@ -254,6 +285,6 @@ PATENTS = [
 books = "<ul>" + "".join(f"<li><strong>Sreehari, S.</strong> ({y}). <em>{e(b)}</em>.</li>" for b, y in BOOKS) + "</ul>"
 patents = "<ol>" + "".join(f"<li><strong>{e(n)}</strong> ({e(d)})" + (f"<br><strong>{e(a)}</strong>" if a else "") + "</li>" for n, d, a in PATENTS) + "</ol>"
 out = pathlib.Path(__file__).parent / "_includes" / "publications.html"
-out.write_text("\n".join(f"<h4 class=\"pub-group\">{t}</h4>\n{c}" for t, c in [
-    ("Journal articles", section(JOURNALS)), ("Conference papers", section(CONFS)), ("Books in preparation", books), ("Patents", patents), ("Theses", section(THESES))]) + "\n")
-print("wrote", out, len(JOURNALS) + len(CONFS) + len(THESES), "entries")
+out.write_text("\n".join(f"<h3 class=\"pub-group\">{t}</h3>\n{c}" for t, c in [
+    ("Posters", section(POSTERS)), ("Journal articles", section(JOURNALS)), ("Conference papers", section(CONFS)), ("Books in preparation", books), ("Patents", patents), ("Theses", section(THESES))]) + "\n")
+print("wrote", out, len(POSTERS) + len(JOURNALS) + len(CONFS) + len(THESES), "entries")

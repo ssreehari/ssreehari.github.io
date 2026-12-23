@@ -86,7 +86,7 @@ Edit `_config.yml`:
 
 - **Home page:** Edit `index.md`
 - **Research and Resources:** Edit the lists in `cicilab/build.py` and run it. It writes the pages for both sites, so please do not edit `research.html` or `resources.html` by hand
-- **Publications:** Edit the entries in `publications_build.py` and run it. It writes `_includes/publications.html`
+- **Publications:** Edit the entries in `publications_build.py` and run it. It writes `_includes/publications.html`, which is shown at `/research/publications/`
 - **Teaching:** Edit `teaching.md`
 - **CV:** Edit `cv.md`
 
@@ -107,7 +107,8 @@ Edit `assets/css/style.css` to modify:
 ├── index.md             # Home page
 ├── research.html        # Research page (written by cicilab/build.py)
 ├── resources.html       # Resources page (written by cicilab/build.py)
-├── publications.html    # Sends old links to the Research page
+├── research-publications.html  # Publications page, under Research
+├── publications.html    # Sends old links to the Publications page
 ├── teaching.md          # Teaching page
 ├── cv.md                # CV page
 ├── assets/

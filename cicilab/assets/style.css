@@ -236,3 +236,7 @@ pre code{background:none;border:0;padding:0}
 
 /* headings of projects, past research and topics: Greek blue on white, light Greek blue on charcoal */
 .proj h3,.card.soft h3,.topics b,.prose .proj h3,.prose .card.soft h3{color:var(--accent-text)}
+
+/* the same card for a publication as on the personal site */
+.pub{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.band.alt .pub{background:var(--bg)}

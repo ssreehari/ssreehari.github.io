@@ -391,7 +391,7 @@ main dl.pol dd{{margin:0}}
 
 <h2 id="classes">Classes</h2>
 <p>We meet for 29 classes. Four of them are computer labs, and we do one after every four regular classes. <mark>For the computer labs, we meet in Room E319 of the Engineering Building</mark>, at our regular time. For each regular class, I will post lecture notes you can print, slides, a problem set and additional resources here. Under each title, I have written what you should be able to do after that class.</p>
-<h3 id="example">The launch we study this semester</h3>
+<h3 id="example">Case study for the course: STS‑51‑F (Space Shuttle Challenger, July 1985)</h3>
 <p>On July 29, 1985, the space shuttle Challenger took off from Florida with seven astronauts. Less than six minutes later, one of its three main engines shut down. The astronauts still reached orbit safely. The flight is called STS‑51‑F, where STS is short for Space Transportation System, and it is our example for the whole semester. In Class 1, I will fill the blackboard with the mathematics of this launch. Please don’t worry if you cannot follow it yet. We will learn it a little at a time, and in Class 29, you will write it on the board yourselves.</p>
 <p>You may wonder why we study a space shuttle in a course on AI. We need much of the same mathematics for both. For example, we use gradients to find the best path to orbit, and we also use them to train neural networks. In the computer labs, we will build <a href="#system">an AI that could help the astronauts</a> on a flight like this one. As we learn more mathematics in class, we will use it to make our AI better, and we will test whether it really got better.</p>
 {class_rows}

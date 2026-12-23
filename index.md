@@ -23,7 +23,8 @@ During my PhD, I developed the **Plug-and-Play Priors** framework. It is used in
 
 - **2027**: Teaching [Mathematics for Artificial Intelligence]({{ '/teaching/math-for-ai/' | relative_url }}) at UTEP in the spring semester
 - **2026**: Joined UTEP Electrical and Computer Engineering and founded the CICI Lab
-- **2026**: Selected for the National Academy of Engineering's China-America Frontiers of Engineering symposium
+- **2026**: Selected for the National Academy of Engineering's China-America Frontiers of Engineering symposium, and presented a [poster on medical imaging]({{ '/assets/posters/nae-2026-medical-imaging.pdf' | relative_url }})
+- **2026**: Presented a [poster on reasoning-forward models]({{ '/assets/posters/agu-2026-reasoning-forward-models.pdf' | relative_url }}) at the AGU Fall Meeting
 - **2024**: Distinguished Alumnus Award, B.M.S. College of Engineering
 - **2022**: Elevated to IEEE Senior Member
 - **2020**: SIAM Imaging Sciences Best Paper Prize

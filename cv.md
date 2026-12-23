@@ -122,7 +122,7 @@ Department of Electrical Engineering, University of Windsor, Canada
 ## Honors and awards
 
 - **Affiliate Faculty**, Northwestern Mutual Data Science Institute (2026)
-- **China-America Frontiers of Engineering**, invited to present, National Academy of Engineering, Hong Kong (2026)
+- **China-America Frontiers of Engineering**, invited to present, National Academy of Engineering, Hong Kong (2026) [Poster (PDF)]({{ '/assets/posters/nae-2026-medical-imaging.pdf' | relative_url }})
 - **Distinguished Alumnus**, B.M.S. College of Engineering, India (2024)
 - **IEEE Senior Member** (2022)
 - **SIAM Imaging Sciences Best Paper Prize** (2020)
@@ -195,7 +195,7 @@ MRI reconstruction, electron microscopy, super-resolution imaging, anomaly detec
 
 3. Sreehari et al., "Multi-resolution data fusion for super-resolution electron microscopy," *IEEE CVPR Workshops*, 2017
 
-[Publications, books and patents]({{ '/research/' | relative_url }}#publications)
+[Publications, books and patents]({{ '/research/publications/' | relative_url }})
 
 ---
 

@@ -86,25 +86,24 @@ def band(inner, alt=False, id=None):
 
 # ---------------------------------------------------------------- pages that both sites show
 # Research and Resources are written once, in this file. Each one is a list of parts: (id, title, content).
-# lab_page() puts the parts into the lab site, and personal_page() writes the same parts for Prof. Sreehari's site.
-def lab_page(kicker, h1, lead, parts, jump=True):
-    links = "".join(f'<a class="btn ghost" href="#{i}">{e(t)}</a> ' for i, t, _ in parts)
-    out = hero(kicker, h1, lead + (f'</p><p class="jumps">{links}' if jump else ""), stripes=False)
-    return out + "".join(band(f"<h2>{e(t)}</h2>{c}", alt=bool(n % 2), id=i) for n, (i, t, c) in enumerate(parts))
-
-def personal_page(name, title, lead, parts, button=None, extra=""):
-    if not (ROOT.parent / "_config.yml").exists():      # the lab folder on its own has no personal site next to it
-        return
+# Both sites get exactly the same page between the header and the footer. Only the addresses of the links differ:
+# {lab} is "" on the lab site and "/cicilab/" on Prof. Sreehari's site.
+def shared_page(name, title, lead, parts):
     links = " ".join(f'<a class="btn ghost" href="#{i}">{e(t)}</a>' for i, t, _ in parts)
-    front = [("layout", "default"), ("title", title), ("permalink", f"/{name}/"), ("heading", title), ("lead", lead + f'</p><p class="jumps">{links}')]
-    if button:
-        front += [("button_text", button[0]), ("button_url", button[1])]
-    head = "\n".join(f"{k}: {v}" if k in ("layout", "permalink") else f"{k}: {v!r}" for k, v in front)
-    body = "\n".join(f'<h2 id="{i}">{e(t)}</h2>\n{c}' for i, t, c in parts)
-    (ROOT.parent / f"{name}.html").write_text(
-        f"---\n{head}\n---\n{{% comment %}} Written by cicilab/build.py. Edit the content there. {{% endcomment %}}\n{body}\n{extra}\n")
+    out = hero("", title, f'{lead}</p><p class="jumps">{links}').replace('<p class="kicker"></p>\n', "")
+    out += "".join(band(f"<h2>{e(t)}</h2>{c}", alt=bool(n % 2), id=i) for n, (i, t, c) in enumerate(parts))
+    if (ROOT.parent / "_config.yml").exists():          # the lab folder on its own has no personal site next to it
+        (ROOT.parent / f"{name}.html").write_text(
+            f"---\nlayout: default\ntitle: {title}\npermalink: /{name}/\nshared: true\n---\n"
+            "{% comment %} Written by cicilab/build.py. Edit the content there. {% endcomment %}\n" + out.replace("{lab}", "/cicilab/") + "\n")
+    return out.replace("{lab}", "")
+
 
 AREAS = "multimodal learning and inference, optimization, machine learning, small language and reasoning models, and computational imaging"
+
+# Posters (PDF) are kept on the personal site
+AGU_POSTER = "https://ssreehari.github.io/assets/posters/agu-2026-reasoning-forward-models.pdf"
+NAE_POSTER = "https://ssreehari.github.io/assets/posters/nae-2026-medical-imaging.pdf"
 
 # ---------------------------------------------------------------- shared content
 TOPICS = [
@@ -131,8 +130,8 @@ pillars = [
     ("Human technology", "We make images from incomplete measurements, for example in MRI. We also study how doctors can use the treatment records of many patients to care for a new one."),
 ]
 news = [
-    ("Dec 2026", "Prof. Sreehari presented the poster “Reasoning-Forward Models: Shrinking the Data Center Footprint of Super Intelligence by Separating Reasoning from Memorized Knowledge” at the AGU Fall Meeting in San Francisco."),
-    ("2026", "Prof. Sreehari was selected by the National Academy of Engineering for the China-America Frontiers of Engineering symposium."),
+    ("Dec 2026", f'Prof. Sreehari presented the poster <a href="{AGU_POSTER}">“Reasoning-Forward Models: Shrinking the Data Center Footprint of Super Intelligence by Separating Reasoning from Memorized Knowledge”</a> at the AGU Fall Meeting in San Francisco.'),
+    ("2026", f'Prof. Sreehari was selected by the National Academy of Engineering for the China-America Frontiers of Engineering symposium in Hong Kong. He presented the poster <a href="{NAE_POSTER}">“Medical Imaging: Are We Actually Leaving Something on the Table?”</a>'),
     ("Spring 2027", f'Prof. Sreehari teaches <a href="{TEACH}math-for-ai/">Mathematics for Artificial Intelligence</a> (ECE 4390/5390/6390) at UTEP.'),
     ("Jan 2025", "Prof. Sreehari was elected to the IEEE technical committee on computational imaging."),
 ]
@@ -172,7 +171,7 @@ projects = [
      "We train a small model to reason in each field, such as physics, mathematics, biology or economics. When we get a question, we turn it into a graph with a small language model, "
      "and we choose the right expert for it. We look up facts only when we need them. If a model does not know the answer, we want it to say so. "
      "We hope to show that we can solve most reasoning problems with models small enough for a phone.",
-     "First presented at the AGU Fall Meeting, December 2026."),
+     f'First presented at the AGU Fall Meeting, December 2026. <a href="{AGU_POSTER}">See the poster (PDF)</a>.'),
     ("AI for Everyone", "Active", "Sustainable AI",
      "Hospitals, field stations and companies often cannot share their data. We want to help them learn from each other anyway. In separable learning, the data stays at each site, and we share only the trained models. "
      "We also work on federated learning with differential privacy. Our main question is how to combine the small models from different sites into one model that works for everyone.", ""),
@@ -203,12 +202,12 @@ from figures import FIGS, CSS as FIG_CSS
 assert len(FIGS) == len(projects)
 proj_html = '<div class="projects">' + "".join(
     f'<article class="card proj"><div class="figbox">{fig()}</div><div class="ptext"><span class="{tagcls(s)}">{e(s)}</span> <span class="tag dim">{e(a)}</span><h3>{e(t)}</h3><p>{e(d)}</p>'
-    + (f'<p class="muted">{e(n)}</p>' if n else "") + "</div></article>" for (t, s, a, d, n), fig in zip(projects, FIGS)) + "</div>"
+    + (f'<p class="muted">{n}</p>' if n else "") + "</div></article>" for (t, s, a, d, n), fig in zip(projects, FIGS)) + "</div>"
 
 # Only work published or presented since the lab was founded on September 1, 2026.
 # Earlier work is on Prof. Sreehari's own research page.
 LAB_PUBS = [
-    ("2026", "Reasoning-forward models: shrinking the data center footprint of super intelligence by separating reasoning from memorized knowledge", "S. Sreehari", "AGU Fall Meeting, poster U23B-2867", ""),
+    ("2026", "Reasoning-forward models: shrinking the data center footprint of super intelligence by separating reasoning from memorized knowledge", "S. Sreehari", "AGU Fall Meeting, poster U23B-2867", AGU_POSTER),
 ]
 def pubs(items):
     out = []
@@ -218,11 +217,12 @@ def pubs(items):
                    + (f'<div>{e(a)}</div>' if a else "") + f'<div class="v">{e(v)}</div></div>')
     return "".join(out)
 
-# Work from before the lab began: title, text, papers (key on Prof. Sreehari's list of publications, year). {I}, {my}, {me} depend on the site.
+# Work from before the lab began: title, text, papers (key on Prof. Sreehari's list of publications, year). 
+PUBS_PAGE = PI_SITE + "/research/publications/"
 PAST = [
     ("Plug-and-Play (PnP) Priors",
      "To reconstruct an image from few measurements, we need to know something about what the image should look like. For many of the best denoisers, nobody has written this down as a probability model. "
-     "With PnP, we use the denoiser itself. {I} developed PnP during {my} PhD at Purdue. It is used in more than 100 research labs and in the fingerprint sensors of Samsung Galaxy phones. "
+     "With PnP, we use the denoiser itself. Prof. Sreehari developed PnP during his PhD at Purdue. It is used in more than 100 research labs and in the fingerprint sensors of Samsung Galaxy phones. "
      "This work received the SIAM Imaging Sciences Best Paper Prize (2020) and the IEEE Signal Processing Society Young Author Best Paper Award (2018).",
      [("sreehari2016plug", "2016"), ("sreehari2017multi", "2017")]),
     ("Consensus Equilibrium (CE)",
@@ -234,7 +234,7 @@ PAST = [
      [("sreehari2023bias", "2023"), ("bhaduri2023measuring", "2023")]),
     ("Geometry of neural networks",
      "When a neural network has learned a poor representation of the data, we want to know where it went wrong. We used differential geometry, and in particular the Fisher-Rao metric, to find out.",
-     [("sreehari2025differential", "2025")]),
+     [("sreehari2025differential", "2025"), (NAE_POSTER, "2026")]),
     ("Fast microscopy",
      "We scanned a laser across a sample along Lissajous curves and measured only some of the pixels. We estimated the rest with a model of the image, and recorded microscope video at up to about a thousand frames per second.",
      [("sullivan2014high", "2014"), ("geiger2017sparse", "2017")]),
@@ -242,29 +242,21 @@ PAST = [
      "In public-key cryptography, we multiply very large integers and reduce them again and again. We chose numbers related to Mersenne primes, so that we could do this faster.",
      [("sreehari2012mersenne", "2012"), ("sreehari2012fast", "2012")]),
 ]
-def past_html(I, my, base):
+def past_html():
     cards = ""
     for t, d, papers in PAST:
-        links = "".join(f'<a class="btn ghost" href="{base}#{k}">Paper, {y}</a>' for k, y in papers)
+        links = "".join(f'<a class="btn ghost" href="{k}">Poster, {y}</a>' if k.endswith(".pdf") else f'<a class="btn ghost" href="{PUBS_PAGE}#{k}">Paper, {y}</a>' for k, y in papers)
         cards += (f'<div class="card soft"><div><span class="tag dim">Past research</span></div><h3>{e(t)}</h3>'
-                  f'<p>{e(d.replace("{I}", I).replace("{my}", my))}</p><div class="soft-links">{links}</div></div>')
+                  f'<p>{e(d)}</p><div class="soft-links">{links}</div></div>')
     return ("<p>This is work from before the CICI Lab began in September 2026. We still use some of these methods in our current projects.</p>"
             f'<div class="grid two">{cards}</div>')
 
-def research_parts(I, my, base, pubs_html):
-    return [
-        ("current", "Current research", "<p>These are the projects in the CICI Lab now. If you would like to know more about one of them, please write to us.</p>" + proj_html),
-        ("past", "Past research", past_html(I, my, base)),
-        ("publications", "Publications", pubs_html),
-    ]
-research = lab_page("Research", "Research", f"We work on {AREAS}.", research_parts(
-    "Prof. Sreehari", "his", PI_SITE + "/research/",
-    "<p>This list contains only publications from September 1, 2026, when the lab was founded. "
-    f'For a list of Prof. Sreehari’s publications, visit <a href="{PI_SITE}/research/#publications">his personal site</a>.</p>' + pubs(LAB_PUBS)))
-personal_page("research", "Research", f"I work on {AREAS}.", research_parts(
-    "I", "my", "", "<h3>Since the CICI Lab began in September 2026</h3>" + pubs(LAB_PUBS)
-    + "<h3>Earlier publications</h3><p>Citation counts are on <a href=\"https://scholar.google.com/citations?view_op=search_authors&amp;mauthors=Suhas+Sreehari\">Google Scholar</a>.</p>\n{% include publications.html %}"),
-    button=("Visit CICI Lab", "/cicilab/"))
+research = shared_page("research", "Research", f"We work on {AREAS}.", [
+    ("current", "Current research", "<p>These are the projects in the CICI Lab now. If you would like to know more about one of them, please write to us.</p>" + proj_html),
+    ("past", "Past research", past_html()),
+    ("publications", "Publications", "<p>This list contains only publications from September 1, 2026, when the lab was founded.</p>" + pubs(LAB_PUBS)
+     + f'<p style="margin-top:24px"><a class="btn" href="{PUBS_PAGE}">All publications by Prof. Sreehari</a></p>'),
+])
 
 # ---------------------------------------------------------------- Members
 pi_links = [("Personal site", PI_SITE), ("Google Scholar", "https://scholar.google.com/citations?view_op=search_authors&mauthors=Suhas+Sreehari"),
@@ -455,22 +447,10 @@ SOFTWARE = [
      "<p>We are making a desktop app for people who would rather edit slides by pointing and typing. You see each slide as LaTeX typesets it, and we save every change in the LaTeX file. You can go back to the file at any time.</p>"
      "<p>We have run the app on Linux. We have not tested it on Mac or Windows yet, and you cannot download it yet.</p>"
      f'<p>If you would like to try it when it is ready, please write to <a href="mailto:{EMAIL}">{EMAIL}</a>. The app uses the <a href="cici-slides.html">CICI Slides</a> theme, which you can download now.</p>'),
-    ("shuttle-launch-lab.html", "Shuttle launch lab", "Lab 1 of 4", "A Python notebook with NASA data from a real launch, simulated flights and a small neural network.",
-     buttons([("Open in Colab", COLAB + "lab-1/lab-1.ipynb"), ("Code (.zip)", COURSE + "files/lab-1/lab-1-code.zip"), ("Manual (PDF)", COURSE + "files/lab-1/lab-1-manual.pdf")])
-     + "<p>In this notebook, we find the exhaust velocity of the space shuttle’s engines from NASA data. We then use it to help a small neural network work out whether an engine is failing or only its sensors. "
-       "We wrote it for the first computer lab in Mathematics for Artificial Intelligence, and anyone may use it to learn.</p>"
-       '<img class="shot" src="assets/lab-1-flights.png" alt="Temperatures and acceleration in two simulated flights" loading="lazy"><p class="muted">Two simulated flights from the lab. In one of them, an engine is failing. In the other, its sensors have failed.</p>'
-       "<h2>What is in it</h2><ul class=\"plain\"><li>NASA’s data for the climb of Discovery on July 4, 2006 (STS-121).</li><li>A function that makes simulated flights, so that you can train and test on as many as you like.</li>"
-       "<li>A small neural network written in NumPy, with every step of the training in view.</li><li>A function that writes the same problem as a prompt for a chatbot, so that you can compare.</li></ul>"
-       f'<p>You need Python 3 with NumPy, Matplotlib and Seaborn, or a Google account for Colab. We will add the other three labs during Spring 2027. See the <a href="{COURSE}">course page</a>.</p>'),
-    ("python-practice-notebook.html", "Python practice notebook", "Available", "Examples, practice problems and ten broken programs to fix, for beginners.",
-     buttons([("Open in Colab", COLAB + "primers/python-primer.ipynb"), ("Notebook (.ipynb)", COURSE + "files/primers/python-primer.ipynb"), ("Python primer (PDF)", COURSE + "files/primers/python-primer.pdf")])
-     + "<p>This notebook goes with our Python primer for beginners. You will find every example from the primer in the same order. We use everyday examples, such as a road trip, a credit card balance and an electricity bill.</p>"
-       "<p>At the end, there are ten practice problems and ten broken programs to fix. They become harder as you go. The answers are in the primer.</p>"),
 ]
-def soft_block(prefix, f, name, status, line):
+def soft_block(f, name, status, line):
     cls = "tag soft" if status == "In development" else "tag"
-    return (f'<a class="card soft block" href="{prefix}{f}"><span><span class="{cls}">{e(status)}</span></span><b class="name">{e(name)}</b><span class="line">{e(line)}</span>'
+    return (f'<a class="card soft block" href="{{lab}}{f}"><span><span class="{cls}">{e(status)}</span></span><b class="name">{e(name)}</b><span class="line">{e(line)}</span>'
             '<span class="go">Open</span></a>')
 
 PRIMERS = ("Mathematics, Python and LaTeX", [
@@ -479,17 +459,15 @@ PRIMERS = ("Mathematics, Python and LaTeX", [
     ("LaTeX for beginners", "Suhas Sreehari · 25 pages, with a cheat sheet", "Reports with equations, tables and figures, and slides with CICI Slides.", COURSE + "files/primers/latex-primer.pdf"),
     ("CICI Lab Technical Writing Framework", "Suhas Sreehari · 11 pages", "The guide we use when we write papers, proposals and theses, with a checklist.", COURSE + "files/final-project/cici-lab-writing-framework.pdf"),
 ])
-def resource_parts(prefix):
-    return [
-        ("software", "Software", "<p>We made these for our own work and teaching. You are welcome to use them.</p>"
-         '<div class="grid two">' + "".join(soft_block(prefix, f, n, st, li) for f, n, st, li, _ in SOFTWARE) + "</div>"
-         f'<p style="margin-top:24px">We will add the code from our <a href="{prefix}research.html">research projects</a> here as we release it.</p>'),
-        ("learning", "Learning", "<p>Most of these are free. In each group, we suggest starting with the first item.</p>" + res_groups([PRIMERS] + learning)),
-        ("inspiration", "Inspiration", "<p>These are talks we like on whales, the ocean, and the future of AI.</p>" + res_groups(videos)),
-    ]
+RESOURCES = [
+    ("software", "Software", "<p>We made these for our own talks and lectures. You are welcome to use them.</p>"
+     '<div class="grid two">' + "".join(soft_block(f, n, st, li) for f, n, st, li, _ in SOFTWARE) + "</div>"
+     f'<p style="margin-top:24px">We will add the code from our <a href="{{lab}}research.html">research projects</a> here as we release it.</p>'),
+    ("learning", "Learning", "<p>Most of these are free. In each group, we suggest starting with the first item.</p>" + res_groups([PRIMERS] + learning)),
+    ("inspiration", "Inspiration", "<p>These are talks we like on whales, the ocean, and the future of AI.</p>" + res_groups(videos)),
+]
 RES_LEAD = "Software we have made, books and courses we recommend, and talks that inspire us."
-resources = lab_page("Resources", "Resources", RES_LEAD, resource_parts(""))
-personal_page("resources", "Resources", RES_LEAD, resource_parts("/cicilab/"))
+resources = shared_page("resources", "Resources", RES_LEAD, RESOURCES)
 
 # ---------------------------------------------------------------- Contact
 contact = hero("Contact", "Get in touch",
@@ -578,4 +556,7 @@ for f, name, status, line, content in SOFTWARE:
     (ROOT / f).write_text(page(f, name, line, b, parent="resources.html"))
 (ROOT / "software.html").write_text('<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Software | CICI Lab</title>'
     '<meta http-equiv="refresh" content="0; url=resources.html#software"></head><body><p>Our software is now on the <a href="resources.html#software">Resources page</a>.</p></body></html>\n')
+for f in ("shuttle-launch-lab.html", "python-practice-notebook.html"):      # these are on the course page now
+    (ROOT / f).write_text('<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Mathematics for AI</title>'
+        f'<meta http-equiv="refresh" content="0; url={COURSE}"></head><body><p>You will find this on the <a href="{COURSE}">course page</a>.</p></body></html>\n')
 print("built", len(CONTENT) + len(SOFTWARE), "pages")
