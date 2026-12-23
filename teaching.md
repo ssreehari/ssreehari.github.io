@@ -14,8 +14,8 @@ lead: "I like to begin with a story or an example, and I give the formal definit
 **[Mathematics for Artificial Intelligence]({{ '/teaching/math-for-ai/' | relative_url }})** (ECE 4390/5390/6390, Spring 2027)
 
 - Cross-listed for upper-level undergraduates and graduate students; counts as an ECE elective
-- Four computer labs in which we build an AI for a space shuttle launch, a midterm, an oral final exam with a presentation, and a field trip
-- By the end, students should be able to speak mathematics fluently
+- Four computer labs on an AI system for a space shuttle launch, a midterm, a final presentation with an oral exam, and a field trip
+- An ungraded placement test at the beginning and at the end of the semester, to measure what students have learned
 
 <p><a class="download-button" href="{{ '/teaching/math-for-ai/' | relative_url }}">Course page</a></p>
 

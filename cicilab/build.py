@@ -454,7 +454,7 @@ def soft_block(f, name, status, line):
             '<span class="go">Open</span></a>')
 
 PRIMERS = ("Mathematics, Python and LaTeX", [
-    ("Why study mathematics in the age of AI", "Suhas Sreehari · one page", "Four reasons to learn mathematics yourself, with an example from our first computer lab.", COURSE + "files/why-study-mathematics.pdf"),
+    ("Why study mathematics in the age of AI", "Suhas Sreehari · one page", "Three recent breakthroughs in mathematics, and five reasons to study it.", COURSE + "files/why-study-mathematics.pdf"),
     ("Python for beginners", "Suhas Sreehari · 40 pages, with a cheat sheet", "From a first line of code to matrices, data files and plots, with ten bugs to find.", COURSE + "files/primers/python-primer.pdf"),
     ("LaTeX for beginners", "Suhas Sreehari · 25 pages, with a cheat sheet", "Reports with equations, tables and figures, and slides with CICI Slides.", COURSE + "files/primers/latex-primer.pdf"),
     ("CICI Lab Technical Writing Framework", "Suhas Sreehari · 11 pages", "The guide we use when we write papers, proposals and theses, with a checklist.", COURSE + "files/final-project/cici-lab-writing-framework.pdf"),
