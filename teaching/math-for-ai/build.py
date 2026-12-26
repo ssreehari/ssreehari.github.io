@@ -11,8 +11,8 @@ EMAIL = "ssreehari@utep.edu"
 facts = [("Course", "ECE 4390 / 5390 / 6390 · 3 credits"), ("Term", "Spring 2027"), ("Meets", "Tuesday and Thursday, 9:00 to 10:20 am"),
          ("Room", "Classroom Building C304"), ("Computer labs", "Engineering Building E319"), ("Instructor", "Prof. Suhas Sreehari"), ("Office", "Engineering Building E315"),
          ("Final exam", f"{FINAL_DAY:%B} {FINAL_DAY.day}, {FINAL_TIME}"), ("Office hours", "To be announced in the first week"), ("Email", f'<a href="mailto:{EMAIL}">{EMAIL}</a>')]
-sections = [("outcomes","Learning outcomes"),("prereq","Prerequisites"),("placement","Placement test"),("primers","Primers"),("syllabus","Syllabus"),("books","Reference books"),
-            ("why","Why study mathematics"),("houses","Houses"),("classes","Classes"),("mimir-cup","Mímir Cup"),("system","The AI system"),("labs","Computer labs"),("trip","Field trip"),("homework","Homework"),("midterm","Midterm"),("final","Final project"),("policies","Policies")]
+sections = [("outcomes","Learning outcomes"),("prereq","Prerequisites"),("placement","Placement test"),("syllabus","Syllabus"),("books","Reference books"),
+            ("why","Why study mathematics"),("great-houses","Great Houses"),("classes","Classes"),("system","The AI system"),("labs","Computer labs"),("trip","Field trip"),("homework","Homework"),("midterm","Midterm"),("final","Final project"),("policies","Policies")]
 
 def soon(label="Posted soon"):
     return f'<span class="soon">{label}</span>'
@@ -171,7 +171,7 @@ for week, d in meetings:
         if k == TRIP_AFTER:
             blocks.append([row('<b class="chip line">Field trip</b>', "<a href=\"#trip\">Blue Origin's Launch Site One</a>", "Extra session · a weekend after Class 20", pill("Trip details", TRIP_DETAILS), "special")])
     elif k == CUP:
-        cur.append(row(f'Class {k}<span class="fl"><b class="chip">Mímir Cup</b></span>', '<a href="/teaching/math-for-ai/mimir-cup/">Mímir Cup</a>', when(week, d) + " · coffee at 8:30 am, pizza afterward · open to the public", "", "special", f"class-{k}", CLASSES[k][1], k=k))
+        cur.append(row(f'Class {k}<span class="fl"><b class="chip">Mímir Cup</b></span>', '<a href="/great-houses/mimir-cup/">Mímir Cup</a>', when(week, d) + " · coffee at 8:30 am, pizza afterward · open to the public", "", "special", f"class-{k}", CLASSES[k][1], k=k))
     else:
         c = POSTED.get(k, {})
         topic, out = CLASSES[k]
@@ -210,8 +210,6 @@ lab_cards = "\n".join(lab_card(n) for n in LABS)
 
 hw_rows = "".join(f'<li><span class="wk">HW {n}</span><span class="nt"><span class="when">Classes {c} · assigned {short_date(a)}, due {long_date(b)}</span><span class="tp">{e(t)}</span></span>'
     + (f'<a class="res" href="{HW_FILES[n][0]}">Assignment</a><a class="res" href="{HW_FILES[n][1]}">Data (.csv)</a>' if n in HW_FILES else soon("Assignment soon")) + '</li>' for n, (t, c, a, b) in HW.items())
-HGOD = {"raven": "odin", "wolf": "tyr", "serpent": "loki", "boar": "freya"}
-house_cards = "".join(f'<a class="house" href="/teaching/math-for-ai/houses/{HGOD[f]}/"><img src="files/houses/{f}.png" width="660" height="726" alt="The emblem of the house {n}, the head of a {f} on a shield" loading="lazy"><span class="hcap"><b>{n}</b><span>{WORDS[f][0]}</span><i lang="non">{WORDS[f][1]}</i></span></a>' for f, (n, a, b, c) in HOUSES.items())
 grade_rows = "".join(f'<li><span class="wk">{w} point{"s" if w > 1 else ""}</span><span class="nt"><span class="tp">{e(t)}</span><span class="out">{e(m)}</span></span></li>' for t, w, m in GRADES)
 fl_rows = "".join(f'<li><span class="wk">Class {k}</span><span class="nt"><span class="when">{long_date(DAY[k])}</span><span class="tp">{e(FLIPPED_WHAT[k])}</span></span><a class="res" href="files/flipped-classes.pdf#page={2 + n}">Reading guide</a></li>' for n, k in enumerate(FLIPPED))
 
@@ -329,21 +327,7 @@ main .wk .chip.line{{font-size:.9em}} main .classes .wk .fl{{display:block;margi
 main dl.pol div{{background:var(--bg-light);border:1px solid var(--border-color);border-radius:10px;padding:14px 18px}}
 main dl.pol dt{{font:700 1em Montserrat,sans-serif;color:var(--primary-color);margin-bottom:3px}}
 main dl.pol dd{{margin:0}}
-main .houses{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 26px}}
-main .house{{text-decoration:none;color:inherit;display:flex;flex-direction:column;margin:0}}
-main .house img{{display:block;width:100%;height:auto}}
-main .house .hcap{{flex:1;margin:0;padding:9px 8px 11px;text-align:center;font-size:.84em;line-height:1.4}}
-main .cuprow{{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:center;margin:0 0 22px}}
-main .cuprow img{{display:block;width:100%;height:auto}}
-main .cuprow p:last-child{{margin-bottom:0}}
-@media (max-width:760px){{main .cuprow{{grid-template-columns:minmax(0,1fr);gap:16px}} main .cuprow img{{max-width:220px}}}}
-main .tee{{display:block;width:100%;max-width:680px;height:auto;border-radius:12px;margin-top:16px}}
-main .house .hcap span{{display:block;font-size:1.06em}}
-main .house .hcap i{{display:block;font-size:.92em;opacity:.86}}
-main .house b{{display:block;font:700 1.12em Montserrat,sans-serif}}
 main .slots .tp a{{color:var(--primary-color);text-decoration-color:var(--link-color)}}
-@media (max-width:760px){{main .houses{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
-main .cup .wk,main .rounds .wk{{flex:none;min-width:84px}} #houses~.slots .wk{{flex:none}}
 #grading+.slots .wk{{flex:none;min-width:66px}}
 </style>
 
@@ -359,7 +343,7 @@ main .cup .wk,main .rounds .wk{{flex:none;min-width:84px}} #houses~.slots .wk{{f
 
 <h2 id="prereq">Prerequisites</h2>
 <div class="two">
-<div class="card"><h3>What you need</h3><p>Calculus II and one programming course in any language. A course in linear algebra is useful but not required. You also need a laptop that runs Python 3 with NumPy, Matplotlib, Seaborn, and PyTorch, or access to Google Colab.</p></div>
+<div class="card"><h3>What you need</h3><p>Calculus II and one programming course in any language. A course in linear algebra is useful but not required. You also need a laptop that runs Python 3 with NumPy, Matplotlib, Seaborn, and PyTorch, or access to Google Colab.</p><p>If you are new to Python or LaTeX, or would like to review the mathematics, please use the primers under <a href="/resources/#learning">Resources</a>.</p></div>
 <div class="card"><h3>Who the course is for</h3><p>ECE 4390 is for upper-level undergraduates, and ECE 5390 and 6390 are for graduate students. The course counts as an ECE elective. Students from computer science and the physical sciences are welcome.</p></div>
 </div>
 
@@ -371,19 +355,12 @@ main .cup .wk,main .rounds .wk{{flex:none;min-width:84px}} #houses~.slots .wk{{f
 <li><span class="wk">After</span><span class="nt">The same test, under the same conditions</span>{soon("At the end of the semester")}</li>
 </ul>
 
-<h2 id="primers">Primers</h2>
-<p>These primers are for students who are new to Python or LaTeX. Each one includes practice problems with answers and a two-page cheat sheet.</p>
-<div class="two">
-<div class="card"><h3>Python for beginners</h3><p>Python from the first line of code to matrices, data files, and plots with Seaborn, with sections on common pitfalls, debugging, and coding style. You need this material for the computer labs.</p><div class="mats"><a class="res" href="files/primers/python-primer.pdf">Primer</a><a class="res" href="files/primers/python-primer.pdf#page=39">Cheat sheet</a><a class="res" href="files/primers/python-primer.ipynb" download>Practice notebook</a><a class="res" href="https://colab.research.google.com/github/ssreehari/ssreehari.github.io/blob/main/teaching/math-for-ai/files/primers/python-primer.ipynb">Open in Colab</a></div></div>
-<div class="card"><h3>LaTeX for beginners</h3><p>Reports with equations, tables, figures, and references, and slides with the CICI Slides theme. The starter files are suitable for homework.</p><div class="mats"><a class="res" href="files/primers/latex-primer.pdf">Primer</a><a class="res" href="files/primers/latex-primer.pdf#page=24">Cheat sheet</a><a class="res" href="files/primers/latex-starter.zip">Starter files</a><a class="res" href="/assets/resources/cici-slides-v2.2.zip">Slide theme</a><a class="res" href="/assets/resources/cici-slides-manual.pdf">Slides manual</a></div></div>
-</div>
-
 <h2 id="syllabus">Syllabus</h2>
 <p>The syllabus has the schedule, the reading before every class, the due dates, the grading, and the policies.</p>
 <div class="mats"><a class="res" href="files/syllabus.pdf">Syllabus (PDF)</a></div>
 <h3 id="grading">Grading</h3>
 <ul class="slots">{grade_rows}</ul>
-<p style="margin-top:12px">The total is 100 points. The letter grades are {SCALE}. You can also earn up to {BONUS_MAX} <a href="#bonus">bonus points</a> in the Mímir Cup, which I add after any curve.</p>
+<p style="margin-top:12px">The total is 100 points. The letter grades are {SCALE}. You can also earn up to {BONUS_MAX} <a href="/great-houses/for-students/#bonus-points">bonus points</a> in the Mímir Cup, which I add after any curve.</p>
 
 <h2 id="books">Reference books</h2>
 <p><mark>You do not need to buy a textbook.</mark> The main reading is a set of draft chapters from my book. The other books are for reference, and all of them except Strang's are free online.</p>
@@ -396,19 +373,9 @@ main .cup .wk,main .rounds .wk{{flex:none;min-width:84px}} #houses~.slots .wk{{f
 <div class="mats"><a class="res" href="files/why-study-mathematics.pdf">Read the page (PDF)</a></div></div>
 </div>
 
-<h2 id="houses">Houses</h2>
-<p>Every student belongs to one of four houses for the whole semester. The Destiny Hat chooses the house. In the first week of classes, you put on the hat and answer a few questions, and then you hear the name of your house. The voice in the hat is that of Mímir, who guards the well of wisdom in Norse mythology. If you register later, you speak with the hat when you join.</p>
-<p>The houses are called after four Norse gods, and each has an animal, two colors, a shield, and its own words. Odin has two ravens, which fly over the whole world every day and bring him news. Tyr put his hand in the mouth of the wolf Fenrir when no other god would. Loki is the father of the Midgard Serpent, which lies in the sea around the whole world. Freya has a boar, whose name means battle-swine. Below the words of each house is the Old Norse line behind them, from the poems Grímnismál, Hávamál, and Völuspá. I will also give every member the book of their house.</p>
-<div class="houses">{house_cards}</div>
-<p>Each house has a legend, which begins in the year 139. You can read about <a href="/teaching/math-for-ai/houses/">the four great houses</a>, or choose your house from the pictures. The legend is fiction, and the pages are marked.</p>
-<h3>Study groups and buddies</h3>
-<p>I would like every student in this course to have someone to study with, and someone to ask.</p>
-<ul class="slots">
-<li><span class="wk">Weekly</span><span class="nt"><span class="tp">House study group</span><span class="out">Your house meets for about an hour every week, at a time that you choose together. Work through the problem set, the drills, and the reading. If a question is still open at the end, send it to me, and we will discuss it at the beginning of the next class.</span></span></li>
-<li><span class="wk">Pairs</span><span class="nt"><span class="tp">Buddies</span><span class="out">You have a buddy in your house. If you miss a class, your buddy gives you the notes and goes over them with you. If your buddy has difficulty with the course, please encourage them to come to my office hours, and come along if that helps.</span></span></li>
-<li><span class="wk">In class</span><span class="nt"><span class="tp">Groups for the flipped classes</span><span class="out">You solve the problems in groups of three, and the groups are formed within the houses.</span></span></li>
-</ul>
-<p style="margin-top:12px">You may discuss the homework in your house. <mark>Each student writes and submits their own solutions.</mark></p>
+<h2 id="great-houses">The Great Houses project</h2>
+<p>I would like every student in this course to have someone to study with, and someone to ask. For this reason, I started the Great Houses project. You join one of four Houses, which meets every week as a study group, and one of its members is your <strong>Housemate</strong>. If you miss a class, your Housemate gives you the notes and goes over them with you.</p>
+<p>Near the end of the semester, the Houses compete for the <a href="/great-houses/mimir-cup/">Mímir Cup</a>, with problem solving, rapid-fire questions, and project presentations. Everyone who takes part receives bonus points. You can read more on the pages of the <a href="/great-houses/for-students/">Great Houses</a>.</p>
 
 <h2 id="classes">Classes</h2>
 <p>The course has 29 classes. Four of them are computer labs, with one after every four regular classes. <mark>The computer labs are in Engineering Building E319</mark>, at the regular time. Lecture notes, slides, a problem set, and additional resources will be posted here for each regular class. The five homework assignments are in the list too, on the day they are assigned. The learning outcome of each class is listed under its title.</p>
@@ -422,31 +389,6 @@ main .cup .wk,main .rounds .wk{{flex:none;min-width:84px}} #houses~.slots .wk{{f
 <p>On July 29, 1985, the space shuttle Challenger was launched from Florida with seven astronauts on board. Less than six minutes later, one of its three main engines was shut down. The crew still reached orbit safely. The flight is called STS‑51‑F, where STS is short for Space Transportation System. It is our case study for the whole semester.</p>
 <p>We need much of the same mathematics to launch a space shuttle and to train an AI. For example, we use gradients to find the best path to orbit, and we also use them to train neural networks. In the computer labs, we build <a href="#system">an AI system</a> for a flight like this one. We improve it as we cover new mathematics, and we test every change.</p>
 {class_rows}
-
-<h2 id="mimir-cup">Mímir Cup</h2>
-<div class="cuprow"><img src="files/houses/mimir-cup.png" width="640" height="640" loading="lazy" alt="The emblem of the Mímir Cup, a covered cup with four handles and the name Mímir in runes"><div>
-<p>On {long_date(DAY[CUP])}, two weeks before finals week, the four houses compete for the Mímir Cup in place of a lecture. It is also a review of the course. The competition has three parts, for 100 points in total.</p>
-<p>In Norse mythology, Mímir guards the well of wisdom, and Odin gives up one of his eyes for a drink from it. The runes on the cup spell Mímir.</p>
-<p><a href="/teaching/math-for-ai/mimir-cup/">The page of the Mímir Cup</a> is for visitors, and for anyone who would like to know how it began.</p>
-</div></div>
-<ul class="slots cup">
-<li><span class="wk">Before</span><span class="nt"><span class="tp">Coffee, from 8:30 am</span></span></li>
-<li><span class="wk">Mímir Cup</span><span class="nt"><span class="tp">9:00 to 10:20 am, Classroom Building C304</span></span></li>
-<li><span class="wk">After</span><span class="nt"><span class="tp">Pizza</span></span></li>
-<li><span class="wk">Visitors</span><span class="nt"><span class="tp">Open to the public</span><span class="out">Everyone is welcome to come and watch. The number of seats is limited by the size of the room, and the students in the course are seated first.</span></span></li>
-</ul>
-<h3>The three parts</h3>
-<ul class="slots rounds">
-<li><span class="wk">40 points</span><span class="nt"><span class="tp">Problem solving, 25 minutes</span><span class="out">Ten problems from the course, similar to the drills. Some of them have a picture. You work on them together, and a different member of the house writes and explains each answer.</span></span></li>
-<li><span class="wk">20 points</span><span class="nt"><span class="tp">Rapid fire, 12 minutes</span><span class="out">Short questions about the words, ideas, and results of the course, including our case study. Your house has two minutes for ten questions, and for three of them, we show a picture and ask about it. A different member answers each one, alone, and the other houses have different questions.</span></span></li>
-<li><span class="wk">40 points</span><span class="nt"><span class="tp">Project presentation, 30 minutes</span><span class="out">Each house chooses the final project of one of its members and presents it in five minutes, with up to three slides, for an audience that has not taken the course. Another house then asks a question.</span></span></li>
-</ul>
-<p style="margin-top:12px">The project does not have to be finished on this day. We are interested in the problem, the mathematics, and your first results. Everyone in the house helps to prepare, and at least two of you speak. This presentation does not count toward the 25 points for the final presentation, but it is good practice for it. Please send me your slides by noon on Wednesday, April 28.</p>
-<h3 id="bonus">Bonus points</h3>
-<p>Every student in the course who takes part receives bonus points toward the course grade. You receive 1 point for taking part, and up to 4 more in proportion to the score of your house. For example, if your house scores 70 out of 100, each of you receives 1 + 4 × 0.70 = 3.8 points. <mark>The most you can receive is {BONUS_MAX} points.</mark> The winning house receives 5 only with a perfect score.</p>
-<p>If I curve the grades, I do that first, and then I add the bonus points. You will find your points on Blackboard. They can raise your grade, and they do not affect the grade of anyone else.</p>
-<p>The cup has a lid and four handles, one for each house, because any of the four can win it. The name Mímir is on the front, and MATHEMATICS is on the base at the back. The house with the highest score keeps the cup until the next Mímir Cup, and puts its name and the year into it on a strip of cloth. Each member of the house also receives a champion T-shirt. The words on the shirt, “Everything for <em>one</em> drink from the Well”, are about this story. The runes above them say the same in Old Norse: <em>Allt fyrir einn drykk af Brunninum</em>.</p>
-<img class="tee" src="files/houses/t-shirt.png" width="1200" height="788" loading="lazy" alt="The champion T-shirt in black and deep green, with the CICI Lab logo on the right sleeve, and the cup and the words Mímir Cup Champion, Math Edition 2027, The University of Texas at El Paso, Everything for one drink from the Well, in runes and in English, on the back">
 
 <h2 id="system">The AI system</h2>
 <p>On STS-51-F, the engine was shut down 5 minutes and 43 seconds after liftoff, because two temperature sensors were reading too high. NASA's engineers later concluded that the sensors had probably failed. You can read <a href="https://ibiblio.org/apollo/Shuttle/Reports/Mission%20Reports/STS-51-F%20National%20Space%20Transportation%20System%20Mission%20Report.pdf">NASA's report on the flight</a>.</p>

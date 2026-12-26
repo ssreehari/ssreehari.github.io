@@ -92,3 +92,6 @@ document.querySelectorAll('.copy-bib').forEach(btn => {
     setTimeout(() => { btn.textContent = 'Copy BibTeX'; }, 2000);
   });
 });
+
+// On a phone, the main menu can be wider than the screen. Show the current tab.
+document.querySelectorAll('.nav a[aria-current=page]').forEach(a => { const n = a.parentElement; if (n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - n.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; });

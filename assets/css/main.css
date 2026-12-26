@@ -362,3 +362,12 @@ a.block .go::after{content:" →"}
 .hero.centered .stripes{display:none}.hero.centered .wrap{text-align:center}.hero.centered .wrap>*{margin-left:auto;margin-right:auto;max-width:min(680px,100%)}
 .hero.centered .emblem{display:block;width:min(520px,88%);height:auto;margin-bottom:34px}
 @media(max-width:760px){.hero.centered .emblem{margin-bottom:26px}}
+/* The menu of a section with several pages, for the Great Houses */
+.secnav{background:var(--bg);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;flex-wrap:wrap;gap:2px;padding-top:7px;padding-bottom:7px}
+.secnav a{display:flex;align-items:center;min-height:40px;padding:6px 11px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:500}
+.secnav a:first-child{margin-left:-11px}
+.secnav a:hover{background:var(--panel2)}
+.secnav a[aria-current=page]{background:var(--accent);color:#fff}
+@media(max-width:760px){.secnav .wrap{gap:6px;padding-top:10px;padding-bottom:12px}.secnav a,.secnav a:first-child{margin:0;min-height:38px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px}.secnav a[aria-current=page]{border-color:var(--accent)}}
+@media print{.secnav,.nextprev,.toc{display:none!important}}

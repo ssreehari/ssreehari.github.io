@@ -48,8 +48,8 @@ _d = "https://d2l.ai/chapter_"
 _m = "https://mml-book.github.io/book/mml-book.pdf"
 PRE = {
  1: (20, [("Why study mathematics in the age of AI", "the whole page", "files/why-study-mathematics.pdf"), ("Syllabus", "Sections 1 to 6", "files/syllabus.pdf")]),
- 2: (20, [("Ideal Rocket Equation", "NASA Glenn Research Center", "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/ideal-rocket-equation/"), ("Python primer", "Sections 1 and 2", "files/primers/python-primer.pdf")]),
- 3: (20, [(D2L, "Section 2.1.1", _d + "linear-regression/linear-regression.html"), ("Python primer", "Section 13", "files/primers/python-primer.pdf")]),
+ 2: (20, [("Ideal Rocket Equation", "NASA Glenn Research Center", "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/ideal-rocket-equation/"), ("Python primer", "Sections 1 and 2", "https://ssreehari.github.io/resources/#learning")]),
+ 3: (20, [(D2L, "Section 2.1.1", _d + "linear-regression/linear-regression.html"), ("Python primer", "Section 13", "https://ssreehari.github.io/resources/#learning")]),
  4: (25, [("Abstract Algebra (Judson)", "Section 1.1, on proofs", "http://abstract.ups.edu/aata/"), ("Deep Learning (Goodfellow)", "Section 6.1, on XOR", "https://www.deeplearningbook.org/contents/mlp.html")]),
  5: (20, [("Lab 1 manual", "the three problems to solve before the lab, and Part 1", "files/lab-1/lab-1-manual.pdf")]),
  6: (20, [(D2L, "Section 21.1.1", _d + "mdl-linear-algebra/mdl-geometry-linear-algebraic-ops.html")]),
@@ -70,7 +70,7 @@ PRE = {
  21: (20, [("An Interactive Guide to the Fourier Transform", "the first four sections", "https://betterexplained.com/articles/an-interactive-guide-to-the-fourier-transform/"), (D2L, "Sections 6.2.1 and 6.2.2", _d + "convolutional-neural-networks/conv-layer.html")]),
  23: (20, [(D2L, "Section 10.1.1", _d + "attention/queries-keys-values.html"), (D2L, "Section 10.2.1", _d + "attention/attention-scoring.html")]),
  25: (20, [("World Models (Ha and Schmidhuber)", "Introduction, Agent Model, and Cheating the World Model", "https://worldmodels.github.io/")]),
- 27: (25, [("Your presentation", "one practice run with your house", ""), ("Your drills", "one part of the course, agreed with your house", "")]),
+ 27: (25, [("Your presentation", "one practice run with your House", ""), ("Your drills", "one part of the course, agreed with your House", "")]),
  28: (20, [("Neural Networks, Manifolds, and Topology (Olah)", "from the beginning through Links and Homotopy", "https://colah.github.io/posts/2014-03-NN-Manifolds-Topology/")]),
  29: (25, [("How to Read a Paper (Keshav)", "the whole article", "https://www.read.seas.harvard.edu/cs161/2019/pdf/keshav16how.pdf"), ("Your own notes", "the learning outcome that you are least sure about", "")]),
 }
@@ -95,11 +95,11 @@ FLIPPED = {
 }
 FLIPPED_WHAT = {22: "Entropy, cross-entropy, and KL divergence", 24: "Small language models, distillation, and quantization", 26: "Symmetry and groups"}
 
-# The four houses are called after Norse gods: name, major color, minor color, the two color names, and the animal.
+# The four Houses are named after Norse gods: name, major color, minor color, the two color names, and the animal.
 # The pictures are in files/houses/.
 HOUSES = {"raven": ("House Odin", "#14171B", "#F2F3F6", "black and white"), "wolf": ("House Tyr", "#2A1249", "#CDD2DC", "purple and silver"),
           "serpent": ("House Loki", "#29150A", "#8FBF78", "brown and green"), "boar": ("House Freya", "#D8640F", "#14100C", "orange and black")}
-# The words of each house, and the Old Norse line behind them, from Grímnismál (20), Hávamál (15, shortened), Völuspá (50) and Hávamál (76)
+# The words of each House, and the Old Norse line behind them, from Grímnismál (20), Hávamál (15, shortened), Völuspá (50) and Hávamál (76)
 WORDS = {"raven": ("We fly beyond the known", "Jörmungrund yfir"), "wolf": ("We face the wolf", "Hugalt ok vígdjarft"),
          "serpent": ("When we move, the seas rise", "Ormr knýr unnir"), "boar": ("Our name will never die", "Orðstírr deyr aldregi")}
 CUP = 27               # the Mímir Cup is in place of a regular class, two weeks before final examinations

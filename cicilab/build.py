@@ -470,6 +470,8 @@ START = ("Where to begin", [
 PRIMERS = ("Python and LaTeX", [
     (PRIMER("Python for beginners"), "Suhas Sreehari · 40 pages, with a cheat sheet", "From a first line of code to matrices, data files and plots, with ten bugs to find.", COURSE + "files/primers/python-primer.pdf"),
     (PRIMER("LaTeX for beginners"), "Suhas Sreehari · 25 pages, with a cheat sheet", "Reports with equations, tables and figures, and slides with CICI Slides.", COURSE + "files/primers/latex-primer.pdf"),
+    ("Practice notebook for the Python primer", "Suhas Sreehari · Jupyter notebook", "The practice problems of the Python primer, ready to run on your computer or in Colab.", "https://colab.research.google.com/github/ssreehari/ssreehari.github.io/blob/main/teaching/math-for-ai/files/primers/python-primer.ipynb"),
+    ("Starter files for the LaTeX primer", "Suhas Sreehari · zip file", "A report that compiles, for homework and lab reports.", COURSE + "files/primers/latex-starter.zip"),
 ])
 RESOURCES = [
     ("software", "Software", "<p>We made these for our own talks and lectures. You are welcome to use them.</p>"

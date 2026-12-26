@@ -15,7 +15,7 @@ lead: "I like to begin with a story or an example, and I give the formal definit
 
 - Cross-listed for upper-level undergraduates and graduate students; counts as an ECE elective
 - Four computer labs on an AI system for a space shuttle launch, two midterms of which the higher score counts, a final presentation with an oral exam, and a field trip
-- Four houses for study groups, which compete for the [Mímir Cup](/teaching/math-for-ai/mimir-cup/) on April 29, 2027, with bonus points for every student who takes part. The event is open to the public.
+- Four [Great Houses](/great-houses/) for study groups, in which every student has a Housemate, and which compete for the [Mímir Cup](/great-houses/mimir-cup/) on April 29, 2027, with bonus points for every student who takes part. The event is open to the public.
 - A placement test at the beginning and at the end of the semester, to measure what students have learned
 
 <p><a class="download-button" href="{{ '/teaching/math-for-ai/' | relative_url }}">Course page</a></p>
