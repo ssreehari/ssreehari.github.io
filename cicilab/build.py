@@ -357,23 +357,31 @@ videos = [
         ("How I'm fighting bias in algorithms", "Joy Buolamwini · TEDxBeaconStreet 2016", "Buolamwini found that a face detector could not see her face, and she went on to start the Algorithmic Justice League.", "https://www.ted.com/talks/joy_buolamwini_how_i_m_fighting_bias_in_algorithms"),
     ]),
 ]
+PRIMER = lambda t: f"CICI Lab Primer: {t}"
+PF = "files/primers/"
 learning = [
     ("Linear algebra", [
+        (PRIMER("Linear algebra"), "Suhas Sreehari · 49 pages, with a cheat sheet and a glossary", "How to read a matrix as a measuring instrument, find what it cannot measure, and calculate how much it amplifies noise.", "{lab}" + PF + "linear-algebra.pdf"),
         ("Essence of Linear Algebra", "Grant Sanderson (3Blue1Brown) · video series", "Short animated videos on matrices, determinants and eigenvectors. Watch these before you take a course.", "https://www.3blue1brown.com/topics/linear-algebra"),
         ("18.06 Linear Algebra", "Gilbert Strang · MIT OpenCourseWare", "The classic full course, with lectures and problem sets.", "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"),
     ]),
     ("Probability and statistics", [
+        (PRIMER("Probability theory"), "Suhas Sreehari · 50 pages, with a cheat sheet and a glossary", "Random variables, Bayes' theorem, combining several sensors, and a short introduction to measure theory.", "{lab}" + PF + "probability-theory.pdf"),
+        (PRIMER("Statistics"), "Suhas Sreehari · 50 pages, with a cheat sheet and a glossary", "How to estimate a quantity and report its uncertainty, compare two methods, and plan an experiment.", "{lab}" + PF + "statistics.pdf"),
         ("Statistics 110: Probability", "Joe Blitzstein · Harvard", "Lectures, handouts, practice problems and a free online edition of the textbook by Blitzstein and Hwang.", "https://stat110.hsites.harvard.edu/"),
         ("An Introduction to Statistical Learning", "James, Witten, Hastie, Tibshirani · free book", "A clear introduction to statistical learning, with labs in R and Python.", "https://www.statlearning.com/"),
     ]),
     ("Optimization", [
+        (PRIMER("Optimization"), "Suhas Sreehari · 51 pages, with a cheat sheet and a glossary", "How to write an imaging or learning problem as an optimization problem, choose a method, and check the answer.", "{lab}" + PF + "optimization.pdf"),
         ("EE364A: Convex Optimization I", "Stephen Boyd · Stanford lecture videos", "All 19 lectures of Boyd's Stanford course, with slides and notes. Watch them alongside the book.", "https://see.stanford.edu/Course/EE364A"),
         ("Convex Optimization", "Stephen Boyd and Lieven Vandenberghe · free book", "The standard reference for convex problems and how to solve them.", "https://web.stanford.edu/~boyd/cvxbook/"),
     ]),
-    ("Signals and systems", [
+    ("Signals, information and estimation", [
+        (PRIMER("Signals, information and estimation"), "Suhas Sreehari · 49 pages, with a cheat sheet and a glossary", "Frequencies, sampling and filters, how to measure information, and the limits on the accuracy of an estimate.", "{lab}" + PF + "signals-information-estimation.pdf"),
         ("Signals and Systems (RES.6-007)", "Alan V. Oppenheim · MIT OpenCourseWare", "Video lectures on the foundations of signal processing.", "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/"),
     ]),
-    ("Machine learning", [
+    ("Data science and machine learning", [
+        (PRIMER("Data science"), "Suhas Sreehari · 52 pages, with a cheat sheet and a glossary", "How to choose, train and evaluate a model, with sections on attention, language models and AlphaGo.", "{lab}" + PF + "data-science.pdf"),
         ("Mathematics for Machine Learning", "Deisenroth, Faisal, Ong · free book", "The linear algebra, calculus and probability you need for machine learning, in one book.", "https://mml-book.github.io/"),
         ("Deep Learning: Foundations and Concepts", "Chris Bishop and Hugh Bishop · book, free to read online", "A modern textbook on deep learning.", "https://www.bishopbook.com/"),
         ("Neural Networks: Zero to Hero", "Andrej Karpathy · video course", "Build neural networks and a small language model from scratch, in code.", "https://karpathy.ai/zero-to-hero.html"),
@@ -453,17 +461,21 @@ def soft_block(f, name, status, line):
     return (f'<a class="card soft block" href="{{lab}}{f}"><span><span class="{cls}">{e(status)}</span></span><b class="name">{e(name)}</b><span class="line">{e(line)}</span>'
             '<span class="go">Open</span></a>')
 
-PRIMERS = ("Mathematics, Python and LaTeX", [
-    ("Why study mathematics in the age of AI", "Suhas Sreehari · one page", "Three recent breakthroughs in mathematics, and five reasons to study it.", COURSE + "files/why-study-mathematics.pdf"),
-    ("Python for beginners", "Suhas Sreehari · 40 pages, with a cheat sheet", "From a first line of code to matrices, data files and plots, with ten bugs to find.", COURSE + "files/primers/python-primer.pdf"),
-    ("LaTeX for beginners", "Suhas Sreehari · 25 pages, with a cheat sheet", "Reports with equations, tables and figures, and slides with CICI Slides.", COURSE + "files/primers/latex-primer.pdf"),
+START = ("Where to begin", [
+    (PRIMER("Interdisciplinary research"), "Suhas Sreehari · 47 pages, with a cheat sheet and a glossary", "How to find a problem in another field, write the first message, prepare the first meeting, and have a useful result in two weeks.", "{lab}" + PF + "interdisciplinary-research.pdf"),
+    ("CICI Lab Primers: Mind maps and cheat sheets", "Suhas Sreehari · 14 pages", "The mind maps and cheat sheets of the seven research primers in one file.", "{lab}" + PF + "mind-maps-and-cheat-sheets.pdf"),
     ("CICI Lab Technical Writing Framework", "Suhas Sreehari · 11 pages", "The guide we use when we write papers, proposals and theses, with a checklist.", COURSE + "files/final-project/cici-lab-writing-framework.pdf"),
+    ("Why study mathematics in the age of AI", "Suhas Sreehari · one page", "Three recent breakthroughs in mathematics, and five reasons to study it.", COURSE + "files/why-study-mathematics.pdf"),
+])
+PRIMERS = ("Python and LaTeX", [
+    (PRIMER("Python for beginners"), "Suhas Sreehari · 40 pages, with a cheat sheet", "From a first line of code to matrices, data files and plots, with ten bugs to find.", COURSE + "files/primers/python-primer.pdf"),
+    (PRIMER("LaTeX for beginners"), "Suhas Sreehari · 25 pages, with a cheat sheet", "Reports with equations, tables and figures, and slides with CICI Slides.", COURSE + "files/primers/latex-primer.pdf"),
 ])
 RESOURCES = [
     ("software", "Software", "<p>We made these for our own talks and lectures. You are welcome to use them.</p>"
      '<div class="grid two">' + "".join(soft_block(f, n, st, li) for f, n, st, li, _ in SOFTWARE) + "</div>"
      f'<p style="margin-top:24px">We will add the code from our <a href="{{lab}}research.html">research projects</a> here as we release it.</p>'),
-    ("learning", "Learning", "<p>Most of these are free. In each group, we suggest starting with the first item.</p>" + res_groups([PRIMERS] + learning)),
+    ("learning", "Learning", "<p>Most of these are free. In each group, we suggest starting with the first item.</p>" + res_groups([START, PRIMERS] + learning)),
     ("inspiration", "Inspiration", "<p>These are talks we like on whales, the ocean, and the future of AI.</p>" + res_groups(videos)),
 ]
 RES_LEAD = "Software we have made, books and courses we recommend, and talks that inspire us."
@@ -475,7 +487,7 @@ contact = hero("Contact", "Get in touch",
 contact += band('<div class="grid">'
                 f'<div class="card"><h3>Prof. Suhas Sreehari</h3><p class="contact-line"><a href="mailto:{EMAIL}">{EMAIL}</a></p>'
                 '<p class="contact-line">+1 865-985-1885</p>'
-                '<p>Office E315, Engineering Building<br>The University of Texas at El Paso<br>500 W University Ave, El Paso, TX 79968</p>'
+                '<p>Engineering Building E315<br>The University of Texas at El Paso<br>500 W University Ave, El Paso, TX 79968</p>'
                 '<p class="muted">Office hours by appointment. Spring 2027 hours will be posted here.</p></div>'
                 '<div class="card"><h3>Prospective students</h3>'
                 '<p>We have two open PhD positions. Please email your CV, transcript, a one-page research statement, and any papers or code you have written. '

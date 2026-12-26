@@ -358,3 +358,7 @@ a.block .go::after{content:" →"}
 
 /* headings of projects, past research and topics: Greek blue on white, light Greek blue on charcoal */
 .proj h3,.card.soft h3,.topics b,.prose .proj h3,.prose .card.soft h3{color:var(--accent-text)}
+/* A page header with a large emblem in the middle, for the Mímir Cup */
+.hero.centered .stripes{display:none}.hero.centered .wrap{text-align:center}.hero.centered .wrap>*{margin-left:auto;margin-right:auto;max-width:min(680px,100%)}
+.hero.centered .emblem{display:block;width:min(520px,88%);height:auto;margin-bottom:34px}
+@media(max-width:760px){.hero.centered .emblem{margin-bottom:26px}}
