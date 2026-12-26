@@ -178,3 +178,6 @@ This template is free to use and modify for academic purposes.
 
 For questions about this website template:
 - Email: suhas.sreehari@ieee.org
+
+### Dates and readings for Mathematics for AI
+The calendar, readings, due dates and grading are in `teaching/math-for-ai/plan.py`. Change them there and run `python3 build.py` in the same folder. The syllabus PDF uses the same file, so typeset it again after a change (see "Syllabus source" in the instructor files).

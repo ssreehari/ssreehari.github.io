@@ -33,7 +33,7 @@ During my PhD, I developed the **Plug-and-Play Priors** framework. It is used in
 ## Contact
 
 **Email**: ssreehari [at] utep [dot] edu  
-**Office**: E315, Engineering Building, The University of Texas at El Paso, El Paso, TX  
+**Office**: Engineering Building E315, The University of Texas at El Paso, El Paso, TX  
 **Phone**: +1 865-985-1885
 
 <p class="inline-links">
