@@ -98,10 +98,10 @@ FLIPPED_WHAT = {22: "Entropy, cross-entropy, and KL divergence", 24: "Small lang
 # The four Houses are named after Norse gods: name, major color, minor color, the two color names, and the animal.
 # The pictures are in files/houses/.
 HOUSES = {"raven": ("House Odin", "#14171B", "#F2F3F6", "black and white"), "wolf": ("House Tyr", "#2A1249", "#CDD2DC", "purple and silver"),
-          "serpent": ("House Loki", "#29150A", "#8FBF78", "brown and green"), "boar": ("House Freya", "#D8640F", "#14100C", "orange and black")}
+          "serpent": ("House Loki", "#29150A", "#8FBF78", "brown and green"), "falcon": ("House Freya", "#D8640F", "#14100C", "orange and black")}
 # The words of each House, and the Old Norse line behind them, from Grímnismál (20), Hávamál (15, shortened), Völuspá (50) and Hávamál (76)
-WORDS = {"raven": ("We fly beyond the known", "Jörmungrund yfir"), "wolf": ("We face the wolf", "Hugalt ok vígdjarft"),
-         "serpent": ("When we move, the seas rise", "Ormr knýr unnir"), "boar": ("Our name will never die", "Orðstírr deyr aldregi")}
+WORDS = {"raven": ("Seek the unknown", "Leita ins ókunna"), "wolf": ("We face the wolf", "Hugalt ok vígdjarft"),
+         "serpent": ("When we move, the seas rise", "Ormr knýr unnir"), "falcon": ("Only you choose how high to fly", "Þú ein kýss, hvé hátt þú flýgr")}
 CUP = 27               # the Mímir Cup is in place of a regular class, two weeks before final examinations
 BONUS_MAX = 5          # points, added after any curve
 
