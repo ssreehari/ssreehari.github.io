@@ -109,24 +109,24 @@ NAE_POSTER = "https://ssreehari.github.io/assets/posters/nae-2026-medical-imagin
 TOPICS = [
     ("Small reasoning models on everyday devices", "We want models that can reason well without memorizing much, and that are small enough for a phone or a laptop."),
     ("Learning without sharing data", "We work on separable and federated learning for places that cannot share their data, such as hospitals and field stations."),
-    ("Multimodal sensing for ocean health", "We want to combine satellite images, whale tags, underwater recordings and weather data to study whales and the health of the ocean."),
+    ("Multimodal sensing for ocean health", "We want to combine satellite images, whale tags, underwater recordings, and weather data to study whales and the health of the ocean."),
     ("Computational imaging and inverse problems", "We reconstruct images in MRI and microscopy, often with Plug-and-Play Priors or Consensus Equilibrium."),
     ("Learning across patients to adapt cancer treatment", "We use the treatment records of many patients to suggest the next step for one patient."),
     ("Reliable agents built from small, tested parts", "We build AI agents from small parts that we can test one at a time and use again."),
     ("The energy and water cost of AI", "We measure how much energy and water we use when we run large models, and we look for ways to solve the same problems with much less."),
-    ("Economics after generative AI", "We study how the economy may settle after new technologies, new regulation and new ways of life."),
+    ("Economics after generative AI", "We study how the economy may settle after new technologies, new regulation, and new ways of life."),
 ]
 def topics_html():
     return '<ul class="topics">' + "".join(f"<li><b>{e(t)}</b>{e(d)}</li>" for t, d in TOPICS) + "</ul>"
 
 TOPICS_NOTE = (f'<p>If one of these is close to your work, please write to Prof. Sreehari at '
                f'<a href="mailto:{EMAIL}">{EMAIL}</a> with a few lines about your problem and your data. '
-               'We are glad to hear from academic groups, agencies, clinicians, conservation organizations and companies.</p>')
+               'We are glad to hear from academic groups, agencies, clinicians, conservation organizations, and companies.</p>')
 
 # ---------------------------------------------------------------- About
 pillars = [
     ("Sustainable and responsible AI", "We build small models in which we keep reasoning apart from memorized facts. We can run them on phones and laptops, with far less power and water than we need for the models in data centers."),
-    ("Planetary health", "We are starting a research program on the ocean. We will use satellite images, whale tags and underwater sound to study where whales go, and how their behavior changes because of what people do."),
+    ("Planetary health", "We are starting a research program on the ocean. We will use satellite images, whale tags, and underwater sound to study where whales go, and how their behavior changes because of what people do."),
     ("Human technology", "We make images from incomplete measurements, for example in MRI. We also study how doctors can use the treatment records of many patients to care for a new one."),
 ]
 news = [
@@ -141,18 +141,18 @@ about = hero(
     "At the CICI Lab, we develop computational methods for sustainable and responsible AI, for planetary health, "
     "and for human technology such as imaging and medicine. "
     "Our work ranges from small language models that run on everyday devices to multi-modal sensor fusion algorithms "
-    "and inference for ocean and marine life health monitoring, cancer treatment and the economics of generative AI.")
+    "and inference for ocean and marine life health monitoring, cancer treatment, and the economics of generative AI.")
 about += band('<h2>Three areas of work</h2><div class="grid">' + "".join(
     f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in pillars) + "</div>")
 questions = [
     ("Combining imperfect evidence",
-     "We often have many sources of evidence, such as satellite images, animal tags and patient records, and none of them is very good alone. We study how to combine them, when we do better with all of them than with one good source, and how far we can trust the result. We also want to do this without moving all the data to one place."),
+     "We often have many sources of evidence, such as satellite images, animal tags, and patient records, and none of them is very good alone. We study how to combine them, when we do better with all of them than with one good source, and how far we can trust the result. We also want to do this without moving all the data to one place."),
     ("Separating reasoning from knowledge",
      "People can reason well about a subject and look up the facts they have forgotten. We want to build small models that work in the same way."),
     ("Training small language models",
      "We study how to train language models that are small enough for a phone or a laptop and can still solve hard problems. We need much less energy and water to run them."),
     ("The economy after generative AI",
-     "We study how the economy may settle after generative AI, and how this depends on new technologies, new ways of working, regulation and government action."),
+     "We study how the economy may settle after generative AI, and how this depends on new technologies, new ways of working, regulation, and government action."),
 ]
 about += band('<h2>Our research questions</h2>'
               '<p>These are the questions we work on now. You can read about our projects on the <a href="research.html">research page</a>.</p>'
@@ -168,15 +168,15 @@ about += band('<h2>Join the lab</h2>'
 projects = [
     ("ENTIRE: An Ensemble of Tiny Reasoners", "Active", "Sustainable AI",
      "In a large language model, facts and reasoning are stored together. This is one reason why these models are so large and expensive to run. In ENTIRE, we keep the two apart. "
-     "We train a small model to reason in each field, such as physics, mathematics, biology or economics. When we get a question, we turn it into a graph with a small language model, "
+     "We train a small model to reason in each field, such as physics, mathematics, biology, or economics. When we get a question, we turn it into a graph with a small language model, "
      "and we choose the right expert for it. We look up facts only when we need them. If a model does not know the answer, we want it to say so. "
      "We hope to show that we can solve most reasoning problems with models small enough for a phone.",
      f'First presented at the AGU Fall Meeting, December 2026. <a href="{AGU_POSTER}">See the poster (PDF)</a>.'),
     ("AI for Everyone", "Active", "Sustainable AI",
-     "Hospitals, field stations and companies often cannot share their data. We want to help them learn from each other anyway. In separable learning, the data stays at each site, and we share only the trained models. "
+     "Hospitals, field stations, and companies often cannot share their data. We want to help them learn from each other anyway. In separable learning, the data stays at each site, and we share only the trained models. "
      "We also work on federated learning with differential privacy. Our main question is how to combine the small models from different sites into one model that works for everyone.", ""),
     ("Multimodal fusion for ocean health", "Starting 2027", "Planetary health",
-     "We are starting a research program on the ocean. We will combine satellite images, whale tags, underwater recordings and weather data to map where whales are and how they migrate. "
+     "We are starting a research program on the ocean. We will combine satellite images, whale tags, underwater recordings, and weather data to map where whales are and how they migrate. "
      "We begin with the North Atlantic right whale, and with the Rice's whales and sperm whales of the Gulf of Mexico. We want to help plan shipping routes that are safer for whales and cost only a little more. "
      "We also want to work out the smallest change in human activity that would make a part of the ocean healthier.", ""),
     ("Atomic Agents: Light, Testable, Reusable", "Active", "Sustainable AI",
@@ -193,8 +193,8 @@ projects = [
     ("Acoustic treatment for solid tumors", "Planned", "Human technology",
      "We plan to study how to treat solid tumors with focused ultrasound, with a treatment plan for each patient. We will begin this work in the lab's third year.", ""),
     ("Economics after generative AI", "Early stage", "Collective impact",
-     "We study how the economy may settle after generative AI, as we get new technologies, new ways of life, new regulation and new government policies. "
-     "We use ideas from economics, control theory, behavioral science and history.", ""),
+     "We study how the economy may settle after generative AI, as we get new technologies, new ways of life, new regulation, and new government policies. "
+     "We use ideas from economics, control theory, behavioral science, and history.", ""),
 ]
 def tagcls(s):
     return {"Active": "tag", "Starting 2027": "tag soft", "In development": "tag soft"}.get(s, "tag dim")
@@ -294,13 +294,13 @@ undergrads = [
     ("Luciano Paniagua", "Electrical engineering, minor in mathematics · joined Fall 2026",
      "Luciano Paniagua is an electrical engineering student at UTEP, with a minor in mathematics, and expects to graduate in Fall 2028. "
      "He works in UTEP's Power and Renewable Energy Systems Laboratory, where he has written four IEEE conference papers on machine learning, "
-     "language models and optimization for power systems, including a locally run assistant that answers grid operators' questions from their own documents. "
+     "language models, and optimization for power systems, including a locally run assistant that answers grid operators' questions from their own documents. "
      "He spent the summers of 2025 and 2026 at Lawrence Livermore National Laboratory, first building a hardware-in-the-loop test bed for power system experiments, "
      "then a simulation pipeline for studying cascading failures in transmission grids. He is president of the IEEE student branch at UTEP."),
     ("Ruth Casas", "Computer engineering · joined Fall 2026",
      "Ruth Casas is a computer engineering student at UTEP and expects to graduate in May 2028. "
      "Before coming to UTEP, she served in the U.S. Army as an information technology specialist from 2021 to 2024, "
-     "keeping networks running for operations in Kuwait, Poland, Germany and at Fort Bliss, and setting up a medical records server for a field deployment in Poland. "
+     "keeping networks running for operations in Kuwait, Poland, and Germany, and at Fort Bliss, and setting up a medical records server for a field deployment in Poland. "
      "She writes software in C++ and Python, and recently built a full-stack web application for analyzing basketball lineup data. "
      "She is a member of IEEE and the Society of Hispanic Professional Engineers."),
 ]
@@ -317,8 +317,8 @@ members += band('<h2>Past mentees</h2><p class="muted">People Prof. Sreehari men
 # ---------------------------------------------------------------- Teaching
 current = [
     ("ECE 4390 / 5390 / 6390", "Mathematics for Artificial Intelligence", "Spring 2027 · Tuesday and Thursday, 9:00 to 10:20 am · Classroom Building C304",
-     "A graduate-level course open to upper-level undergraduates and graduate students, and an ECE elective. It has four computer labs, an open-notes midterm, "
-     "an oral final exam with a presentation, and one field trip, and we have some classes outdoors. "
+     "A graduate-level course open to upper-level undergraduates and graduate students, and an ECE elective. It has four computer labs, two open-notes midterms of which the higher score counts, "
+     "a final presentation with an oral exam, and one field trip. Some of the classes are outdoors, and on April 29, 2027, the students compete in the Mímir Cup. "
      "By the end of the course, students should be able to speak mathematics fluently.", TEACH + "math-for-ai/"),
 ]
 past = [
@@ -353,7 +353,7 @@ videos = [
     ("Risks and responsibilities of AI", [
         ("The catastrophic risks of AI, and a safer path", "Yoshua Bengio · TED2025", "One of the founders of deep learning explains why agentic AI worries him and describes a safer direction.", "https://www.ted.com/talks/yoshua_bengio_the_catastrophic_risks_of_ai_and_a_safer_path"),
         ("3 principles for creating safer AI", "Stuart Russell · TED2017", "Russell explains why a machine is safer when it is not sure about what people want.", "https://www.ted.com/talks/stuart_russell_3_principles_for_creating_safer_ai"),
-        ("AI is dangerous, but not for the reasons you think", "Sasha Luccioni · TEDWomen 2023", "The present-day costs of AI, including carbon emissions, energy use, copyright and bias.", "https://www.ted.com/talks/119420"),
+        ("AI is dangerous, but not for the reasons you think", "Sasha Luccioni · TEDWomen 2023", "The present-day costs of AI, including carbon emissions, energy use, copyright, and bias.", "https://www.ted.com/talks/119420"),
         ("How I'm fighting bias in algorithms", "Joy Buolamwini · TEDxBeaconStreet 2016", "Buolamwini found that a face detector could not see her face, and she went on to start the Algorithmic Justice League.", "https://www.ted.com/talks/joy_buolamwini_how_i_m_fighting_bias_in_algorithms"),
     ]),
 ]
@@ -362,13 +362,13 @@ PF = "files/primers/"
 learning = [
     ("Linear algebra", [
         (PRIMER("Linear algebra"), "Suhas Sreehari · 49 pages, with a cheat sheet and a glossary", "How to read a matrix as a measuring instrument, find what it cannot measure, and calculate how much it amplifies noise.", "{lab}" + PF + "linear-algebra.pdf"),
-        ("Essence of Linear Algebra", "Grant Sanderson (3Blue1Brown) · video series", "Short animated videos on matrices, determinants and eigenvectors. Watch these before you take a course.", "https://www.3blue1brown.com/topics/linear-algebra"),
+        ("Essence of Linear Algebra", "Grant Sanderson (3Blue1Brown) · video series", "Short animated videos on matrices, determinants, and eigenvectors. Watch these before you take a course.", "https://www.3blue1brown.com/topics/linear-algebra"),
         ("18.06 Linear Algebra", "Gilbert Strang · MIT OpenCourseWare", "The classic full course, with lectures and problem sets.", "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"),
     ]),
     ("Probability and statistics", [
         (PRIMER("Probability theory"), "Suhas Sreehari · 50 pages, with a cheat sheet and a glossary", "Random variables, Bayes' theorem, combining several sensors, and a short introduction to measure theory.", "{lab}" + PF + "probability-theory.pdf"),
         (PRIMER("Statistics"), "Suhas Sreehari · 50 pages, with a cheat sheet and a glossary", "How to estimate a quantity and report its uncertainty, compare two methods, and plan an experiment.", "{lab}" + PF + "statistics.pdf"),
-        ("Statistics 110: Probability", "Joe Blitzstein · Harvard", "Lectures, handouts, practice problems and a free online edition of the textbook by Blitzstein and Hwang.", "https://stat110.hsites.harvard.edu/"),
+        ("Statistics 110: Probability", "Joe Blitzstein · Harvard", "Lectures, handouts, practice problems, and a free online edition of the textbook by Blitzstein and Hwang.", "https://stat110.hsites.harvard.edu/"),
         ("An Introduction to Statistical Learning", "James, Witten, Hastie, Tibshirani · free book", "A clear introduction to statistical learning, with labs in R and Python.", "https://www.statlearning.com/"),
     ]),
     ("Optimization", [
@@ -377,12 +377,12 @@ learning = [
         ("Convex Optimization", "Stephen Boyd and Lieven Vandenberghe · free book", "The standard reference for convex problems and how to solve them.", "https://web.stanford.edu/~boyd/cvxbook/"),
     ]),
     ("Signals, information and estimation", [
-        (PRIMER("Signals, information and estimation"), "Suhas Sreehari · 49 pages, with a cheat sheet and a glossary", "Frequencies, sampling and filters, how to measure information, and the limits on the accuracy of an estimate.", "{lab}" + PF + "signals-information-estimation.pdf"),
+        (PRIMER("Signals, information and estimation"), "Suhas Sreehari · 49 pages, with a cheat sheet and a glossary", "Frequencies, sampling, and filters, how to measure information, and the limits on the accuracy of an estimate.", "{lab}" + PF + "signals-information-estimation.pdf"),
         ("Signals and Systems (RES.6-007)", "Alan V. Oppenheim · MIT OpenCourseWare", "Video lectures on the foundations of signal processing.", "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/"),
     ]),
     ("Data science and machine learning", [
-        (PRIMER("Data science"), "Suhas Sreehari · 52 pages, with a cheat sheet and a glossary", "How to choose, train and evaluate a model, with sections on attention, language models and AlphaGo.", "{lab}" + PF + "data-science.pdf"),
-        ("Mathematics for Machine Learning", "Deisenroth, Faisal, Ong · free book", "The linear algebra, calculus and probability you need for machine learning, in one book.", "https://mml-book.github.io/"),
+        (PRIMER("Data science"), "Suhas Sreehari · 52 pages, with a cheat sheet and a glossary", "How to choose, train, and evaluate a model, with sections on attention, language models, and AlphaGo.", "{lab}" + PF + "data-science.pdf"),
+        ("Mathematics for Machine Learning", "Deisenroth, Faisal, Ong · free book", "The linear algebra, calculus, and probability you need for machine learning, in one book.", "https://mml-book.github.io/"),
         ("Deep Learning: Foundations and Concepts", "Chris Bishop and Hugh Bishop · book, free to read online", "A modern textbook on deep learning.", "https://www.bishopbook.com/"),
         ("Neural Networks: Zero to Hero", "Andrej Karpathy · video course", "Build neural networks and a small language model from scratch, in code.", "https://karpathy.ai/zero-to-hero.html"),
         ("Practical Deep Learning for Coders", "fast.ai · free course", "A practical course in which you train a model in the first lesson.", "https://course.fast.ai/"),
@@ -409,20 +409,20 @@ def buttons(links):
 
 # Each piece of software has a block on the Resources page and a page of its own: file, name, status, one sentence, page content.
 SOFTWARE = [
-    ("cici-slides.html", "CICI Slides", "Version 2.2", "A LaTeX theme for research talks, lectures and handouts.",
+    ("cici-slides.html", "CICI Slides", "Version 2.2", "A LaTeX theme for research talks, lectures, and handouts.",
      buttons([("Download (.zip)", RES + "cici-slides-v2.2.zip"), ("User manual (PDF)", RES + "cici-slides-manual.pdf")])
-     + "<p>We use CICI Slides in the lab for research talks, lectures and handouts. It is built on Beamer, so you can still use <code>\\pause</code>, overlays and frames from your old Beamer slides. "
+     + "<p>We use CICI Slides in the lab for research talks, lectures, and handouts. It is built on Beamer, so you can still use <code>\\pause</code>, overlays and frames from your old Beamer slides. "
        "Prof. Sreehari based the look on the slides he makes for his own research talks.</p>"
        "<p>You can explain the parts of an equation, draw boxes and arrows, stack images, add videos and quizzes, and print citations at the bottom of a slide. The default color is pine green, and you can change it.</p>"
        "<h2>Three looks</h2><div class=\"grid\">"
        + "".join(f'<div class="card look"><a href="{RES}{pdf}"><img src="assets/{img}" alt="{e(n)} look, sample page" loading="lazy"></a><h3>{e(n)}</h3><p><code>{o}</code></p><p>{e(d)}</p><p><a href="{RES}{pdf}">See the sample (PDF)</a></p></div>'
                  for n, o, d, img, pdf in [
-                     ("Standard", "look=standard", "For research talks, lectures and group meetings. You get this look if you do not choose one.", "slides-standard.png", "demo.pdf"),
+                     ("Standard", "look=standard", "For research talks, lectures, and group meetings. You get this look if you do not choose one.", "slides-standard.png", "demo.pdf"),
                      ("Plenary", "look=plenary", "For keynote-style talks, with dark slides and large centered type.", "slides-plenary.png", "demo-plenary.pdf"),
                      ("Handout", "look=handout", "For pages to read later, with a cover page and three columns.", "slides-handout.png", "demo-handout.pdf")])
      + """</div><h2>Getting started</h2>
 <ol class="plain">
-<li>Install a full TeX distribution, such as TeX Live, MacTeX or MiKTeX.</li>
+<li>Install a full TeX distribution, such as TeX Live, MacTeX, or MiKTeX.</li>
 <li>Unzip the theme, and put <code>beamerthemecici.sty</code> in the folder with your slides.</li>
 <li>Compile with LuaLaTeX or XeLaTeX. Do this at least twice, because the labels on equations and the arrows are only in the right place after the second run.</li>
 </ol>
@@ -464,12 +464,12 @@ def soft_block(f, name, status, line):
 START = ("Where to begin", [
     (PRIMER("Interdisciplinary research"), "Suhas Sreehari · 47 pages, with a cheat sheet and a glossary", "How to find a problem in another field, write the first message, prepare the first meeting, and have a useful result in two weeks.", "{lab}" + PF + "interdisciplinary-research.pdf"),
     ("CICI Lab Primers: Mind maps and cheat sheets", "Suhas Sreehari · 14 pages", "The mind maps and cheat sheets of the seven research primers in one file.", "{lab}" + PF + "mind-maps-and-cheat-sheets.pdf"),
-    ("CICI Lab Technical Writing Framework", "Suhas Sreehari · 11 pages", "The guide we use when we write papers, proposals and theses, with a checklist.", COURSE + "files/final-project/cici-lab-writing-framework.pdf"),
+    ("CICI Lab Technical Writing Framework", "Suhas Sreehari · 11 pages", "The guide we use when we write papers, proposals, and theses, with a checklist.", COURSE + "files/final-project/cici-lab-writing-framework.pdf"),
     ("Why study mathematics in the age of AI", "Suhas Sreehari · one page", "Three recent breakthroughs in mathematics, and five reasons to study it.", COURSE + "files/why-study-mathematics.pdf"),
 ])
 PRIMERS = ("Python and LaTeX", [
-    (PRIMER("Python for beginners"), "Suhas Sreehari · 40 pages, with a cheat sheet", "From a first line of code to matrices, data files and plots, with ten bugs to find.", COURSE + "files/primers/python-primer.pdf"),
-    (PRIMER("LaTeX for beginners"), "Suhas Sreehari · 25 pages, with a cheat sheet", "Reports with equations, tables and figures, and slides with CICI Slides.", COURSE + "files/primers/latex-primer.pdf"),
+    (PRIMER("Python for beginners"), "Suhas Sreehari · 40 pages, with a cheat sheet", "From a first line of code to matrices, data files, and plots, with ten bugs to find.", COURSE + "files/primers/python-primer.pdf"),
+    (PRIMER("LaTeX for beginners"), "Suhas Sreehari · 25 pages, with a cheat sheet", "Reports with equations, tables, and figures, and slides with CICI Slides.", COURSE + "files/primers/latex-primer.pdf"),
     ("Practice notebook for the Python primer", "Suhas Sreehari · Jupyter notebook", "The practice problems of the Python primer, ready to run on your computer or in Colab.", "https://colab.research.google.com/github/ssreehari/ssreehari.github.io/blob/main/teaching/math-for-ai/files/primers/python-primer.ipynb"),
     ("Starter files for the LaTeX primer", "Suhas Sreehari · zip file", "A report that compiles, for homework and lab reports.", COURSE + "files/primers/latex-starter.zip"),
 ])
@@ -485,7 +485,7 @@ resources = shared_page("resources", "Resources", RES_LEAD, RESOURCES)
 
 # ---------------------------------------------------------------- Contact
 contact = hero("Contact", "Get in touch",
-               "Write to Prof. Sreehari about collaboration, joining the lab or the courses.", stripes=False)
+               "Write to Prof. Sreehari about collaboration, joining the lab, or the courses.", stripes=False)
 contact += band('<div class="grid">'
                 f'<div class="card"><h3>Prof. Suhas Sreehari</h3><p class="contact-line"><a href="mailto:{EMAIL}">{EMAIL}</a></p>'
                 '<p class="contact-line">+1 865-985-1885</p>'
@@ -512,12 +512,12 @@ apply += band("<h2>How we work</h2>"
 apply += band("<h2>Why we do this work</h2>"
               "<p>AI and computing now affect how people receive medical care, how ships cross the ocean, and who can afford the newest tools. "
               "We want these tools to cost little to run, to use less energy and water, and to reach people who are often left out, "
-              "such as small clinics, field stations and people whose only computer is a phone.</p>"
+              "such as small clinics, field stations, and people whose only computer is a phone.</p>"
               "<p>We want a future in which everyone shares the benefits of this technology and the planet stays healthy. "
               "If you want to work toward that future, we would like to hear from you.</p>", alt=True)
 tips = [
     "Begin with one problem you care about, and tell us why you care about it.",
-    "Describe something you built, proved or measured. Tell us what you learned from it, including what went wrong.",
+    "Describe something you built, proved, or measured. Tell us what you learned from it, including what went wrong.",
     "If you worked with other people, tell us which parts you did yourself.",
     "Read our research page, and tell us which project interests you most and why.",
     "If you have not published a paper yet, that is fine. Tell us what you have built or tried.",

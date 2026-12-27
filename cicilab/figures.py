@@ -126,7 +126,7 @@ def fig_everyone():
     b += text(414, 84, "models only", anchor="end", size=11.5, weight=600)
     b += text(414, 98, "with differential", cls="t2", size=10.5, anchor="end")
     b += text(414, 111, "privacy", cls="t2", size=10.5, anchor="end")
-    return svg(k, "AI for Everyone: a hospital, a field station and a company each keep their data and train a local model; "
+    return svg(k, "AI for Everyone: a hospital, a field station, and a company each keep their data and train a local model; "
                   "only the models, with differential privacy, are sent up and merged into one shared model.", b)
 
 
@@ -328,7 +328,7 @@ def fig_economics():
     b += text(x1 - 6, 70, "settled state", anchor="end", size=10, weight=600)
     b += text(x0 + 6, y0 + 32, "Interventions shift the state the economy converges to.", cls="t2", size=10.5)
     return svg(k, "Economics after generative AI: a plot of the state of the economy over time. New technology, new ways of life, "
-                  "regulation and government action each shift the state, and the economy converges to a settled state.", b)
+                  "regulation, and government action each shift the state, and the economy converges to a settled state.", b)
 
 
 FIGS = [fig_entire, fig_everyone, fig_ocean, fig_atoms, fig_cancer, fig_artifacts, fig_acoustic, fig_economics]
