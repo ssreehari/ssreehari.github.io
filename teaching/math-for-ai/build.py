@@ -11,7 +11,7 @@ EMAIL = "ssreehari@utep.edu"
 facts = [("Course", "ECE 4390 / 5390 / 6390 · 3 credits"), ("Term", "Spring 2027"), ("Meets", "Tuesday and Thursday, 9:00 to 10:20 am"),
          ("Room", "Classroom Building C304"), ("Computer labs", "Engineering Building E319"), ("Instructor", "Prof. Suhas Sreehari"), ("Office", "Engineering Building E315"),
          ("Final exam", f"{FINAL_DAY:%B} {FINAL_DAY.day}, {FINAL_TIME}"), ("Office hours", "To be announced in the first week"), ("Email", f'<a href="mailto:{EMAIL}">{EMAIL}</a>')]
-sections = [("outcomes","Learning outcomes"),("prereq","Prerequisites"),("placement","Placement test"),("syllabus","Syllabus"),("books","Reference books"),
+sections = [("outcomes","Learning outcomes"),("prereq","Prerequisites"),("assessment","Assessment test"),("syllabus","Syllabus"),("books","Reference books"),
             ("why","Why study mathematics"),("great-houses","Great Houses"),("classes","Classes"),("system","The AI system"),("labs","Computer labs"),("trip","Field trip"),("homework","Homework"),("midterm","Midterm"),("final","Final project"),("policies","Policies")]
 
 def soon(label="Posted soon"):
@@ -347,11 +347,11 @@ main .slots .tp a{{color:var(--primary-color);text-decoration-color:var(--link-c
 <div class="card"><h3>Who the course is for</h3><p>ECE 4390 is for upper-level undergraduates, and ECE 5390 and 6390 are for graduate students. The course counts as an ECE elective. Students from computer science and the physical sciences are welcome.</p></div>
 </div>
 
-<h2 id="placement">Placement test</h2>
-<p>Please take a 20-minute placement test before Class 1. It has 15 questions, four on the background you need and eleven on topics from the course. Many students will not have seen the course topics before, and you can mark those questions as not yet learned.</p>
+<h2 id="assessment">Assessment test</h2>
+<p>Please take a 20-minute assessment test before Class 1. It has 15 questions. Four are on the background you need, six are on topics from the course, and five are advanced questions on mathematical fluency, in which you read and write mathematical notation. Many students will not have seen some of this before, and you can mark those questions as not yet learned.</p>
 <p><mark>You receive one point toward your grade for taking the test before Class 1, whatever your result.</mark> If you register after the first class, please take it within a week. You will receive your results by topic, so that you know what to review. I will also use them to plan the first weeks. You will take the same test at the end of the semester, to measure what you have learned.</p>
 <ul class="slots">
-<li><span class="wk">Before</span><span class="nt">Placement test, 20 minutes, without notes, a calculator, or AI</span>{soon("On Blackboard before Class 1")}</li>
+<li><span class="wk">Before</span><span class="nt">Assessment test, 20 minutes, without notes, a calculator, or AI</span>{soon("On Blackboard before Class 1")}</li>
 <li><span class="wk">After</span><span class="nt">The same test, under the same conditions</span>{soon("At the end of the semester")}</li>
 </ul>
 

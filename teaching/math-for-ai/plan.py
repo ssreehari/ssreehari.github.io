@@ -129,7 +129,7 @@ DUE.sort()
 
 GRADES = [("Midterm", 40, "Two exams without AI. The higher score counts."), ("Final project presentation", 25, "In the final exam period, without AI"),
           ("Computer labs", 24, "Four lab reports, 6 points each"), ("Homework", 10, "Five assignments, 2 points each"),
-          ("Placement test", 1, "For taking the test before Class 1. The result does not count.")]
+          ("Assessment test", 1, "For taking the test before Class 1. The result does not count.")]
 SCALE = "A for 90 points and above, B for 80, C for 70, D for 60, and F below 60"
 
 # Checks
