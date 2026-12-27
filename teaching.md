@@ -9,13 +9,15 @@ lead: "I like to begin with a story or an example, and I give the formal definit
 
 ## Current courses
 
+In all of my courses, the students belong to the four [Great Houses](/great-houses/). They study together in their Houses, and every student has a Housemate.
+
 ### The University of Texas at El Paso
 
 **[Mathematics for Artificial Intelligence]({{ '/teaching/math-for-ai/' | relative_url }})** (ECE 4390/5390/6390, Spring 2027)
 
 - Cross-listed for upper-level undergraduates and graduate students; counts as an ECE elective
 - Four computer labs on an AI system for a space shuttle launch, two midterms of which the higher score counts, a final presentation with an oral exam, and a field trip
-- Four [Great Houses](/great-houses/) for study groups, in which every student has a Housemate, and which compete for the [Mímir Cup](/great-houses/mimir-cup/) on April 29, 2027, with bonus points for every student who takes part. The event is open to the public.
+- The first [Mímir Cup](/great-houses/mimir-cup/), a competition between the Houses on April 29, 2027, with bonus points for every student who takes part. The event is open to the public.
 - A placement test at the beginning and at the end of the semester, to measure what students have learned
 
 <p><a class="download-button" href="{{ '/teaching/math-for-ai/' | relative_url }}">Course page</a></p>

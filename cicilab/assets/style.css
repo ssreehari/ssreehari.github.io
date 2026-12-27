@@ -1,11 +1,11 @@
 /* CICI Lab site. Light mode by default, with a charcoal (dark) mode White on paper.
-   Two colors only: Greek blue (#0D5EAF) and light Greek blue (#D7E6F7).
-   Greek blue is the main color in both modes: buttons, tags, the menu underline, the header stripe, bullets, the logo's i-dots.
-   Light Greek blue is for highlights: marked text (used sparingly), and links and small colored text on charcoal, where Greek blue is too dark to read. */
+   Two colors only: Starbucks green (#006241, and the brighter #00754A on charcoal) and light green (#D4E9E2).
+   Starbucks green is the main color in both modes: buttons, tags, the menu underline, the header stripe, bullets, the logo's i-dots.
+   Light Starbucks green is for highlights: marked text (used sparingly), and links and small colored text on charcoal, where Starbucks green is too dark to read. */
 :root{
   --bg:#1C1D20; --panel:#26282B; --panel2:#2E3034; --line:#3A3D42;
-  --ink:#F2F1EE; --muted:#A9ACB1; --accent:#0D5EAF; --accent-ink:#FFFFFF; --accent2:#0D5EAF; --accent-text:#D7E6F7;
-  --link:#D7E6F7; --link-line:#D7E6F7; --link-hover:#FFFFFF;
+  --ink:#F2F1EE; --muted:#A9ACB1; --accent:#00754A; --accent-ink:#FFFFFF; --accent2:#00754A; --accent-text:#D4E9E2;
+  --link:#D4E9E2; --link-line:#D4E9E2; --link-hover:#FFFFFF;
   --logo-ink:#F2F1EE; --logo-dot:var(--accent2);
   --topbg:rgba(28,29,32,.94); --lead:#DADBD8; --stripe-a:#2F3236; --stripe-b:#3A3D42;
   color-scheme:dark;
@@ -102,7 +102,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
 .paperbar{display:none}
 
 /* paper view: what a printed page looks like, shown on screen first */
-html.paper[data-theme]{--accent-text:#0D5EAF;--topbg:#FFFFFF;--lead:#1A1A1A;--bg:#FFFFFF;--panel:#FFFFFF;--panel2:#FFFFFF;--line:#D4D4D4;--ink:#1A1A1A;--muted:#555;--accent:#0D5EAF;--accent-ink:#FFFFFF;--accent2:#0D5EAF;--link:#0D5EAF;--link-line:#0D5EAF;--link-hover:#1A1A1A;--logo-ink:#26282B;color-scheme:light}
+html.paper[data-theme]{--accent-text:#006241;--topbg:#FFFFFF;--lead:#1A1A1A;--bg:#FFFFFF;--panel:#FFFFFF;--panel2:#FFFFFF;--line:#D4D4D4;--ink:#1A1A1A;--muted:#555;--accent:#006241;--accent-ink:#FFFFFF;--accent2:#006241;--link:#006241;--link-line:#006241;--link-hover:#1A1A1A;--logo-ink:#26282B;color-scheme:light}
 html.paper .hero .stripes{display:none}
 html.paper .top{position:static;background:#fff}
 html.paper .nav,html.paper footer .print-it{display:none}
@@ -111,7 +111,7 @@ html.paper .paperbar .btn.ghost{color:#F2F1EE}
 html.paper .hero p.lead{color:#1A1A1A}
 
 @media print{
-  :root,html.paper,html[data-theme]{--accent-text:#0D5EAF;--bg:#FFFFFF;--panel:#FFFFFF;--panel2:#FFFFFF;--line:#CCCCCC;--ink:#000;--muted:#444;--accent:#0D5EAF;--accent-ink:#fff;--accent2:#0D5EAF;--link:#000;--link-line:#0D5EAF;--logo-ink:#26282B}
+  :root,html.paper,html[data-theme]{--accent-text:#006241;--bg:#FFFFFF;--panel:#FFFFFF;--panel2:#FFFFFF;--line:#CCCCCC;--ink:#000;--muted:#444;--accent:#006241;--accent-ink:#fff;--accent2:#006241;--link:#000;--link-line:#006241;--logo-ink:#26282B}
   body{font-size:11pt;background:#fff;color:#000}
   .top{position:static;border:0}
   .nav,.paperbar,.dlg,footer .print-it,.hero .stripes{display:none!important}
@@ -121,18 +121,18 @@ html.paper .hero p.lead{color:#1A1A1A}
   .tag{border:1px solid #000;background:#fff;color:#000}
 }
 
-/* Greek blue accents on charcoal */
+/* Starbucks green accents on charcoal */
 main li::marker{color:var(--accent2)}
 .tag.soft{border-color:var(--accent2)}
 
 .topics.qs{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
 
-/* Light mode (default): white page with Greek blue. */
+/* Light mode (default): white page with Starbucks green. */
 [data-theme="light"]{
   --bg:#FFFFFF; --panel:#F4F4F2; --panel2:#F8F8F6; --line:#DEDEDA;
   --ink:#1C1D20; --muted:#5E6166;
-  --accent:#0D5EAF; --accent-ink:#FFFFFF; --accent2:#0D5EAF; --accent-text:#0D5EAF;
-  --link:#0D5EAF; --link-line:#0D5EAF; --link-hover:#1C1D20;
+  --accent:#006241; --accent-ink:#FFFFFF; --accent2:#006241; --accent-text:#006241;
+  --link:#006241; --link-line:#006241; --link-hover:#1C1D20;
   --logo-ink:#26282B; --topbg:rgba(255,255,255,.94); --lead:#2A2B2E;
   --stripe-a:#EDEDEA; --stripe-b:#E0E0DC;
   color-scheme:light;
@@ -211,8 +211,8 @@ html.paper .modes{display:none}
 .plain{padding-left:1.3em;max-width:78ch;margin:0 0 1em}.plain li{margin-bottom:.55em}
 
 /* important text, marked sparingly */
-mark{background:#D7E6F7;color:#1C1D20;padding:0 .2em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-html.paper mark{background:#D7E6F7;color:#000}
+mark{background:#D4E9E2;color:#1C1D20;padding:0 .2em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+html.paper mark{background:#D4E9E2;color:#000}
 
 /* software blocks, software pages, past research */
 .card.soft{display:flex;flex-direction:column}
@@ -234,7 +234,7 @@ pre{background:var(--panel2);border:1px solid var(--line);border-radius:10px;pad
 pre code{background:none;border:0;padding:0}
 .band.alt code,.band.alt pre{background:var(--bg)}.band.alt pre code{background:none}
 
-/* headings of projects, past research and topics: Greek blue on white, light Greek blue on charcoal */
+/* headings of projects, past research and topics: Starbucks green on white, light green on charcoal */
 .proj h3,.card.soft h3,.topics b,.prose .proj h3,.prose .card.soft h3{color:var(--accent-text)}
 
 /* the same card for a publication as on the personal site */

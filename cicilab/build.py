@@ -25,7 +25,7 @@ def page(fname, title, desc, body, parent=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full)}</title>
-<meta name="claude:search" content="The CICI Lab website: a research group page with about, research, members, teaching, resources and contact pages, in white or charcoal with Greek blue and light Greek blue. Visitors read about projects, publications and courses, and find talks and learning material.">
+<meta name="claude:search" content="The CICI Lab website: a research group page with about, research, members, teaching, resources and contact pages, in white or charcoal with Starbucks green and light green. Visitors read about projects, publications and courses, and find talks and learning material.">
 <meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(full)}">
 <meta property="og:description" content="{e(desc)}">
@@ -429,7 +429,7 @@ SOFTWARE = [
 <pre><code>latexmk -lualatex talk.tex</code></pre>
 <p>Here is a short example. For a longer one, open <code>starter.tex</code> in the zip file.</p>
 <pre><code>\\documentclass[aspectratio=169,9pt]{beamer}
-\\usetheme[accent=GreekBlue, logo=first]{cici}
+\\usetheme[logo=first]{cici}
 
 \\title{Title of the talk}
 \\author{Your name}

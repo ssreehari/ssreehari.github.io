@@ -279,7 +279,7 @@ main .tr{{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minm
 main .tr.th{{border-top:0;padding-top:0;font-size:.86em;font-weight:600;color:var(--text-light)}}
 main .tl strong{{display:block;font-weight:600}} main .tl small{{display:block;font-size:.84em;color:var(--text-light)}}
 main .bar{{display:flex;align-items:center;gap:9px}} main .bar i{{display:block;height:16px;border-radius:3px;min-width:3px;flex:none}} main .bar b{{font-size:.9em;font-weight:600;font-variant-numeric:tabular-nums}}
-main .bar.ob i{{background:var(--accent-color)}} main .bar.dx i{{background:#D7E6F7;box-shadow:inset 0 0 0 1px #0D5EAF}}
+main .bar.ob i{{background:var(--accent-color)}} main .bar.dx i{{background:#D4E9E2;box-shadow:inset 0 0 0 1px #006241}}
 main ol.rules{{margin:0 0 1.1em;padding-left:1.3em;display:grid;gap:7px}}
 main .labs{{display:grid;gap:22px;margin-top:22px}}
 main .lab{{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:30px;background:var(--bg-light);border:1px solid var(--border-color);border-radius:14px;padding:26px 28px;scroll-margin-top:84px}}
@@ -308,7 +308,7 @@ main .lab svg .cs{{stroke:var(--link-color);stroke-width:1;opacity:.42}}
 main .lab svg .dt{{fill:var(--bg-color);stroke:var(--primary-color);stroke-width:1.5}}
 main .lab svg .grid{{stroke:var(--border-color);stroke-width:1}}
 main .lab svg .lim{{stroke:var(--primary-color);stroke-width:1.2;stroke-dasharray:2 3}}
-main .lab svg .band{{fill:#D7E6F7;opacity:.85}}
+main .lab svg .band{{fill:#D4E9E2;opacity:.85}}
 html[data-theme="dark"] main .lab svg .band{{opacity:.28}}
 main .lab-res{{margin-top:18px;scroll-margin-top:90px}}
 main .lab-res h4{{margin:0 0 8px;font:700 1em Montserrat,sans-serif;color:var(--primary-color)}}
@@ -322,7 +322,7 @@ main .wk{{font:700 .85em Montserrat,sans-serif;color:var(--link-color);min-width
 main .nt{{flex:1 1 150px;color:var(--primary-color)}}
 main .soon{{font-size:.8em;color:var(--text-light);border:1px solid var(--border-color);border-radius:999px;padding:2px 10px}}
 main dl.pol{{display:grid;gap:10px;margin:0}}
-main .due{{display:block;width:fit-content;max-width:100%;justify-self:start;align-self:flex-start;margin-top:6px;padding:2px 9px;border-radius:6px;background:#D7E6F7;color:#1C1D20;font-size:.86em;font-weight:600}}
+main .due{{display:block;width:fit-content;max-width:100%;justify-self:start;align-self:flex-start;margin-top:6px;padding:2px 9px;border-radius:6px;background:#D4E9E2;color:#1C1D20;font-size:.86em;font-weight:600}}
 main .wk .chip.line{{font-size:.9em}} main .classes .wk .fl{{display:block;margin-top:6px}}
 main dl.pol div{{background:var(--bg-light);border:1px solid var(--border-color);border-radius:10px;padding:14px 18px}}
 main dl.pol dt{{font:700 1em Montserrat,sans-serif;color:var(--primary-color);margin-bottom:3px}}
@@ -374,7 +374,7 @@ main .slots .tp a{{color:var(--primary-color);text-decoration-color:var(--link-c
 </div>
 
 <h2 id="great-houses">The Great Houses project</h2>
-<p>I would like every student in this course to have someone to study with, and someone to ask. For this reason, I started the Great Houses project. You join one of four Houses, which meets every week as a study group, and one of its members is your <strong>Housemate</strong>. If you miss a class, your Housemate gives you the notes and goes over them with you.</p>
+<p>I would like every one of my students to have someone to study with, and someone to ask. For this reason, I started the Great Houses project, which is part of all of my courses. You join one of four Houses, which meets every week as a study group, and one of its members is your <strong>Housemate</strong>. If you miss a class, your Housemate gives you the notes and goes over them with you.</p>
 <p>Near the end of the semester, the Houses compete for the <a href="/great-houses/mimir-cup/">Mímir Cup</a>, with problem solving, rapid-fire questions, and project presentations. Everyone who takes part receives bonus points. You can read more on the pages of the <a href="/great-houses/for-students/">Great Houses</a>.</p>
 
 <h2 id="classes">Classes</h2>
