@@ -9,7 +9,7 @@ lead: "I like to begin with a story or an example, and I give the formal definit
 
 ## Current courses
 
-In all of my courses, the students belong to the four [Great Houses](/great-houses/). They study together in their Houses, and every student has a Housemate.
+In all of my courses, the students belong to the four [Great Houses](/great-houses/). All of the students in a House are Housemates. They study together, and they help one another.
 
 ### The University of Texas at El Paso
 
