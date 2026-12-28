@@ -248,12 +248,12 @@ def past_html():
         links = "".join(f'<a class="btn ghost" href="{k}">Poster, {y}</a>' if k.endswith(".pdf") else f'<a class="btn ghost" href="{PUBS_PAGE}#{k}">Paper, {y}</a>' for k, y in papers)
         cards += (f'<div class="card soft"><div><span class="tag dim">Past research</span></div><h3>{e(t)}</h3>'
                   f'<p>{e(d)}</p><div class="soft-links">{links}</div></div>')
-    return ("<p>This is work from before the CICI Lab began in September 2026. We still use some of these methods in our current projects.</p>"
+    return ("<p>This is a selection of work from before the CICI Lab began in September 2026. We still use some of these methods in our current projects.</p>"
             f'<div class="grid two">{cards}</div>')
 
 research = shared_page("research", "Research", f"We work on {AREAS}.", [
     ("current", "Current research", "<p>These are the projects in the CICI Lab now. If you would like to know more about one of them, please write to us.</p>" + proj_html),
-    ("past", "Past research", past_html()),
+    ("past", "Select past research", past_html()),
     ("publications", "Publications", "<p>This list contains only publications from September 1, 2026, when the lab was founded.</p>" + pubs(LAB_PUBS)
      + f'<p style="margin-top:24px"><a class="btn" href="{PUBS_PAGE}">All publications by Prof. Sreehari</a></p>'),
 ])
@@ -553,7 +553,7 @@ apply += band("<h2>Applying</h2>"
 
 CONTENT = {
     "index.html": ("About", "The CICI Lab (Computational Intelligence for Collective Impact) at UTEP Electrical and Computer Engineering, directed by Prof. Suhas Sreehari.", about),
-    "research.html": ("Research", "Current research, past research and publications of the CICI Lab at UTEP.", research),
+    "research.html": ("Research", "Current research, select past research, and publications of the CICI Lab at UTEP.", research),
     "members.html": ("Members", "The director, students and collaborators of the CICI Lab at UTEP.", members),
     "teaching.html": ("Teaching", "Courses taught by Prof. Suhas Sreehari, with links to course pages.", teaching),
     "resources.html": ("Resources", "Software from the CICI Lab, books and courses we recommend, and talks that inspire us.", resources),
