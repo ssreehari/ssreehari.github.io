@@ -101,7 +101,7 @@ HOUSES = {"raven": ("House Odin", "#14171B", "#F2F3F6", "black and white"), "wol
           "serpent": ("House Loki", "#29150A", "#8FBF78", "brown and green"), "falcon": ("House Freya", "#D8640F", "#14100C", "orange and black")}
 # The words of each House, and the Old Norse line behind them, from Grímnismál (20), Hávamál (15, shortened), Völuspá (50) and Hávamál (76)
 WORDS = {"raven": ("Seek the unknown", "Leita ins ókunna"), "wolf": ("We face the wolf", "Hugalt ok vígdjarft"),
-         "serpent": ("When we move, the seas rise", "Ormr knýr unnir"), "falcon": ("Only you choose how high to fly", "Þú ein kýss, hvé hátt þú flýgr")}
+         "serpent": ("When we move, the seas rise", "Ormr knýr unnir"), "falcon": ("To Ásgard, the stars, and beyond", "Til Ásgarðs, til stjarna ok lengra")}
 CUP = 27               # the Mímir Cup is in place of a regular class, two weeks before final examinations
 BONUS_MAX = 5          # points, added after any curve
 
