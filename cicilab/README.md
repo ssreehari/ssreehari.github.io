@@ -45,4 +45,4 @@ Pressing Ctrl+P or Cmd+P, or the "Print this page" button, opens a box asking wh
 
 ## Colors and fonts
 
-Charcoal `#26282B` and `#1C1D20`, off-white `#F2F1EE`, light green `#D4E9E2` (main color on charcoal) and Starbucks green `#006241` (accent on charcoal, main color on white). Headings use Montserrat and body text uses Inter, both from Google Fonts. Logo files are in `assets/`.
+Charcoal `#26282B` and `#1C1D20`, off-white `#F2F1EE`, pale purple `#E4D9EF` (main color on charcoal) and deep purple `#440A71` (accent on charcoal, main color on white). Headings use Montserrat and body text uses Inter, both from Google Fonts. Logo files are in `assets/`.

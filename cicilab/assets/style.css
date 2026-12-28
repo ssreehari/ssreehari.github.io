@@ -1,11 +1,11 @@
 /* CICI Lab site. Light mode by default, with a charcoal (dark) mode White on paper.
-   Two colors only: Starbucks green (#006241, and the brighter #00754A on charcoal) and light green (#D4E9E2).
-   Starbucks green is the main color in both modes: buttons, tags, the menu underline, the header stripe, bullets, the logo's i-dots.
-   Light Starbucks green is for highlights: marked text (used sparingly), and links and small colored text on charcoal, where Starbucks green is too dark to read. */
+   Two colors only: deep purple (#440A71, and the brighter #6A2C9C on charcoal) and pale purple (#E4D9EF).
+   deep purple is the main color in both modes: buttons, tags, the menu underline, the header stripe, bullets, the logo's i-dots.
+   Pale purple is for highlights: marked text (used sparingly), and links and small colored text on charcoal, where deep purple is too dark to read. */
 :root{
   --bg:#1C1D20; --panel:#26282B; --panel2:#2E3034; --line:#3A3D42;
-  --ink:#F2F1EE; --muted:#A9ACB1; --accent:#00754A; --accent-ink:#FFFFFF; --accent2:#00754A; --accent-text:#D4E9E2;
-  --link:#D4E9E2; --link-line:#D4E9E2; --link-hover:#FFFFFF;
+  --ink:#F2F1EE; --muted:#A9ACB1; --accent:#6A2C9C; --accent-ink:#FFFFFF; --accent2:#6A2C9C; --accent-text:#E4D9EF;
+  --link:#E4D9EF; --link-line:#E4D9EF; --link-hover:#FFFFFF;
   --logo-ink:#F2F1EE; --logo-dot:var(--accent2);
   --topbg:rgba(28,29,32,.94); --lead:#DADBD8; --stripe-a:#2F3236; --stripe-b:#3A3D42;
   color-scheme:dark;
@@ -19,9 +19,9 @@ h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.1;margin:0 0 .5em
 h1{font-size:clamp(32px,5vw,50px);font-weight:800;letter-spacing:-.01em}
 h2{font-size:clamp(24px,3.2vw,32px);font-weight:800}
 h3{font-size:19px;font-weight:700}
-p{margin:0 0 1em;max-width:70ch}
+p{margin:0 0 1em}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .muted{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -41,7 +41,7 @@ p{margin:0 0 1em;max-width:70ch}
 /* hero */
 .hero{position:relative;background:var(--panel);border-bottom:1px solid var(--line);overflow:hidden}
 .hero .wrap{position:relative;z-index:1;padding-top:64px;padding-bottom:64px}
-.hero p.lead{font-size:clamp(17px,2vw,20px);max-width:62ch;color:var(--lead)}
+.hero p.lead{font-size:clamp(17px,2vw,20px);max-width:84ch;color:var(--lead)}
 .hero .stripes{position:absolute;inset:0 0 0 auto;width:min(46%,560px);opacity:.75;pointer-events:none}
 .hero .stripes svg{width:100%;height:100%}
 .kicker{color:var(--accent-text);font-weight:600;margin-bottom:12px}
@@ -61,7 +61,7 @@ section.band.alt{background:var(--panel)}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accent);color:var(--accent-ink);margin-bottom:10px}
 .tag.soft{background:transparent;color:var(--accent-text);border:1px solid var(--accent)}
 .tag.dim{background:transparent;color:var(--muted);border:1px solid var(--line)}
-.question{font-family:Montserrat,sans-serif;font-size:clamp(20px,2.6vw,27px);font-weight:600;line-height:1.35;max-width:46ch;border-left:0;margin:0}
+.question{font-family:Montserrat,sans-serif;font-size:clamp(20px,2.6vw,27px);font-weight:600;line-height:1.35;max-width:none;border-left:0;margin:0}
 .question em{color:var(--accent-text);font-style:normal}
 ul.clean{list-style:none;padding:0;margin:0}
 ul.clean li{padding:12px 0;border-top:1px solid var(--line)}
@@ -102,7 +102,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
 .paperbar{display:none}
 
 /* paper view: what a printed page looks like, shown on screen first */
-html.paper[data-theme]{--accent-text:#006241;--topbg:#FFFFFF;--lead:#1A1A1A;--bg:#FFFFFF;--panel:#FFFFFF;--panel2:#FFFFFF;--line:#D4D4D4;--ink:#1A1A1A;--muted:#555;--accent:#006241;--accent-ink:#FFFFFF;--accent2:#006241;--link:#006241;--link-line:#006241;--link-hover:#1A1A1A;--logo-ink:#26282B;color-scheme:light}
+html.paper[data-theme]{--accent-text:#440A71;--topbg:#FFFFFF;--lead:#1A1A1A;--bg:#FFFFFF;--panel:#FFFFFF;--panel2:#FFFFFF;--line:#D4D4D4;--ink:#1A1A1A;--muted:#555;--accent:#440A71;--accent-ink:#FFFFFF;--accent2:#440A71;--link:#440A71;--link-line:#440A71;--link-hover:#1A1A1A;--logo-ink:#26282B;color-scheme:light}
 html.paper .hero .stripes{display:none}
 html.paper .top{position:static;background:#fff}
 html.paper .nav,html.paper footer .print-it{display:none}
@@ -111,7 +111,7 @@ html.paper .paperbar .btn.ghost{color:#F2F1EE}
 html.paper .hero p.lead{color:#1A1A1A}
 
 @media print{
-  :root,html.paper,html[data-theme]{--accent-text:#006241;--bg:#FFFFFF;--panel:#FFFFFF;--panel2:#FFFFFF;--line:#CCCCCC;--ink:#000;--muted:#444;--accent:#006241;--accent-ink:#fff;--accent2:#006241;--link:#000;--link-line:#006241;--logo-ink:#26282B}
+  :root,html.paper,html[data-theme]{--accent-text:#440A71;--bg:#FFFFFF;--panel:#FFFFFF;--panel2:#FFFFFF;--line:#CCCCCC;--ink:#000;--muted:#444;--accent:#440A71;--accent-ink:#fff;--accent2:#440A71;--link:#000;--link-line:#440A71;--logo-ink:#26282B}
   body{font-size:11pt;background:#fff;color:#000}
   .top{position:static;border:0}
   .nav,.paperbar,.dlg,footer .print-it,.hero .stripes{display:none!important}
@@ -121,18 +121,18 @@ html.paper .hero p.lead{color:#1A1A1A}
   .tag{border:1px solid #000;background:#fff;color:#000}
 }
 
-/* Starbucks green accents on charcoal */
+/* deep purple accents on charcoal */
 main li::marker{color:var(--accent2)}
 .tag.soft{border-color:var(--accent2)}
 
 .topics.qs{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
 
-/* Light mode (default): white page with Starbucks green. */
+/* Light mode (default): white page with deep purple. */
 [data-theme="light"]{
   --bg:#FFFFFF; --panel:#F4F4F2; --panel2:#F8F8F6; --line:#DEDEDA;
   --ink:#1C1D20; --muted:#5E6166;
-  --accent:#006241; --accent-ink:#FFFFFF; --accent2:#006241; --accent-text:#006241;
-  --link:#006241; --link-line:#006241; --link-hover:#1C1D20;
+  --accent:#440A71; --accent-ink:#FFFFFF; --accent2:#440A71; --accent-text:#440A71;
+  --link:#440A71; --link-line:#440A71; --link-hover:#1C1D20;
   --logo-ink:#26282B; --topbg:rgba(255,255,255,.94); --lead:#2A2B2E;
   --stripe-a:#EDEDEA; --stripe-b:#E0E0DC;
   color-scheme:light;
@@ -208,11 +208,11 @@ html.paper .modes{display:none}
 .proj .ptext p:last-child{margin-bottom:0}
 @media(max-width:860px){.proj{grid-template-columns:1fr;gap:16px}}
 @media(max-width:600px){.proj .figbox{margin:-22px -22px 0;border-width:0 0 1px;border-radius:14px 14px 0 0;padding:8px 4px}}
-.plain{padding-left:1.3em;max-width:78ch;margin:0 0 1em}.plain li{margin-bottom:.55em}
+.plain{padding-left:1.3em;max-width:none;margin:0 0 1em}.plain li{margin-bottom:.55em}
 
 /* important text, marked sparingly */
-mark{background:#D4E9E2;color:#1C1D20;padding:0 .2em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-html.paper mark{background:#D4E9E2;color:#000}
+mark{background:#E4D9EF;color:#1C1D20;padding:0 .2em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+html.paper mark{background:#E4D9EF;color:#000}
 
 /* software blocks, software pages, past research */
 .card.soft{display:flex;flex-direction:column}
@@ -228,13 +228,13 @@ a.block .line{color:var(--muted)}
 a.block .go{margin-top:auto;padding-top:8px;font-weight:600;color:var(--link)}
 a.block .go::after{content:" →"}
 .card.look img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:8px;margin-bottom:14px}
-.shot{display:block;width:100%;max-width:820px;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;margin:8px 0 10px}
+.shot{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;margin:8px 0 10px}
 code{font-family:SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:.1em .35em}
-pre{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 1.2em;overflow-x:auto;line-height:1.45;max-width:820px}
+pre{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 1.2em;overflow-x:auto;line-height:1.45;max-width:100%}
 pre code{background:none;border:0;padding:0}
 .band.alt code,.band.alt pre{background:var(--bg)}.band.alt pre code{background:none}
 
-/* headings of projects, past research and topics: Starbucks green on white, light green on charcoal */
+/* headings of projects, past research and topics: deep purple on white, pale purple on charcoal */
 .proj h3,.card.soft h3,.topics b,.prose .proj h3,.prose .card.soft h3{color:var(--accent-text)}
 
 /* the same card for a publication as on the personal site */

@@ -25,7 +25,7 @@ def page(fname, title, desc, body, parent=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full)}</title>
-<meta name="claude:search" content="The CICI Lab website: a research group page with about, research, members, teaching, resources and contact pages, in white or charcoal with Starbucks green and light green. Visitors read about projects, publications and courses, and find talks and learning material.">
+<meta name="claude:search" content="The CICI Lab website: a research group page with about, research, members, teaching, resources and contact pages, in white or charcoal with deep purple and pale purple. Visitors read about projects, publications and courses, and find talks and learning material.">
 <meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(full)}">
 <meta property="og:description" content="{e(desc)}">
@@ -502,14 +502,14 @@ contact += band("<h2>Topics for collaboration</h2>" + TOPICS_NOTE + topics_html(
 apply = hero("Join the lab", "How to apply",
              "Please read this page before you write to us. You will find out how we work, why we do this work, "
              "and what we look for in your statement and your letters of reference.")
-apply += band("<h2>How we work</h2>"
+apply += band("<h2>Our approach</h2>"
               "<p>We start from problems that matter to people and to the planet, and we work back to the mathematics and computing they need. "
               "Good research often begins with a question you keep thinking about. We look for students who notice when a result looks odd "
               "and want to find out why.</p>"
               "<p>At the start, we usually do not know how to solve the problem. You will try ideas that fail, and that is part of the work. "
               "If you tried something carefully and it did not work, we want to hear about that too. "
               "We also like working with students who help their labmates, because nobody can solve these problems alone.</p>")
-apply += band("<h2>Why we do this work</h2>"
+apply += band("<h2>Our motivation</h2>"
               "<p>AI and computing now affect how people receive medical care, how ships cross the ocean, and who can afford the newest tools. "
               "We want these tools to cost little to run, to use less energy and water, and to reach people who are often left out, "
               "such as small clinics, field stations, and people whose only computer is a phone.</p>"
