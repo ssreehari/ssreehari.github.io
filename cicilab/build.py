@@ -262,14 +262,6 @@ research = shared_page("research", "Research", f"We work on {AREAS}.", [
 pi_links = [("Personal site", PI_SITE), ("Google Scholar", "https://scholar.google.com/citations?view_op=search_authors&mauthors=Suhas+Sreehari"),
             ("GitHub", "https://github.com/ssreehari"), ("LinkedIn", "https://www.linkedin.com/in/suhas-sreehari/"),
             ("ORCID", "https://orcid.org/0000-0002-7753-0160"), ("Email", f"mailto:{EMAIL}")]
-collab = [
-    ("Daniel Heller", "Memorial Sloan Kettering Cancer Center", "Learning across patients for cancer treatment"),
-    ("Shruthi Kubatur", "UTEP Computer Science", "Atomic Agents; AI for everyone"),
-    ("Andrew Nencka", "Medical College of Wisconsin", "MRI"),
-    ("Hector Santos-Villalobos", "University of Tennessee, Knoxville", "Secure and fair imaging systems"),
-    ("Jeff Simmons", "Air Force Research Laboratory", "Materials imaging"),
-    ("Tom Talavage", "University of Cincinnati", "MRI"),
-]
 mentees = [
     ("Langa Lunga", "Summer intern, Oak Ridge National Laboratory, 2023", "Adversarial robustness of super-resolution algorithms"),
     ("Awroni Bhaduri", "Summer intern, Oak Ridge National Laboratory, 2022", "Measuring transform invertibility with computational metrics"),
@@ -278,39 +270,56 @@ mentees = [
     ("Marcus Paoletti", "UC Berkeley, 2020", "Computational imaging"),
     ("Maliha Hossein", "Purdue University, 2016", "Undergraduate research in image processing"),
 ]
+PEOPLE_CSS = """<style>
+.people h2{margin:52px 0 22px;font-size:clamp(23px,3vw,29px)}
+.people h2:first-child{margin-top:0}
+.people h2+.muted{margin:-14px 0 22px}
+.member{display:grid;grid-template-columns:128px minmax(0,1fr);gap:4px 24px;align-items:start;margin-bottom:26px}
+.member .face{position:relative;width:128px;aspect-ratio:1;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#E4D9EF;color:#440A71;font:700 36px/1 Montserrat,Inter,sans-serif}
+.member .face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.member .who{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:36px;margin-bottom:4px}
+.member h3{margin:0;font-size:20px;font-weight:600;line-height:1.25;color:var(--accent-text)}
+.member h3 a{color:inherit;text-decoration:none}
+.member h3 a:hover{text-decoration:underline}
+.member p{margin:0}
+.dots{display:flex;flex-wrap:wrap;gap:7px}
+.dots a{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--accent-ink);text-decoration:none;font:700 13px/1 Montserrat,Inter,sans-serif}
+.dots a:hover{background:var(--ink);color:var(--bg)}
+.dots svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:600px){.member{grid-template-columns:88px minmax(0,1fr);gap:4px 16px}.member .face{width:88px;border-radius:15px;font-size:25px}.dots{gap:6px}}
+@media print{.member{break-inside:avoid}}
+</style>
+"""
+ICON = {        # small drawings for the round buttons; two of them are letters
+    "Personal site": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.8V20h12V9.8M10 20v-5.5h4V20"/></svg>',
+    "Google Scholar": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5L12 14zM6.5 11.8V16c2.8 2.6 8.2 2.6 11 0v-4.2M22 9.5V15"/></svg>',
+    "GitHub": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 5l-3.2 14"/></svg>',
+    "LinkedIn": "in", "ORCID": "iD",
+    "Email": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3.5 6.5 12 13l8.5-6.5"/></svg>',
+    "How to apply": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+}
+def member(name, text, links=(), title="", initials=""):
+    """One person. The photo is assets/people/first-last.jpg. As long as there is no photo, the page shows the initials.
+    links is a list of (kind, address), and kind is one of the names in ICON."""
+    slug = re.sub(r"[^a-z]+", "-", name.lower()).strip("-")
+    ini = initials or "".join(w[0] for w in re.split(r"[ -]", name)[:3])
+    home = dict(links).get("Personal site") or dict(links).get("How to apply")
+    head = f'<a href="{home}">{e(title or name)}</a>' if home else e(title or name)
+    photo = "" if initials else f'<img src="assets/people/{slug}.jpg" alt="{e(name)}" width="128" height="128" onerror="this.remove()">'
+    dots = '<span class="dots">' + "".join(f'<a href="{u}" aria-label="{k}, {e(name)}" title="{k}">{ICON[k]}</a>' for k, u in links) + "</span>" if links else ""
+    return f'<div class="member"><div class="face"><span aria-hidden="true">{ini}</span>{photo}</div><div><div class="who"><h3>{head}</h3>{dots}</div><p>{text}</p></div></div>'
+phd = []            # add students here, in the same form as the undergraduates: (name, text, links)
+undergrads = [
+    ("Luciano Paniagua", "Luciano is an undergraduate student in Electrical Engineering, with a minor in mathematics. He has worked on machine learning and language models for power systems, and he joined the lab in Fall 2026.", []),
+    ("Ruth Casas", "Ruth is an undergraduate student in Computer Engineering. She writes software in C++ and Python, and she joined the lab in Fall 2026.", []),
+]
 members = hero("Members", "People of the CICI Lab",
                "The lab began at UTEP in 2026. We have two undergraduate researchers, and we work with collaborators at UTEP and other institutions.", stripes=False)
-members += band('<div class="grid" style="grid-template-columns:minmax(0,1fr)"><div class="card person">'
-                '<span class="role">Director and principal investigator</span><h2 style="margin-bottom:6px">Prof. Suhas Sreehari</h2>'
-                '<p>Prof. Sreehari is an Assistant Professor of Electrical and Computer Engineering at The University of Texas at El Paso. '
-                'He was previously an Assistant Professor at the Medical College of Wisconsin, in the Data Science Institute and Biomedical Engineering, '
-                'and before that worked at Oak Ridge National Laboratory and on financial fraud detection at Wells Fargo. He earned his PhD at Purdue University in 2017.</p>'
-                '<p>He developed the Plug-and-Play Priors framework, now used in more than 100 labs and deployed in Samsung Galaxy fingerprint sensors. '
-                'His honors include the SIAM Imaging Sciences Best Paper Prize (2020) and the IEEE Signal Processing Society Young Author Best Paper Award (2018), '
-                'and he was selected by the National Academy of Engineering for the 2026 China-America Frontiers of Engineering symposium. '
-                'He is an IEEE Senior Member and an elected member of the IEEE technical committee on computational imaging, and he served as Chair of the IEEE East Tennessee Section from 2022 to 2023. He is also the founder and CEO of Pelagia Labs.</p>'
-                '<div class="links">' + "".join(f'<a href="{u}">{n}</a>' for n, u in pi_links) + "</div></div></div>")
-undergrads = [
-    ("Luciano Paniagua", "Electrical engineering, minor in mathematics · joined Fall 2026",
-     "Luciano Paniagua is an electrical engineering student at UTEP, with a minor in mathematics, and expects to graduate in Fall 2028. "
-     "He works in UTEP's Power and Renewable Energy Systems Laboratory, where he has written four IEEE conference papers on machine learning, "
-     "language models, and optimization for power systems, including a locally run assistant that answers grid operators' questions from their own documents. "
-     "He spent the summers of 2025 and 2026 at Lawrence Livermore National Laboratory, first building a hardware-in-the-loop test bed for power system experiments, "
-     "then a simulation pipeline for studying cascading failures in transmission grids. He is president of the IEEE student branch at UTEP."),
-    ("Ruth Casas", "Computer engineering · joined Fall 2026",
-     "Ruth Casas is a computer engineering student at UTEP and expects to graduate in May 2028. "
-     "Before coming to UTEP, she served in the U.S. Army as an information technology specialist from 2021 to 2024, "
-     "keeping networks running for operations in Kuwait, Poland, and Germany, and at Fort Bliss, and setting up a medical records server for a field deployment in Poland. "
-     "She writes software in C++ and Python, and recently built a full-stack web application for analyzing basketball lineup data. "
-     "She is a member of IEEE and the Society of Hispanic Professional Engineers."),
-]
-members += band('<h2>Students</h2><h3 style="margin-top:8px">Undergraduate researchers</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">'
-                + "".join(f'<div class="card person"><span class="role">Undergraduate researcher</span><h3>{e(n)}</h3><span class="muted">{e(m)}</span><p style="margin-top:8px">{e(b)}</p></div>' for n, m, b in undergrads)
-                + '</div><h3 style="margin-top:32px">PhD positions</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">'
-                                '<div class="card person"><span class="role">Open positions</span><h3>Two PhD positions</h3><p>We are looking for two PhD students with strong mathematics. We also take a few UTEP juniors and seniors each year through the ECE undergraduate research program. See the <a href="contact.html">contact page</a> for how to apply.</p></div>'
-                '</div>', alt=True)
-members += band('<h2>Collaborators</h2><p class="muted">In alphabetical order by last name.</p><div class="grid">' + "".join(
-    f'<div class="card person"><h3>{e(n)}</h3><span class="muted">{e(a)}</span><span>{e(t)}</span></div>' for n, a, t in collab) + "</div>")
+members += band('<div class="people"><h2>Director</h2>'
+    + member("Suhas Sreehari", "Prof. Sreehari is an Assistant Professor in the Department of Electrical and Computer Engineering. He works on small language and reasoning models, multimodal learning, and computational imaging. During his PhD, he developed the Plug-and-Play Priors framework.", pi_links, title="Prof. Suhas Sreehari")
+    + "<h2>PhD Students</h2>" + "".join(member(*p) for p in phd)
+    + member("Open positions", "We are looking for two PhD students with strong mathematics. Please read how to apply before you write to us.", [("How to apply", "apply.html")], title="Two open positions", initials="+2")
+    + "<h2>Undergraduate Researchers</h2>" + "".join(member(*p) for p in undergrads) + "</div>")
 members += band('<h2>Past mentees</h2><p class="muted">People Prof. Sreehari mentored before the CICI Lab began.</p><ul class="clean">' + "".join(
     f'<li><b>{e(n)}</b> · <span class="muted">{e(r)}</span><br>{e(t)}</li>' for n, r, t in mentees) + "</ul>", alt=True)
 
@@ -554,14 +563,15 @@ apply += band("<h2>Applying</h2>"
 CONTENT = {
     "index.html": ("About", "The CICI Lab (Computational Intelligence for Collective Impact) at UTEP Electrical and Computer Engineering, directed by Prof. Suhas Sreehari.", about),
     "research.html": ("Research", "Current research, select past research, and publications of the CICI Lab at UTEP.", research),
-    "members.html": ("Members", "The director, students and collaborators of the CICI Lab at UTEP.", members),
+    "members.html": ("Members", "The director and students of the CICI Lab at UTEP.", members),
     "teaching.html": ("Teaching", "Courses taught by Prof. Suhas Sreehari, with links to course pages.", teaching),
     "resources.html": ("Resources", "Software from the CICI Lab, books and courses we recommend, and talks that inspire us.", resources),
     "contact.html": ("Contact", "How to reach the CICI Lab, apply, or propose a collaboration.", contact),
     "apply.html": ("How to apply", "How to apply to the CICI Lab at UTEP: how we work, why we do this work, how to write a strong statement, and what PhD reference letters should cover.", apply),
 }
 for f, (t, d, b) in CONTENT.items():
-    (ROOT / f).write_text(page(f, t, d, b))
+    h = page(f, t, d, b)
+    (ROOT / f).write_text(h.replace("</head>", PEOPLE_CSS + "</head>") if f == "members.html" else h)
 for f, name, status, line, content in SOFTWARE:
     parts = re.split(r"<h2>(.*?)</h2>", content)
     b = hero('<a href="resources.html#software">Software</a>', e(name), e(line), stripes=False) + band(parts[0])
