@@ -44,7 +44,7 @@ def page(fname, title, desc, body, parent=""):
 <button class="btn ghost" id="paper-back" type="button">Back to the screen version</button>
 </div>
 <header class="top"><div class="top-bars" aria-hidden="true"><svg viewBox="0 0 700 900" preserveAspectRatio="xMaxYMin slice" width="100%" height="100%"><polygon points="150,0 152,0 -217,900 -219,900" style="fill:var(--stripe-b)" opacity="1"></polygon><polygon points="196,0 206,0 -163,900 -173,900" style="fill:var(--stripe-a)" opacity="1"></polygon><polygon points="262,0 308,0 -61,900 -107,900" style="fill:var(--stripe-a)" opacity="1"></polygon><polygon points="330,0 333,0 -36,900 -39,900" style="fill:var(--accent2)" opacity="0.45"></polygon><polygon points="352,0 367,0 -2,900 -17,900" style="fill:var(--accent2)" opacity="0.9"></polygon><polygon points="392,0 394,0 25,900 23,900" style="fill:var(--stripe-b)" opacity="1"></polygon><polygon points="430,0 460,0 91,900 61,900" style="fill:var(--stripe-b)" opacity="0.8"></polygon><polygon points="486,0 490,0 121,900 117,900" style="fill:var(--stripe-a)" opacity="1"></polygon><polygon points="520,0 630,0 261,900 151,900" style="fill:var(--stripe-a)" opacity="1"></polygon><polygon points="648,0 654,0 285,900 279,900" style="fill:var(--accent2)" opacity="0.35"></polygon><polygon points="672,0 674,0 305,900 303,900" style="fill:var(--stripe-b)" opacity="1"></polygon></svg></div><div class="wrap">
-<a class="brand" href="index.html" aria-label="CICI Lab, Computational Intelligence for Collective Impact, home">{LOGO}<span class="brand-x" aria-hidden="true">Computational Intelligence<br>for <em>Collective</em> Impact</span></a>
+<a class="brand" href="index.html" aria-label="CICI Lab, Computational Intelligence for Collective Impact, home">{LOGO}</a>
 <nav class="nav" aria-label="Main">{nav}</nav>
 <div class="modes">
 <button class="mode-btn" type="button" data-toggle="theme" aria-label="Switch to light mode" title="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-moon"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></g><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
@@ -470,7 +470,7 @@ def soft_block(f, name, status, line):
     return (f'<a class="card soft block" href="{{lab}}{f}"><span><span class="{cls}">{e(status)}</span></span><b class="name">{e(name)}</b><span class="line">{e(line)}</span>'
             '<span class="go">Open</span></a>')
 
-START = ("Where to begin", [
+START = ("Starting points", [
     (PRIMER("Interdisciplinary research"), "Suhas Sreehari · 47 pages, with a cheat sheet and a glossary", "How to find a problem in another field, write the first message, prepare the first meeting, and have a useful result in two weeks.", "{lab}" + PF + "interdisciplinary-research.pdf"),
     ("CICI Lab Primers: Mind maps and cheat sheets", "Suhas Sreehari · 14 pages", "The mind maps and cheat sheets of the seven research primers in one file.", "{lab}" + PF + "mind-maps-and-cheat-sheets.pdf"),
     ("CICI Lab Technical Writing Framework", "Suhas Sreehari · 11 pages", "The guide we use when we write papers, proposals, and theses, with a checklist.", COURSE + "files/final-project/cici-lab-writing-framework.pdf"),
@@ -508,7 +508,7 @@ contact += band('<div class="grid">'
                 "</div>")
 contact += band("<h2>Topics for collaboration</h2>" + TOPICS_NOTE + topics_html(), alt=True, id="collaborate")
 
-apply = hero("Join the lab", "How to apply",
+apply = hero("Join the lab", "Applications",
              "Please read this page before you write to us. You will find out how we work, why we do this work, "
              "and what we look for in your statement and your letters of reference.")
 apply += band("<h2>Our approach</h2>"

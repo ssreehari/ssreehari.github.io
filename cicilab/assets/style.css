@@ -1,12 +1,12 @@
 /* CICI Lab site. Light mode by default, with a charcoal (dark) mode White on paper.
    Two colors only: deep purple (#440A71, and the brighter #6A2C9C on charcoal) and pale purple (#E4D9EF).
-   deep purple is the main color in both modes: buttons, tags, the menu underline, the header stripe, bullets, the logo's i-dots.
+   deep purple is the main color in both modes: buttons, tags, the menu underline, the header stripe, bullets.
    Pale purple is for highlights: marked text (used sparingly), and links and small colored text on charcoal, where deep purple is too dark to read. */
 :root{
   --bg:#1C1D20; --panel:#26282B; --panel2:#2E3034; --line:#3A3D42;
   --ink:#F2F1EE; --muted:#A9ACB1; --accent:#6A2C9C; --accent-ink:#FFFFFF; --accent2:#6A2C9C; --accent-text:#E4D9EF;
   --link:#E4D9EF; --link-line:#E4D9EF; --link-hover:#FFFFFF;
-  --logo-ink:#F2F1EE; --logo-dot:var(--accent2);
+  --logo-ink:#FFFFFF;
   --topbg:rgba(28,29,32,.94); --lead:#DADBD8; --stripe-a:#2F3236; --stripe-b:#3A3D42;
   color-scheme:dark;
 }
@@ -30,8 +30,6 @@ p{margin:0 0 1em}
 .top .wrap{display:flex;align-items:center;gap:24px;min-height:72px;flex-wrap:wrap}
 .brand{display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:12px 0;text-decoration:none;width:184px}
 .brand .logo-svg{width:100%;height:auto;display:block}
-.brand-x{font:600 9.5px/1.4 Inter,sans-serif;letter-spacing:.075em;text-transform:uppercase;text-align:center;color:var(--ink)}
-.brand-x em{font-style:italic}
 .nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
 .nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
 .nav a:hover{background:var(--panel2);color:var(--ink)}
@@ -102,7 +100,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
 .paperbar{display:none}
 
 /* paper view: what a printed page looks like, shown on screen first */
-html.paper[data-theme]{--accent-text:#440A71;--topbg:#FFFFFF;--lead:#1A1A1A;--bg:#FFFFFF;--panel:#FFFFFF;--panel2:#FFFFFF;--line:#D4D4D4;--ink:#1A1A1A;--muted:#555;--accent:#440A71;--accent-ink:#FFFFFF;--accent2:#440A71;--link:#440A71;--link-line:#440A71;--link-hover:#1A1A1A;--logo-ink:#26282B;color-scheme:light}
+html.paper[data-theme]{--accent-text:#440A71;--topbg:#FFFFFF;--lead:#1A1A1A;--bg:#FFFFFF;--panel:#FFFFFF;--panel2:#FFFFFF;--line:#D4D4D4;--ink:#1A1A1A;--muted:#555;--accent:#440A71;--accent-ink:#FFFFFF;--accent2:#440A71;--link:#440A71;--link-line:#440A71;--link-hover:#1A1A1A;--logo-ink:#000000;color-scheme:light}
 html.paper .hero .stripes{display:none}
 html.paper .top{position:static;background:#fff}
 html.paper .nav,html.paper footer .print-it{display:none}
@@ -111,7 +109,7 @@ html.paper .paperbar .btn.ghost{color:#F2F1EE}
 html.paper .hero p.lead{color:#1A1A1A}
 
 @media print{
-  :root,html.paper,html[data-theme]{--accent-text:#440A71;--bg:#FFFFFF;--panel:#FFFFFF;--panel2:#FFFFFF;--line:#CCCCCC;--ink:#000;--muted:#444;--accent:#440A71;--accent-ink:#fff;--accent2:#440A71;--link:#000;--link-line:#440A71;--logo-ink:#26282B}
+  :root,html.paper,html[data-theme]{--accent-text:#440A71;--bg:#FFFFFF;--panel:#FFFFFF;--panel2:#FFFFFF;--line:#CCCCCC;--ink:#000;--muted:#444;--accent:#440A71;--accent-ink:#fff;--accent2:#440A71;--link:#000;--link-line:#440A71;--logo-ink:#000000}
   body{font-size:11pt;background:#fff;color:#000}
   .top{position:static;border:0}
   .nav,.paperbar,.dlg,footer .print-it,.hero .stripes{display:none!important}
@@ -133,7 +131,7 @@ main li::marker{color:var(--accent2)}
   --ink:#1C1D20; --muted:#5E6166;
   --accent:#440A71; --accent-ink:#FFFFFF; --accent2:#440A71; --accent-text:#440A71;
   --link:#440A71; --link-line:#440A71; --link-hover:#1C1D20;
-  --logo-ink:#26282B; --topbg:rgba(255,255,255,.94); --lead:#2A2B2E;
+  --logo-ink:#000000; --topbg:rgba(255,255,255,.94); --lead:#2A2B2E;
   --stripe-a:#EDEDEA; --stripe-b:#E0E0DC;
   color-scheme:light;
 }
@@ -240,3 +238,8 @@ pre code{background:none;border:0;padding:0}
 /* the same card for a publication as on the personal site */
 .pub{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
 .band.alt .pub{background:var(--bg)}
+
+/* the logo has one picture for dark pages and one for white pages */
+.logo-svg .on-light,[data-theme="light"] .logo-svg .on-dark,html.paper .logo-svg .on-dark{display:none}
+[data-theme="light"] .logo-svg .on-light,html.paper .logo-svg .on-light{display:inline}
+@media print{html[data-theme] .logo-svg .on-dark{display:none}html[data-theme] .logo-svg .on-light{display:inline}}
