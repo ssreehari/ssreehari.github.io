@@ -7,7 +7,7 @@
   --ink:#F2F1EE; --muted:#A9ACB1; --accent:#6A2C9C; --accent-ink:#FFFFFF; --accent2:#6A2C9C; --accent-text:#E4D9EF;
   --link:#E4D9EF; --link-line:#E4D9EF; --link-hover:#FFFFFF;
   --logo-ink:#FFFFFF;
-  --topbg:rgba(28,29,32,.94); --lead:#DADBD8; --stripe-a:#2F3236; --stripe-b:#3A3D42;
+  --topbg:rgba(28,29,32,.94); --lead:#DADBD8; --chev:.34; --chev-bar:.42;
   color-scheme:dark;
 }
 *{box-sizing:border-box;min-width:0}
@@ -28,7 +28,7 @@ p{margin:0 0 1em}
 /* header */
 .top{position:sticky;top:0;z-index:20;background:var(--topbg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:24px;min-height:72px;flex-wrap:wrap}
-.brand{display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:12px 0;text-decoration:none;width:184px}
+.brand{display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:11px 0;text-decoration:none;width:214px}
 .brand .logo-svg{width:100%;height:auto;display:block}
 .nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
 .nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
@@ -40,14 +40,14 @@ p{margin:0 0 1em}
 .hero{position:relative;background:var(--panel);border-bottom:1px solid var(--line);overflow:hidden}
 .hero .wrap{position:relative;z-index:1;padding-top:64px;padding-bottom:64px}
 .hero p.lead{font-size:clamp(17px,2vw,20px);max-width:84ch;color:var(--lead)}
-.hero .stripes{position:absolute;inset:0 0 0 auto;width:min(46%,560px);opacity:.75;pointer-events:none}
+.hero .stripes{position:absolute;inset:0 0 0 auto;width:min(46%,560px);opacity:var(--chev);pointer-events:none}
 .hero .stripes svg{width:100%;height:100%}
 .kicker{color:var(--accent-text);font-weight:600;margin-bottom:12px}
 @media(min-width:761px){.hero .wrap>*{max-width:min(640px,56%)}}
-/* The slanted bars fade out downwards. On phones they move into the top bar, behind the two mode buttons, and fade out before the page header. */
-.hero .stripes{-webkit-mask-image:linear-gradient(to bottom,#000 35%,transparent 100%);mask-image:linear-gradient(to bottom,#000 35%,transparent 100%)}
+/* The chevrons of the logo, very faint. They fade out to the left and to the bottom. On phones, they are in the top bar, behind the two mode buttons. */
+.hero .stripes{-webkit-mask-image:radial-gradient(ellipse 100% 100% at 100% 0,#000 0%,rgba(0,0,0,.5) 42%,transparent 92%);mask-image:radial-gradient(ellipse 100% 100% at 100% 0,#000 0%,rgba(0,0,0,.5) 42%,transparent 92%)}
 .top-bars{display:none}
-@media(max-width:760px){.hero .stripes{display:none}.hero .wrap{padding-top:40px;padding-bottom:40px}.top .wrap{position:relative;z-index:1}.top-bars{display:block;position:absolute;top:0;right:0;bottom:0;width:62%;overflow:hidden;pointer-events:none;opacity:.38;-webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 85%),linear-gradient(to left,#000 30%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 0%,transparent 85%),linear-gradient(to left,#000 30%,transparent 100%);mask-composite:intersect}.top-bars svg{width:100%;height:100%;display:block}}
+@media(max-width:760px){.hero .stripes{display:none}.hero .wrap{padding-top:40px;padding-bottom:40px}.top .wrap{position:relative;z-index:1}.top-bars{display:block;position:absolute;top:0;right:0;bottom:0;width:62%;overflow:hidden;pointer-events:none;opacity:var(--chev-bar);-webkit-mask-image:radial-gradient(ellipse 100% 100% at 100% 0,#000 0%,rgba(0,0,0,.5) 42%,transparent 92%);mask-image:radial-gradient(ellipse 100% 100% at 100% 0,#000 0%,rgba(0,0,0,.5) 42%,transparent 92%)}.top-bars svg{width:100%;height:100%;display:block}}
 
 /* sections */
 section.band{padding:56px 0;border-bottom:1px solid var(--line)}
@@ -132,7 +132,7 @@ main li::marker{color:var(--accent2)}
   --accent:#440A71; --accent-ink:#FFFFFF; --accent2:#440A71; --accent-text:#440A71;
   --link:#440A71; --link-line:#440A71; --link-hover:#1C1D20;
   --logo-ink:#000000; --topbg:rgba(255,255,255,.94); --lead:#2A2B2E;
-  --stripe-a:#EDEDEA; --stripe-b:#E0E0DC;
+  --chev:.14; --chev-bar:.17;
   color-scheme:light;
 }
 [data-theme="light"] .band.alt .card,[data-theme="light"] .band.alt .topics li{background:#FFFFFF}
@@ -239,7 +239,9 @@ pre code{background:none;border:0;padding:0}
 .pub{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
 .band.alt .pub{background:var(--bg)}
 
-/* the logo has one picture for dark pages and one for white pages */
-.logo-svg .on-light,[data-theme="light"] .logo-svg .on-dark,html.paper .logo-svg .on-dark{display:none}
-[data-theme="light"] .logo-svg .on-light,html.paper .logo-svg .on-light{display:inline}
-@media print{html[data-theme] .logo-svg .on-dark{display:none}html[data-theme] .logo-svg .on-light{display:inline}}
+/* the logo: ink, the three bands of the door, and the word LAB */
+.lk{fill:var(--logo-ink)}
+.la{fill:#6F2FA8}.lb{fill:#9C66D1}.lc{fill:#D3BAF0}.ln{fill:#CEA8FF}
+[data-theme="light"] .la{fill:#440A71}[data-theme="light"] .lb{fill:#7B3DB3}[data-theme="light"] .lc{fill:#C3A2E6}[data-theme="light"] .ln{fill:#5A1791}
+html.paper .la{fill:#440A71}html.paper .lb{fill:#7B3DB3}html.paper .lc{fill:#C3A2E6}html.paper .ln{fill:#5A1791}
+@media print{html[data-theme] .la{fill:#440A71}html[data-theme] .lb{fill:#7B3DB3}html[data-theme] .lc{fill:#C3A2E6}html[data-theme] .ln{fill:#5A1791}}

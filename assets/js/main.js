@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 
-// Light or dark background. The choice is remembered.
+// Light or dark background. We switch by sunrise and sunset (see daylight.js), and the button changes the mode until the next switch.
 {
   const d = document.documentElement;
   const labels = {
@@ -68,10 +68,10 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   document.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.toggle, v = other[k][d.getAttribute('data-' + k)] || Object.keys(other[k])[1];
-    d.setAttribute('data-' + k, v);
-    try { localStorage.setItem('cici-' + k, v); } catch (e) {}
+    if (window.daylight) window.daylight.set(v); else d.setAttribute('data-' + k, v);
     sync();
   }));
+  document.addEventListener('themechange', sync);
   sync();
 }
 
