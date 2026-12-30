@@ -4,12 +4,11 @@ title: Teaching
 permalink: /teaching/
 kicker: "Teaching"
 heading: "Teaching"
+intro: "I created the <a href='/great-houses/'>Great Houses</a> project for my students. Every student in my courses joins one of the four Houses, and all of the members of a House are Housemates. Housemates study together and help each other learn."
 lead: "I like to begin with a story or an example, and I give the formal definition once students have a feel for the idea. In my courses, students write code, work with real data, and practice with examples that get harder as we go."
 ---
 
 ## Current courses
-
-In all of my courses, the students belong to the four [Great Houses](/great-houses/). All of the students in a House are Housemates. They study together, and they help one another.
 
 ### The University of Texas at El Paso
 
