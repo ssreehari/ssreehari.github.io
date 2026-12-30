@@ -87,7 +87,7 @@ Edit `_config.yml`:
 - **Home page:** Edit `index.md`
 - **Research and Resources:** Edit the lists in `cicilab/build.py` and run it. It writes the pages for both sites, so please do not edit `research.html` or `resources.html` by hand
 - **Publications:** Edit the entries in `publications_build.py` and run it. It writes `_includes/publications.html`, which is shown at `/research/publications/`
-- **Teaching:** Edit `teaching.md`
+- **Teaching:** Edit `teaching.md`. For a new edition of a course, copy the line with its button, and change the address and the semester. The lab's Teaching page has the same buttons, from the `current` list in `cicilab/build.py`.
 - **CV:** Edit `cv.md`
 
 ### Customize Styling

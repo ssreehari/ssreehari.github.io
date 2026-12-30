@@ -324,11 +324,12 @@ members += band('<h2>Past mentees</h2><p class="muted">People Prof. Sreehari men
     f'<li><b>{e(n)}</b> · <span class="muted">{e(r)}</span><br>{e(t)}</li>' for n, r, t in mentees) + "</ul>", alt=True)
 
 # ---------------------------------------------------------------- Teaching
+# One entry for each course. The last part is the list of editions, with the newest first. For a new edition, add its semester and its address.
 current = [
-    ("ECE 4390 / 5390 / 6390", "Mathematics for Artificial Intelligence", "Spring 2027 · Tuesday and Thursday, 9:00 to 10:20 am · Classroom Building C304",
+    ("ECE 4390 / 5390 / 6390", "Mathematics for Artificial Intelligence",
      "A graduate-level course open to upper-level undergraduates and graduate students, and an ECE elective. It has four computer labs, two open-notes midterms of which the higher score counts, "
-     "a final presentation with an oral exam, and one field trip. Some of the classes are outdoors, and on April 29, 2027, the students compete in the Mímir Cup. "
-     "By the end of the course, students should be able to speak mathematics fluently.", TEACH + "math-for-ai/"),
+     "a final presentation with an oral exam, and one field trip. Some of the classes are outdoors, and at the end of the semester, the students compete in the Mímir Cup. "
+     "By the end of the course, students should be able to speak mathematics fluently.", [("Spring 2027", TEACH + "math-for-ai/")]),
 ]
 past = [
     ("2020", "Learning to Teach Machines", "Wells Fargo, corporate education"),
@@ -341,8 +342,8 @@ past = [
 teaching = hero("Teaching", "Courses",
                 "Course pages and syllabi are on Prof. Sreehari's personal site.", stripes=False)
 teaching += band("<h2>Current course</h2><div class=\"grid\">" + "".join(
-    f'<article class="card"><span class="tag">{e(c)}</span><h3>{e(t)}</h3><p class="muted">{e(w)}</p><p>{e(d)}</p>'
-    f'<p><a class="btn" href="{u}">Course page</a></p></article>' for c, t, w, d, u in current) + "</div>")
+    f'<article class="card"><span class="tag">{e(c)}</span><h3>{e(t)}</h3><p>{e(d)}</p>'
+    f'<p class="editions">{" ".join(f"""<a class="btn" href="{u}">{e(y)}</a>""" for y, u in ed)}</p></article>' for c, t, d, ed in current) + "</div>")
 teaching += band("<h2>Earlier teaching</h2><ul class=\"clean\">" + "".join(
     f'<li><span class="year">{e(y)}</span><b>{e(t)}</b> · <span class="muted">{e(p)}</span></li>' for y, t, p in past) + "</ul>"
     f'<p style="margin-top:20px"><a href="{TEACH}">All teaching on Prof. Sreehari\'s site</a></p>', alt=True)
