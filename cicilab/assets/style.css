@@ -251,3 +251,15 @@ pre code{background:none;border:0;padding:0}
 [data-theme="light"] .la{fill:#440A71}[data-theme="light"] .lb{fill:#7B3DB3}[data-theme="light"] .lc{fill:#C3A2E6}[data-theme="light"] .ln{fill:#5A1791}
 html.paper .la{fill:#440A71}html.paper .lb{fill:#7B3DB3}html.paper .lc{fill:#C3A2E6}html.paper .ln{fill:#5A1791}
 @media print{html[data-theme] .la{fill:#440A71}html[data-theme] .lb{fill:#7B3DB3}html[data-theme] .lc{fill:#C3A2E6}html[data-theme] .ln{fill:#5A1791}}
+
+/* a section that is closed until the visitor opens it */
+.fold summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;min-height:44px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary h2{margin:0;font-size:clamp(20px,2.4vw,24px)}
+.fold summary::after{content:"";flex:none;width:10px;height:10px;margin:-5px 4px 0;border:solid var(--accent-text);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.fold[open] summary::after{transform:rotate(225deg);margin-top:6px}
+.fold[open] summary{margin-bottom:14px}
+.fold ul{padding-left:1.3em;margin:0 0 1em}
+.fold li{margin-bottom:.35em}
+.fold li::marker{color:var(--accent2)}
+.fold h3{margin:1.4em 0 .5em}

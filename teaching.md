@@ -21,7 +21,7 @@ lead2: "I created the <a href='/great-houses/'>Great Houses</a> project for my s
 <ul>
 <li>Cross-listed for upper-level undergraduates and graduate students; counts as an ECE elective</li>
 <li>Four computer labs on an AI system for a space shuttle launch, two midterms of which the higher score counts, a final presentation with an oral exam, and a field trip</li>
-<li>The <a href="/great-houses/mimir-cup/">Mímir Cup</a>, a competition between the Houses at the end of the semester, with bonus points for every student who takes part. The event is open to the public.</li>
+<li>The <a href="/great-houses/mimir-cup/">Mímir Cup</a>, a required competition between the Houses at the end of the semester. The students can earn bonus points, and the number depends on how well their House does. The event is open to the public.</li>
 <li>An assessment test at the beginning and at the end of the semester, to measure what students have learned</li>
 </ul>
 <p>Please also read <a href="{{ '/teaching/math-for-ai/files/why-study-mathematics.pdf' | relative_url }}">Why study mathematics in the age of AI</a> (PDF).</p>
@@ -75,28 +75,6 @@ I am also developing a new graduate course in Computational Imaging.
 
 - Supervised undergraduate laboratory sessions
 - Topics: circuits, signals and systems, digital logic
-
----
-
-## Guest lectures and invited talks
-
-I have given more than 15 invited talks, at places including:
-
-- Stanford University
-- MIT
-- Caltech
-- Harvard-MIT Health Sciences & Technology
-- Carnegie Mellon University
-- Indian Institute of Science
-- Los Alamos National Laboratory
-- Oak Ridge National Laboratory
-
-### Recent topics
-
-- "Are ground-up language models relevant in the age of ChatGPT?" (Toronto ML Summit, 2023)
-- "Plug and Play: A General Approach to AI & Sensor Model Fusion" (SIAM Prize Talk, 2020)
-- "Advanced Bayesian Prior Models for Computational Imaging" (Los Alamos, 2018)
-- "Distributed Optimization Methods for Scientific Imaging" (Oak Ridge, 2017)
 
 ---
 

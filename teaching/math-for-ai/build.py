@@ -367,7 +367,7 @@ main .slots .tp a{{color:var(--primary-color);text-decoration-color:var(--link-c
 <div class="mats"><a class="res" href="files/syllabus.pdf">Syllabus (PDF)</a></div>
 <h3 id="grading">Grading</h3>
 <ul class="slots">{grade_rows}</ul>
-<p style="margin-top:12px">The total is 100 points. The letter grades are {SCALE}. You can also earn up to {BONUS_MAX} <a href="/great-houses/for-students/#bonus-points">bonus points</a> in the Mímir Cup, which I add after any curve.</p>
+<p style="margin-top:12px">The total is 100 points. The letter grades are {SCALE}. You can also earn up to {BONUS_MAX} <a href="/great-houses/for-students/#bonus-points">bonus points</a> in the Mímir Cup, depending on the score of your House. I add them after any curve.</p>
 
 <h2 id="books">Reference books</h2>
 <p><mark>You do not need to buy a textbook.</mark> The main reading is a set of draft chapters from my book. The other books are for reference, and all of them except Strang's are free online.</p>
@@ -375,7 +375,7 @@ main .slots .tp a{{color:var(--primary-color);text-decoration-color:var(--link-c
 
 <h2 id="great-houses">The Great Houses project</h2>
 <p>I would like every one of my students to have someone to study with, and someone to ask. For this reason, I started the Great Houses project, which is part of all of my courses. You join one of four Houses, which meets every week as a study group, and everybody in it is your <strong>Housemate</strong>. If you miss a class, your Housemates give you the notes and go over them with you.</p>
-<p>Near the end of the semester, the Houses compete for the <a href="/great-houses/mimir-cup/">Mímir Cup</a>, with problem solving, rapid-fire questions, and project presentations. Everyone who takes part receives bonus points. You can read more on the pages of the <a href="/great-houses/for-students/">Great Houses</a>.</p>
+<p>Near the end of the semester, the Houses compete for the <a href="/great-houses/mimir-cup/">Mímir Cup</a>, with problem solving, rapid-fire questions, and project presentations. The contest is a required part of the course. You can earn bonus points, and the number depends on how well your House does. You can read more on the pages of the <a href="/great-houses/for-students/">Great Houses</a>.</p>
 
 <h2 id="classes">Classes</h2>
 <p>The course has 29 classes. Four of them are computer labs, with one after every four regular classes. <mark>The computer labs are in Engineering Building E319</mark>, at the regular time. Lecture notes, slides, a problem set, and additional resources will be posted here for each regular class. The five homework assignments are in the list too, on the day they are assigned. The learning outcome of each class is listed under its title.</p>

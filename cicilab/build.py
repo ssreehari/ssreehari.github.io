@@ -88,10 +88,12 @@ def band(inner, alt=False, id=None):
 # Research and Resources are written once, in this file. Each one is a list of parts: (id, title, content).
 # Both sites get exactly the same page between the header and the footer. Only the addresses of the links differ:
 # {lab} is "" on the lab site and "/cicilab/" on Prof. Sreehari's site.
-def shared_page(name, title, lead, parts):
+def shared_page(name, title, lead, parts, end=""):
     links = " ".join(f'<a class="btn ghost" href="#{i}">{e(t)}</a>' for i, t, _ in parts)
     out = hero("", title, f'{lead}</p><p class="jumps">{links}').replace('<p class="kicker"></p>\n', "")
     out += "".join(band(f"<h2>{e(t)}</h2>{c}", alt=bool(n % 2), id=i) for n, (i, t, c) in enumerate(parts))
+    if end:                    # a section at the bottom that visitors open themselves
+        out += band(end, alt=bool(len(parts) % 2), id="talks")
     if (ROOT.parent / "_config.yml").exists():          # the lab folder on its own has no personal site next to it
         (ROOT.parent / f"{name}.html").write_text(
             f"---\nlayout: default\ntitle: {title}\npermalink: /{name}/\nshared: true\n---\n"
@@ -251,12 +253,22 @@ def past_html():
     return ("<p>This is a selection of work from before the CICI Lab began in September 2026. We still use some of these methods in our current projects.</p>"
             f'<div class="grid two">{cards}</div>')
 
+PLACES = ["Stanford University", "MIT", "Caltech", "Harvard-MIT Health Sciences & Technology", "Carnegie Mellon University",
+          "Indian Institute of Science", "Los Alamos National Laboratory", "Oak Ridge National Laboratory"]
+TALKS = [("Are ground-up language models relevant in the age of ChatGPT?", "Toronto ML Summit, 2023"),
+         ("Plug and Play: A General Approach to AI & Sensor Model Fusion", "SIAM Prize Talk, 2020"),
+         ("Advanced Bayesian Prior Models for Computational Imaging", "Los Alamos, 2018"),
+         ("Distributed Optimization Methods for Scientific Imaging", "Oak Ridge, 2017")]
+talks = ('<details class="fold"><summary><h2>Guest lectures and invited talks</h2></summary>'
+         "<p>Prof. Sreehari has given more than 15 invited talks, at places including:</p><ul>" + "".join(f"<li>{e(x)}</li>" for x in PLACES) + "</ul>"
+         "<h3>Recent topics</h3><ul>" + "".join(f"<li>“{e(t)}” ({e(w)})</li>" for t, w in TALKS) + "</ul></details>")
+
 research = shared_page("research", "Research", f"We work on {AREAS}.", [
     ("current", "Current research", "<p>These are the projects in the CICI Lab now. If you would like to know more about one of them, please write to us.</p>" + proj_html),
     ("past", "Select past research", past_html()),
     ("publications", "Publications", "<p>This list contains only publications from September 1, 2026, when the lab was founded.</p>" + pubs(LAB_PUBS)
      + f'<p style="margin-top:24px"><a class="btn" href="{PUBS_PAGE}">All publications by Prof. Sreehari</a></p>'),
-])
+], end=talks)
 
 # ---------------------------------------------------------------- Members
 pi_links = [("Personal site", PI_SITE), ("Google Scholar", "https://scholar.google.com/citations?view_op=search_authors&mauthors=Suhas+Sreehari"),
