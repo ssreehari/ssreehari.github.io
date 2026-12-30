@@ -11,8 +11,8 @@ EMAIL = "ssreehari@utep.edu"
 facts = [("Course", "ECE 4390 / 5390 / 6390 · 3 credits"), ("Term", "Spring 2027"), ("Meets", "Tuesday and Thursday, 9:00 to 10:20 am"),
          ("Room", "Classroom Building C304"), ("Computer labs", "Engineering Building E319"), ("Instructor", "Prof. Suhas Sreehari"), ("Office", "Engineering Building E315"),
          ("Final exam", f"{FINAL_DAY:%B} {FINAL_DAY.day}, {FINAL_TIME}"), ("Office hours", "To be announced in the first week"), ("Email", f'<a href="mailto:{EMAIL}">{EMAIL}</a>')]
-sections = [("outcomes","Learning outcomes"),("prereq","Prerequisites"),("assessment","Assessment test"),("syllabus","Syllabus"),("books","Reference books"),
-            ("why","Why study mathematics"),("great-houses","Great Houses"),("classes","Classes"),("system","The AI system"),("labs","Computer labs"),("trip","Field trip"),("homework","Homework"),("midterm","Midterm"),("final","Final project"),("policies","Policies")]
+sections = [("why","Why study mathematics"),("outcomes","Learning outcomes"),("prereq","Prerequisites"),("assessment","Assessment test"),("syllabus","Syllabus"),("books","Reference books"),
+            ("great-houses","Great Houses"),("classes","Classes"),("system","The AI system"),("labs","Computer labs"),("trip","Field trip"),("homework","Homework"),("midterm","Midterm"),("final","Final project"),("policies","Policies")]
 
 def soon(label="Posted soon"):
     return f'<span class="soon">{label}</span>'
@@ -337,6 +337,13 @@ main .slots .tp a{{color:var(--primary-color);text-decoration-color:var(--link-c
 
 <nav class="jump" aria-label="Course sections">{"".join(f'<a href="#{i}">{e(n)}</a>' for i, n in sections)}</nav>
 
+<h2 id="why">Why study mathematics in the age of AI</h2>
+<div class="why">
+<a href="files/why-study-mathematics.pdf"><img src="files/why-study-mathematics.png" width="850" height="1100" alt="The one-page report, Why study mathematics in the age of AI"></a>
+<div><p>AI can now solve many problems in mathematics, including some that had been open for decades. In this one-page report, I describe three recent breakthroughs and give five reasons to study mathematics, with examples.</p>
+<div class="mats"><a class="res" href="files/why-study-mathematics.pdf">Read the page (PDF)</a></div></div>
+</div>
+
 <h2 id="outcomes">Learning outcomes</h2>
 <p>After completing this course, you will be able to:</p>
 <ol class="outcomes">{"".join(f"<li>{e(o)}</li>" for o in outcomes)}</ol>
@@ -365,13 +372,6 @@ main .slots .tp a{{color:var(--primary-color);text-decoration-color:var(--link-c
 <h2 id="books">Reference books</h2>
 <p><mark>You do not need to buy a textbook.</mark> The main reading is a set of draft chapters from my book. The other books are for reference, and all of them except Strang's are free online.</p>
 <div class="books">{"".join(f'<div class="card{" main" if i == 0 else ""}">' + (f'<a class="t" href="{u}">{e(t)}</a>' if u else f'<span class="t">{e(t)}</span>') + f'<span class="m">{e(m)}</span><span>{e(d)}</span></div>' for i, (t, m, d, u) in enumerate(books))}</div>
-
-<h2 id="why">Why study mathematics in the age of AI</h2>
-<div class="why">
-<a href="files/why-study-mathematics.pdf"><img src="files/why-study-mathematics.png" width="850" height="1100" alt="The one-page report, Why study mathematics in the age of AI"></a>
-<div><p>AI can now solve many problems in mathematics, including some that had been open for decades. In this one-page report, I describe three recent breakthroughs and give five reasons to study mathematics, with examples.</p>
-<div class="mats"><a class="res" href="files/why-study-mathematics.pdf">Read the page (PDF)</a></div></div>
-</div>
 
 <h2 id="great-houses">The Great Houses project</h2>
 <p>I would like every one of my students to have someone to study with, and someone to ask. For this reason, I started the Great Houses project, which is part of all of my courses. You join one of four Houses, which meets every week as a study group, and everybody in it is your <strong>Housemate</strong>. If you miss a class, your Housemates give you the notes and go over them with you.</p>

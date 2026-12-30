@@ -6,8 +6,8 @@ title: Teaching
 permalink: /teaching/
 kicker: "Teaching"
 heading: "Teaching"
-intro: "I created the <a href='/great-houses/'>Great Houses</a> project for my students. Every student in my courses joins one of the four Houses, and all of the members of a House are Housemates. Housemates study together and help each other learn."
-lead: "I like to begin with a story or an example, and I give the formal definition once students have a feel for the idea. In my courses, students write code, work with real data, and practice with examples that get harder as we go."
+lead: "I want my students to learn how things work, and then to apply what they learn. I believe that, in the years ahead, the people who stand out and make a difference will be the ones who can open the hood and get their hands dirty. I also hope that every student will leave my courses ready to use their skills to make the planet a better place for all."
+lead2: "I created the <a href='/great-houses/'>Great Houses</a> project for my students. Every student in my courses joins one of the four Houses, and all of the members of a House are Housemates. Housemates study together and help each other learn."
 ---
 
 ## Current courses
@@ -24,6 +24,7 @@ lead: "I like to begin with a story or an example, and I give the formal definit
 <li>The <a href="/great-houses/mimir-cup/">Mímir Cup</a>, a competition between the Houses at the end of the semester, with bonus points for every student who takes part. The event is open to the public.</li>
 <li>An assessment test at the beginning and at the end of the semester, to measure what students have learned</li>
 </ul>
+<p>Please also read <a href="{{ '/teaching/math-for-ai/files/why-study-mathematics.pdf' | relative_url }}">Why study mathematics in the age of AI</a> (PDF).</p>
 <div class="editions">
 <a class="download-button" href="{{ '/teaching/math-for-ai/' | relative_url }}">Spring 2027</a>
 </div>
