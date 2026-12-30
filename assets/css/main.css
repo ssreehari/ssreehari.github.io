@@ -8,6 +8,8 @@
   --link:#E4D9EF; --link-line:#E4D9EF; --link-hover:#FFFFFF;
   --logo-ink:#F2F1EE; --logo-dot:var(--accent2);
   --topbg:rgba(28,29,32,.94); --lead:#DADBD8; --chev:.34; --chev-bar:.42;
+  --course:#2A2C30; --course-line:#3A3D42; --course-on:#2F2639; --course-line-on:#5A4675; --doodle:#D9C3F2; --doodle2:#9C74C9;
+  --old-btn:#3A3D42; --old-line:#4B4F55;
   color-scheme:dark;
 }
 *{box-sizing:border-box;min-width:0}
@@ -182,6 +184,9 @@ pre code{background:none;border:0;padding:0}
 .download-button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:600 15px Inter,sans-serif;text-decoration:none}
 .editions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 22px}
 .download-button:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+/* The first button is the newest edition, in purple. All older editions are light gray. */
+.editions .download-button:not(:first-child){background:var(--old-btn);border-color:var(--old-line);color:var(--ink);font-weight:500}
+.editions .download-button:not(:first-child):hover{background:var(--old-line);border-color:var(--old-line);color:var(--ink)}
 .contact-box{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:1.5em 0}
 .contact-box p:last-child{margin-bottom:0}
 .publications-list{display:grid;gap:14px}
@@ -223,6 +228,8 @@ html.paper footer .social{display:none}
   --link:#440A71; --link-line:#440A71; --link-hover:#1C1D20;
   --logo-ink:#26282B; --topbg:rgba(255,255,255,.94); --lead:#2A2B2E;
   --chev:.14; --chev-bar:.17;
+  --course:#F3F3F2; --course-line:#DEDEDA; --course-on:#F3EAFB; --course-line-on:#D3BCEB; --doodle:#440A71; --doodle2:#A67FD0;
+  --old-btn:#E6E6E3; --old-line:#D2D2CE;
   color-scheme:light;
 }
 [data-theme="light"] .band.alt .card,[data-theme="light"] .band.alt .topics li{background:#FFFFFF}
@@ -372,3 +379,20 @@ a.block .go::after{content:" →"}
 .secnav a[aria-current=page]{background:var(--accent);color:#fff}
 @media(max-width:760px){.secnav .wrap{gap:6px;padding-top:10px;padding-bottom:12px}.secnav a,.secnav a:first-child{margin:0;min-height:38px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px}.secnav a[aria-current=page]{border-color:var(--accent)}}
 @media print{.secnav,.nextprev,.toc{display:none!important}}
+
+/* the card of a course, with a picture on the right. The card is light gray, and it becomes light purple under the mouse. */
+.course{display:flex;align-items:center;gap:34px;margin:30px 0 26px;padding:26px 30px;border-radius:16px;border:1px solid var(--course-line);background:var(--course);transition:background-color .2s,border-color .2s}
+.course:hover,.course:focus-within{--course:var(--course-on);--course-line:var(--course-line-on)}
+.band.alt .course{background:var(--course)}
+.course-text{flex:1 1 0}
+.course h4{font:700 21px/1.25 Montserrat,Inter,sans-serif;color:var(--accent-text);margin:0 0 4px}
+.course .codes{margin:0 0 14px;color:var(--muted)}
+.course .editions{margin:18px 0 0}
+.prose .course li::marker{color:var(--doodle2)}
+.doodle{flex:0 0 34%;max-width:330px;height:auto}
+.doodle .d{fill:none;stroke:var(--doodle);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.doodle .hv{stroke-width:3.4}
+.doodle .lt{stroke:var(--doodle2);stroke-width:2}
+.doodle .pp{fill:var(--course);transition:fill .2s}
+.doodle .fl{fill:var(--doodle2);stroke-width:1.8}
+@media(max-width:760px){.course{flex-direction:column;align-items:stretch;gap:20px;padding:22px 20px}.course-text{flex:none}.doodle{flex:none;width:min(100%,290px);align-self:center}}
