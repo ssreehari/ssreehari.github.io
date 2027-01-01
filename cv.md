@@ -10,7 +10,6 @@ button_url: "/assets/CV_Sreehari_December_2026.pdf"
 ---
 
 **Contact:**  
-Phone: +1 (865) 985-1885  
 Email: ssreehari@utep.edu  
 Web: [ssreehari.github.io](https://ssreehari.github.io)
 

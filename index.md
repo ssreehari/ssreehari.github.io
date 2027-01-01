@@ -3,7 +3,7 @@ layout: default
 title: Home
 permalink: /
 heading: "Suhas Sreehari"
-lead: "Assistant Professor of Electrical and Computer Engineering<br>CICI Lab: Computational Intelligence for <em>Collective</em> Impact<br>The University of Texas at El Paso"
+lead: 'Assistant Professor of <a href="https://www.utep.edu/engineering/ece/">Electrical and Computer Engineering</a><br>Director, Computational Intelligence for <em>Collective</em> Impact (CICI) Lab<br><a href="https://www.utep.edu/">The University of Texas at El Paso</a>'
 photo: true
 ---
 
@@ -33,8 +33,7 @@ During my PhD, I co-developed the **Plug-and-Play Priors** framework. It is used
 ## Contact
 
 **Email**: ssreehari [at] utep [dot] edu  
-**Office**: Engineering Building E315, The University of Texas at El Paso, El Paso, TX  
-**Phone**: +1 865-985-1885
+**Office**: Engineering Building E315, The University of Texas at El Paso, El Paso, TX
 
 <p class="inline-links">
   <a href="{{ site.google_scholar }}" target="_blank" rel="noopener">Google Scholar</a> ·

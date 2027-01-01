@@ -421,8 +421,8 @@ def buttons(links):
 
 # Each piece of software has a block on the Resources page and a page of its own: file, name, status, one sentence, page content.
 SOFTWARE = [
-    ("cici-slides.html", "CICI Slides", "Version 2.6", "A LaTeX theme for research talks, lectures, and handouts.",
-     buttons([("Download (.zip)", RES + "cici-slides-v2.6.zip"), ("User manual (PDF)", RES + "cici-slides-manual.pdf")])
+    ("cici-slides.html", "CICI Slides", "Version 2.7", "A LaTeX theme for research talks, lectures, and handouts.",
+     buttons([("Download (.zip)", RES + "cici-slides-v2.7.zip"), ("User manual (PDF)", RES + "dog-n-pony-manual.pdf")])
      + "<p>We use CICI Slides in the lab for research talks, lectures, and handouts. It is built on Beamer, so you can still use <code>\\pause</code>, overlays and frames from your old Beamer slides. "
        "Prof. Sreehari based the look on the slides he makes for his own research talks.</p>"
        "<p>You can explain the parts of an equation, draw boxes and arrows, stack images, add videos and quizzes, and print citations at the bottom of a slide. The default color is deep purple, and you can change it.</p>"
@@ -445,7 +445,10 @@ SOFTWARE = [
 \\slidevideo[button, at={20,85}, label={Watch the owl}]{owl.mp4}
 \\slideaudio[at={80,85}, label={Hear the owl}]{owl.mp3}
 \\slideaudio[background, slides=3, volume=40]{rain.mp3}</code></pre>
-<p>They play in the slides app and in the web page from <code>cici-present.py</code>. In a PDF viewer, a click opens the file in another program if the viewer allows it. Please keep the files in the same place beside the PDF.</p>
+<p>They play in our app dog n pony and in the web page from <code>cici-present.py</code>. In a PDF viewer, a click opens the file in another program if the viewer allows it. Please keep the files in the same place beside the PDF.</p>
+<h2>Post-its</h2>
+<p>A post-it is a note for yourself on a slide. It is not in the PDF, unless you write <code>\\showpostits</code> in the preamble.</p>
+<pre><code>\\postit[at={70,12}, color=pink]{Ask for a better picture}</code></pre>
 <h2>Color of the slides</h2>
 <p>Each slide, or the whole deck, can have another color in the background. Every color comes in a light and in a very dark version, and the text changes with it.</p>
 <pre><code>\\usetheme[background=light blue]{cici}
@@ -453,7 +456,7 @@ SOFTWARE = [
 <h2>Papers and equations when you hover</h2>
 <p>If you write <code>\\hover</code> before a citation or a reference to an equation, the slide shows the paper or the equation while the mouse is on it. When the mouse leaves, it disappears.</p>
 <pre><code>We follow \\hover\\cite{sreehari2016} and use \\hover\\eqref{eq:map}.</code></pre>
-<p>This works in the slides app. We also made it for Adobe Acrobat, but we have not tested it there yet. Most other PDF viewers do not have this action. For them, <code>python3 cici-present.py talk.pdf</code> makes a web page from which you can present in any browser.</p>
+<p>This works in our app dog n pony. We also made it for Adobe Acrobat, but we have not tested it there yet. Most other PDF viewers do not have this action. For them, <code>python3 cici-present.py talk.pdf</code> makes a web page from which you can present in any browser.</p>
 <h2>Getting started</h2>
 <ol class="plain">
 <li>Install a full TeX distribution, such as TeX Live, MacTeX, or MiKTeX.</li>
@@ -487,18 +490,22 @@ SOFTWARE = [
 
 \\end{document}</code></pre>
 <p>You will find every option and command in the manual. If you find a problem, please write to <a href="mailto:""" + EMAIL + """">""" + EMAIL + "</a>.</p>"),
-    ("cici-slides-app.html", "CICI Slides app", "Version 1.7", "An app for LaTeX slides on Windows, Mac, and Linux.",
-     buttons([("Windows (.exe)", RES + "CICI-Slides-Windows.exe"), ("Mac (.dmg)", RES + "CICI-Slides-Mac.dmg"), ("Ubuntu, Debian (.deb)", RES + "cici-slides.deb"), ("Fedora (.rpm)", RES + "cici-slides.rpm")])
-     + '<img class="wide" src="assets/slides-app.png" alt="The app with the list of slides, one slide, and its LaTeX." loading="lazy">'
-     "<p>In the app, you see each slide as LaTeX typesets it. You click on a text, an equation, or a picture, and change it on the slide. The app writes the LaTeX for you. A deck is an ordinary LaTeX file, so you can also edit it with any other program, and you can go back to the file at any time. The app has its own window on all three systems, and it saves your deck every two minutes.</p>"
+    ("dog-n-pony.html", "dog n pony", "Version 1.8", "An app for LaTeX slides on Windows, Mac, and Linux.",
+     '<img src="assets/dog-n-pony.svg" alt="The logo of dog n pony: a dog and a pony rest against each other." width="250" height="194" style="display:block;background:#fff;border-radius:22px;padding:22px 26px 0;margin:0 0 22px;box-sizing:content-box;max-width:100%">'
+     + buttons([("Windows (.exe)", RES + "Dog-n-Pony-Windows.exe"), ("Mac (.dmg)", RES + "Dog-n-Pony-Mac.dmg"), ("Ubuntu, Debian (.deb)", RES + "dog-n-pony.deb"), ("Fedora (.rpm)", RES + "dog-n-pony.rpm"), ("User manual (PDF)", RES + "dog-n-pony-manual.pdf")])
+     + '<img class="wide" src="assets/dog-n-pony-simple.png" alt="The simple interface, with the list of slides at the left, one slide with an owl and a mouse, and the options of a list at the right." loading="lazy">'
+     "<p>With dog n pony, you can make slides in LaTeX by pointing and typing. You see each slide as LaTeX typesets it, and you change a text, an equation, or a picture on the slide itself. A deck is an ordinary LaTeX file, so you can also edit it with any other program, and you can go back to the file at any time. The app has its own window on all three systems, and it saves your deck every two minutes.</p>"
      "<p>You can start with a blank deck, or open a Beamer deck that you already have. If you only have a PDF, the app makes a new deck in which each page is a picture. You can write and draw on these pages, and add new slides.</p>"
-     "<p>You can also place doodles, handwriting, shapes, and arrows on a slide with the mouse, and change them later. You can add sound and video, choose the color of the slides, and use your own logo. When you present, a paper or an equation appears while the mouse is on its reference.</p>"
+     "<p>You can place doodles, handwriting, shapes, and arrows on a slide, and group them. You can add sound and video, choose the color of the slides, and use your own logo. Post-its are notes for yourself. They do not appear when you present, and you can choose whether to include them in a PDF or a web page.</p>"
+     "<h2>Two interfaces</h2><p>The picture above is the simple interface, and it also has dark colors. In the settings, you can change to the cockpit, which looks like the flight deck of a space shuttle and has all controls in view.</p>"
+     '<img class="wide" src="assets/dog-n-pony-cockpit.png" alt="The cockpit, with lamps and displays at the top, switches at the right, and keys for the background, the zoom, and presenting at the bottom." loading="lazy">'
      "<h2>Installing the app</h2><ul class=\"plain\"><li><b>Windows 10 or later:</b> Open the .exe file. If Windows shows a blue window, choose More info, and then Run anyway. The app is then in the Start menu.</li>"
      "<li><b>Mac with macOS 11 or later:</b> Open the .dmg file, and drag the app into Applications. If macOS says that it cannot check the app, open System Settings, go to Privacy &amp; Security, and choose Open Anyway.</li>"
-     "<li><b>Ubuntu and Debian:</b> Run <code>sudo apt install ./cici-slides.deb</code> in the folder with the file. This also installs LaTeX. It is a large download, so the first installation can take half an hour or longer.</li>"
-     "<li><b>Fedora:</b> Run <code>sudo dnf install ./cici-slides.rpm</code> in the folder with the file.</li></ul>"
-     "<p>The messages on Windows and Mac appear because our installers do not have a paid certificate. On Windows and Mac, you also need LaTeX, such as MiKTeX, TeX Live, or MacTeX, to see the slides.</p>"
+     "<li><b>Ubuntu and Debian:</b> Run <code>sudo apt install ./dog-n-pony.deb</code> in the folder with the file. This also installs LaTeX. It is a large download, so the first installation can take half an hour or longer.</li>"
+     "<li><b>Fedora:</b> Run <code>sudo dnf install ./dog-n-pony.rpm</code> in the folder with the file.</li></ul>"
+     "<p>The messages on Windows and Mac appear because our installers do not have a paid certificate. On Windows and Mac, you also need LaTeX, such as MiKTeX, TeX Live, or MacTeX, to see the slides. Older versions of this app had the name CICI Slides.</p>"
      "<p>We have tested the app on Ubuntu. We have not seen this version on a Mac, a Windows computer, or Fedora yet, so please tell us how it works for you. If the window cannot open, the app opens in your browser.</p>"
+     "<p>Prof. Sreehari made the app.</p>"
      f'<p>If something does not work, please write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>'),
 ]
 def soft_block(f, name, status, line):
@@ -533,7 +540,6 @@ contact = hero("Contact", "Get in touch",
                "Write to Prof. Sreehari about collaboration, joining the lab, or the courses.", stripes=False)
 contact += band('<div class="grid">'
                 f'<div class="card"><h3>Prof. Suhas Sreehari</h3><p class="contact-line"><a href="mailto:{EMAIL}">{EMAIL}</a></p>'
-                '<p class="contact-line">+1 865-985-1885</p>'
                 '<p>Engineering Building E315<br>The University of Texas at El Paso<br>500 W University Ave, El Paso, TX 79968</p>'
                 '<p class="muted">Office hours by appointment. Spring 2027 hours will be posted here.</p></div>'
                 '<div class="card"><h3>Prospective students</h3>'
