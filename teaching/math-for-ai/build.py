@@ -444,7 +444,7 @@ main .slots .tp a{{color:var(--primary-color);text-decoration-color:var(--link-c
 <ul class="slots">
 <li><span class="wk">Brief</span><span class="nt">What to build, test, write, and turn in</span><a class="res" href="files/final-project/final-project.pdf">Project description</a></li>
 <li><span class="wk">Paper</span><span class="nt">CICI Lab Technical Writing Framework</span><a class="res" href="files/final-project/cici-lab-writing-framework.pdf">Framework</a><a class="res" href="files/primers/latex-starter.zip">LaTeX starter</a></li>
-<li><span class="wk">Slides</span><span class="nt">CICI Slides</span><a class="res" href="/assets/resources/cici-slides-v2.5.zip">Theme (.zip)</a><a class="res" href="/assets/resources/cici-slides-manual.pdf">Manual</a></li>
+<li><span class="wk">Slides</span><span class="nt">CICI Slides</span><a class="res" href="/assets/resources/cici-slides-v2.6.zip">Theme (.zip)</a><a class="res" href="/assets/resources/cici-slides-manual.pdf">Manual</a></li>
 <li><span class="wk">Dates</span><span class="nt">Proposal, one paragraph, {short_date(PROPOSAL)}<br>Code, before class, {short_date(CODE)}<br>Paper and slides, {short_date(PAPER)}, at noon<br>Presentation and oral final exam, {short_date(FINAL_DAY)}</span></li>
 </ul>
 
