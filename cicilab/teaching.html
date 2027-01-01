@@ -1,3 +1,7 @@
+---
+layout: null
+permalink: /cicilab/teaching.html
+---
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -13,8 +17,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:ital,wght@0,200;0,600;0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
-<script src="../assets/js/daylight.js?v=202612301226"></script>
-<link rel="stylesheet" href="assets/style.css?v=202612301226">
+<script src="../assets/js/daylight.js?v=202612311113"></script>
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="assets/style.css?v=202612311113">
+<style>.card.course,.band.alt .card.course{padding:26px 30px;border-radius:16px;background:var(--course)}@media(max-width:760px){.card.course{padding:22px 20px}}</style>
 </head>
 <body>
 <div class="paperbar" role="region" aria-label="Print version">
@@ -30,11 +36,18 @@
 </div>
 </div></header>
 <main>
-<section class="hero" style="position:relative;overflow:hidden"><div class="wrap">
-<p class="kicker">Teaching</p>
-<h1>Courses</h1>
-<p class="lead">Course pages and syllabi are on Prof. Sreehari's personal site.</p>
-</div></section><section class="band"><div class="wrap"><h2>Current course</h2><div class="grid"><article class="card"><span class="tag">ECE 4390 / 5390 / 6390</span><h3>Mathematics for Artificial Intelligence</h3><p>A graduate-level course open to upper-level undergraduates and graduate students, and an ECE elective. It has four computer labs, two open-notes midterms of which the higher score counts, a final presentation with an oral exam, and one field trip. Some of the classes are outdoors, and at the end of the semester, the students compete in the Mímir Cup. By the end of the course, students should be able to speak mathematics fluently.</p><p class="editions"><a class="btn" href="https://ssreehari.github.io/teaching/math-for-ai/">Spring 2027</a></p></article></div></div></section><section class="band alt"><div class="wrap"><h2>Earlier teaching</h2><ul class="clean"><li><span class="year">2020</span><b>Learning to Teach Machines</b> · <span class="muted">Wells Fargo, corporate education</span></li><li><span class="year">Fall 2013</span><b>ECE 637: Digital Image Processing (graduate teaching assistant)</b> · <span class="muted">Purdue University</span></li><li><span class="year">Spring 2013</span><b>MA 153: Algebra (sole instructor)</b> · <span class="muted">Purdue University</span></li><li><span class="year">Fall 2012</span><b>MA 165: Calculus (teaching assistant)</b> · <span class="muted">Purdue University</span></li><li><span class="year">2011</span><b>ELEC 8550: Computer Arithmetic (graduate teaching assistant)</b> · <span class="muted">University of Windsor</span></li><li><span class="year">2011</span><b>Electrical engineering laboratories</b> · <span class="muted">University of Windsor</span></li></ul><p style="margin-top:20px"><a href="https://ssreehari.github.io/teaching/">All teaching on Prof. Sreehari's site</a></p></div></section>
+{% assign source = site.pages | where: "url", "/teaching/" | first %}{% capture text %}{% include teaching-text.md %}{% endcapture %}{% assign text = text | markdownify %}
+<section class="hero" style="position:relative;overflow:hidden"><div class="stripes" aria-hidden="true" style="position:absolute;top:0;right:0;bottom:0;width:min(46%,560px);overflow:hidden"><svg viewBox="0 0 700 900" preserveAspectRatio="xMaxYMin slice" width="100%" height="100%" style="fill:var(--accent2)"><path d="M76 -11l25 -25 -93 -93 -142 142 25 25 117 -117zM76 187l25 -25 -93 -93 -142 142 25 25 117 -117zM8 465l-142 142 25 25 117 -117 68 68 25 -25zM8 663l-142 142 25 25 117 -117 68 68 25 -25zM8 861l-142 142 25 25 117 -117 68 68 25 -25zM274 -11l25 -25 -93 -93 -142 142 25 25 117 -117zM8 -30l-93 93 25 25 68 -68 117 117 25 -25zM274 187l25 -25 -93 -93 -142 142 25 25 117 -117zM206 168l-93 93 25 25 68 -68 117 117 25 -25zM8 168l-93 93 25 25 68 -68 117 117 25 -25zM8 267l-142 142 25 25 117 -117 68 68 25 -25zM206 267l-142 142 25 25 117 -117 68 68 25 -25zM138 484l68 -68 117 117 25 -25 -142 -142 -93 93zM8 366l-93 93 25 25 68 -68 117 117 25 -25zM206 465l-142 142 25 25 117 -117 68 68 25 -25zM138 682l68 -68 117 117 25 -25 -142 -142 -93 93zM8 564l-93 93 25 25 68 -68 117 117 25 -25zM206 663l-142 142 25 25 117 -117 68 68 25 -25zM206 762l-93 93 25 25 68 -68 117 117 25 -25zM8 762l-93 93 25 25 68 -68 117 117 25 -25zM206 861l-142 142 25 25 117 -117 68 68 25 -25zM404 -129l-142 142 25 25 117 -117 68 68 25 -25zM206 -30l-93 93 25 25 68 -68 117 117 25 -25zM404 -30l-93 93 25 25 68 -68 117 117 25 -25zM262 211l25 25 117 -117 68 68 25 -25 -93 -93zM336 286l68 -68 117 117 25 -25 -142 -142 -93 93zM472 385l25 -25 -93 -93 -142 142 25 25 117 -117zM404 366l-93 93 25 25 68 -68 117 117 25 -25zM472 583l25 -25 -93 -93 -142 142 25 25 117 -117zM404 564l-93 93 25 25 68 -68 117 117 25 -25zM472 781l25 -25 -93 -93 -142 142 25 25 117 -117zM404 762l-93 93 25 25 68 -68 117 117 25 -25zM472 979l25 -25 -93 -93 -142 142 25 25 117 -117zM460 13l25 25 117 -117 68 68 25 -25 -93 -93zM602 -30l-93 93 25 25 68 -68 117 117 25 -25zM602 69l-142 142 25 25 117 -117 68 68 25 -25zM602 168l-93 93 25 25 68 -68 117 117 25 -25zM602 267l-142 142 25 25 117 -117 68 68 25 -25zM602 366l-93 93 25 25 68 -68 117 117 25 -25zM602 465l-142 142 25 25 117 -117 68 68 25 -25zM602 564l-93 93 25 25 68 -68 117 117 25 -25zM602 663l-142 142 25 25 117 -117 68 68 25 -25zM602 762l-93 93 25 25 68 -68 117 117 25 -25zM460 1003l25 25 117 -117 68 68 25 -25 -93 -93zM683 38l117 -117 149 149 0 -51 -149 -148 -142 142zM800 69l-142 142 25 25 117 -117 149 149 0 -51zM800 267l-142 142 25 25 117 -117 149 149 0 -51zM800 465l-142 142 25 25 117 -117 149 149 0 -51zM800 663l-142 142 25 25 117 -117 149 149 0 -51zM800 861l-142 142 25 25 117 -117 149 149 0 -51z"/></svg></div><div class="wrap">
+<p class="kicker">{{ source.kicker }}</p>
+<h1>{{ source.heading }}</h1>
+<p class="lead">{{ source.lead }}</p>
+<p class="lead">{{ source.lead2 }}</p>
+</div></section>
+{% assign chunks = text | split: "<h2" %}
+{% for chunk in chunks %}{% assign t = chunk | strip %}{% if t != "" %}
+<section class="band{% cycle '', ' alt' %}"><div class="wrap prose">{% unless forloop.first %}<h2{% endunless %}{{ chunk }}</div></section>
+{% endif %}{% endfor %}
+
 </main>
 <footer><div class="wrap">
 <span>CICI Lab · Department of Electrical and Computer Engineering · The University of Texas at El Paso</span>
@@ -51,6 +64,6 @@
 </div>
 </div>
 </div>
-<script src="assets/site.js?v=202612301226"></script>
+<script src="assets/site.js?v=202612311113"></script>
 </body>
 </html>

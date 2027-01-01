@@ -100,7 +100,7 @@ Siemens Healthineers, Princeton, NJ
 **Graduate Research Assistant** (Jan 2013–Apr 2017)  
 Purdue University, West Lafayette, IN  
 
-- Developed Plug-and-Play Priors algorithm
+- Co-developed the Plug-and-Play Priors algorithm
 - Created reconstruction algorithms for super-resolution, electron tomography, electron microscopy, and high-speed laser microscopy
 - Invented rotationally-invariant non-local means denoising
 - Funded by US Air Force Research and MURI

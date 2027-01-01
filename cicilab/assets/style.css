@@ -263,3 +263,4 @@ html.paper .la{fill:#440A71}html.paper .lb{fill:#7B3DB3}html.paper .lc{fill:#C3A
 .fold li{margin-bottom:.35em}
 .fold li::marker{color:var(--accent2)}
 .fold h3{margin:1.4em 0 .5em}
+.band img.wide{display:block;width:100%;max-width:900px;height:auto;border:1px solid var(--line);border-radius:8px;margin:18px 0}

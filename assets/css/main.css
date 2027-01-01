@@ -43,6 +43,7 @@ p{margin:0 0 1em}
 /* hero */
 .hero{position:relative;background:var(--panel);border-bottom:1px solid var(--line);overflow:hidden}
 .hero .wrap{position:relative;z-index:1;padding-top:64px;padding-bottom:64px}
+.hero p.oldname{margin:-6px 0 14px;font-size:clamp(17px,2vw,20px);font-weight:600;color:var(--accent-text)}.oldname [lang]{font-style:italic}
 .hero p.lead{font-size:clamp(17px,2vw,20px);max-width:84ch;color:var(--lead)}
 .hero .stripes{position:absolute;inset:0 0 0 auto;width:min(46%,560px);opacity:var(--chev);pointer-events:none}
 .hero .stripes svg{width:100%;height:100%}

@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:ital,wght@0,200;0,600;0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
-<script src="../assets/js/daylight.js?v=202612301226"></script>
-<link rel="stylesheet" href="assets/style.css?v=202612301226">
+<script src="../assets/js/daylight.js?v=202612311607"></script>
+<link rel="stylesheet" href="assets/style.css?v=202612311607">
 </head>
 <body>
 <div class="paperbar" role="region" aria-label="Print version">
@@ -34,13 +34,25 @@
 <p class="kicker"><a href="resources.html#software">Software</a></p>
 <h1>CICI Slides</h1>
 <p class="lead">A LaTeX theme for research talks, lectures, and handouts.</p>
-</div></section><section class="band"><div class="wrap"><p class="soft-links"><a class="btn" href="https://ssreehari.github.io/assets/resources/cici-slides-v2.2.zip">Download (.zip)</a><a class="btn ghost" href="https://ssreehari.github.io/assets/resources/cici-slides-manual.pdf">User manual (PDF)</a></p><p>We use CICI Slides in the lab for research talks, lectures, and handouts. It is built on Beamer, so you can still use <code>\pause</code>, overlays and frames from your old Beamer slides. Prof. Sreehari based the look on the slides he makes for his own research talks.</p><p>You can explain the parts of an equation, draw boxes and arrows, stack images, add videos and quizzes, and print citations at the bottom of a slide. The default color is deep purple, and you can change it.</p></div></section><section class="band alt"><div class="wrap"><h2>Three looks</h2><div class="grid"><div class="card look"><a href="https://ssreehari.github.io/assets/resources/demo.pdf"><img src="assets/slides-standard.png" alt="Standard look, sample page" loading="lazy"></a><h3>Standard</h3><p><code>look=standard</code></p><p>For research talks, lectures, and group meetings. You get this look if you do not choose one.</p><p><a href="https://ssreehari.github.io/assets/resources/demo.pdf">See the sample (PDF)</a></p></div><div class="card look"><a href="https://ssreehari.github.io/assets/resources/demo-plenary.pdf"><img src="assets/slides-plenary.png" alt="Plenary look, sample page" loading="lazy"></a><h3>Plenary</h3><p><code>look=plenary</code></p><p>For keynote-style talks, with dark slides and large centered type.</p><p><a href="https://ssreehari.github.io/assets/resources/demo-plenary.pdf">See the sample (PDF)</a></p></div><div class="card look"><a href="https://ssreehari.github.io/assets/resources/demo-handout.pdf"><img src="assets/slides-handout.png" alt="Handout look, sample page" loading="lazy"></a><h3>Handout</h3><p><code>look=handout</code></p><p>For pages to read later, with a cover page and three columns.</p><p><a href="https://ssreehari.github.io/assets/resources/demo-handout.pdf">See the sample (PDF)</a></p></div></div></div></section><section class="band"><div class="wrap"><h2>Getting started</h2>
+</div></section><section class="band"><div class="wrap"><p class="soft-links"><a class="btn" href="https://ssreehari.github.io/assets/resources/cici-slides-v2.5.zip">Download (.zip)</a><a class="btn ghost" href="https://ssreehari.github.io/assets/resources/cici-slides-manual.pdf">User manual (PDF)</a></p><p>We use CICI Slides in the lab for research talks, lectures, and handouts. It is built on Beamer, so you can still use <code>\pause</code>, overlays and frames from your old Beamer slides. Prof. Sreehari based the look on the slides he makes for his own research talks.</p><p>You can explain the parts of an equation, draw boxes and arrows, stack images, add videos and quizzes, and print citations at the bottom of a slide. The default color is deep purple, and you can change it.</p></div></section><section class="band alt"><div class="wrap"><h2>Three looks</h2><div class="grid"><div class="card look"><a href="https://ssreehari.github.io/assets/resources/demo.pdf"><img src="assets/slides-standard.png" alt="Standard look, sample page" loading="lazy"></a><h3>Standard</h3><p><code>look=standard</code></p><p>For research talks, lectures, and group meetings. You get this look if you do not choose one.</p><p><a href="https://ssreehari.github.io/assets/resources/demo.pdf">See the sample (PDF)</a></p></div><div class="card look"><a href="https://ssreehari.github.io/assets/resources/demo-plenary.pdf"><img src="assets/slides-plenary.png" alt="Plenary look, sample page" loading="lazy"></a><h3>Plenary</h3><p><code>look=plenary</code></p><p>For keynote-style talks, with dark slides and large centered type.</p><p><a href="https://ssreehari.github.io/assets/resources/demo-plenary.pdf">See the sample (PDF)</a></p></div><div class="card look"><a href="https://ssreehari.github.io/assets/resources/demo-handout.pdf"><img src="assets/slides-handout.png" alt="Handout look, sample page" loading="lazy"></a><h3>Handout</h3><p><code>look=handout</code></p><p>For pages to read later, with a cover page and three columns.</p><p><a href="https://ssreehari.github.io/assets/resources/demo-handout.pdf">See the sample (PDF)</a></p></div></div></div></section><section class="band"><div class="wrap"><h2>Doodles</h2>
+<img class="wide" src="assets/slides-doodles.png" alt="A slide with a doodle of a telescope, an owl, and two stars." loading="lazy">
+<p>The theme has a catalog of 984 hand-drawn pictures, such as animals, laboratory equipment, monuments, and maps. It also has handwriting, shapes, and arrows. A Python script puts the pictures together, without AI and without the internet.</p>
+<pre><code>\doodle[height=15mm]{koala}
+\handwrite[size=20pt, angle=-5]{We **love** x^{2}}
+\doodles{telescope 72,80 38; owl 90,80 18; arrow 60,40 70,45 text "look up"}</code></pre>
+<p>The last command draws on top of the whole slide. Each drawing has a place, from 0,0 at the top left to 100,100 at the bottom right, and a height in percent of the slide. Please compile with <code>-shell-escape</code>, so that LaTeX can start the script.</p>
+</div></section><section class="band alt"><div class="wrap"><h2>Papers and equations when you hover</h2>
+<p>If you write <code>\hover</code> before a citation or a reference to an equation, the slide shows the paper or the equation while the mouse is on it. When the mouse leaves, it disappears.</p>
+<pre><code>We follow \hover\cite{sreehari2016} and use \hover\eqref{eq:map}.</code></pre>
+<p>This works in the slides app. We also made it for Adobe Acrobat, but we have not tested it there yet. Most other PDF viewers do not have this action. For them, <code>python3 cici-present.py talk.pdf</code> makes a web page from which you can present in any browser.</p>
+</div></section><section class="band"><div class="wrap"><h2>Getting started</h2>
 <ol class="plain">
 <li>Install a full TeX distribution, such as TeX Live, MacTeX, or MiKTeX.</li>
-<li>Unzip the theme, and put <code>beamerthemecici.sty</code> in the folder with your slides.</li>
+<li>Unzip the theme, and put your slides into this folder.</li>
+<li>For the doodles, you also need Python 3.8 or later.</li>
 <li>Compile with LuaLaTeX or XeLaTeX. Do this at least twice, because the labels on equations and the arrows are only in the right place after the second run.</li>
 </ol>
-<pre><code>latexmk -lualatex talk.tex</code></pre>
+<pre><code>latexmk -lualatex -shell-escape talk.tex</code></pre>
 <p>Here is a short example. For a longer one, open <code>starter.tex</code> in the zip file.</p>
 <pre><code>\documentclass[aspectratio=169,9pt]{beamer}
 \usetheme[logo=first]{cici}
@@ -81,6 +93,6 @@
 </div>
 </div>
 </div>
-<script src="assets/site.js?v=202612301226"></script>
+<script src="assets/site.js?v=202612311607"></script>
 </body>
 </html>

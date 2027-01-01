@@ -13,7 +13,7 @@ I am an Assistant Professor of Electrical and Computer Engineering at The Univer
 
 I work on multimodal learning and inference, optimization, machine learning, small language and reasoning models, and computational imaging. You can read about my [current and past research]({{ '/research/' | relative_url }}).
 
-During my PhD, I developed the **Plug-and-Play Priors** framework. It is used in more than 100 research laboratories and in the fingerprint sensors of Samsung Galaxy phones.
+During my PhD, I co-developed the **Plug-and-Play Priors** framework. It is used in more than 100 research laboratories and in the fingerprint sensors of Samsung Galaxy phones.
 
 <div class="contact-box">
   <p><strong>Prospective students:</strong> I am recruiting <mark>two PhD students</mark> to start in 2027, as well as junior and senior undergraduates at UTEP. Please read <a href="{{ site.lab_url | relative_url }}apply.html">how to apply</a> on the CICI Lab site.</p>

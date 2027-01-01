@@ -224,7 +224,7 @@ PUBS_PAGE = PI_SITE + "/research/publications/"
 PAST = [
     ("Plug-and-Play (PnP) Priors",
      "To reconstruct an image from few measurements, we need to know something about what the image should look like. For many of the best denoisers, nobody has written this down as a probability model. "
-     "With PnP, we use the denoiser itself. Prof. Sreehari developed PnP during his PhD at Purdue. It is used in more than 100 research labs and in the fingerprint sensors of Samsung Galaxy phones. "
+     "With PnP, we use the denoiser itself. Prof. Sreehari co-developed PnP during his PhD at Purdue. It is used in more than 100 research labs and in the fingerprint sensors of Samsung Galaxy phones. "
      "This work received the SIAM Imaging Sciences Best Paper Prize (2020) and the IEEE Signal Processing Society Young Author Best Paper Award (2018).",
      [("sreehari2016plug", "2016"), ("sreehari2017multi", "2017")]),
     ("Consensus Equilibrium (CE)",
@@ -328,37 +328,27 @@ undergrads = [
 members = hero("Members", "People of the CICI Lab",
                "The lab began at UTEP in 2026. We have two undergraduate researchers, and we work with collaborators at UTEP and other institutions.", stripes=False)
 members += band('<div class="people"><h2>Director</h2>'
-    + member("Suhas Sreehari", "Prof. Sreehari is an Assistant Professor in the Department of Electrical and Computer Engineering. He works on small language and reasoning models, multimodal learning, and computational imaging. During his PhD, he developed the Plug-and-Play Priors framework.", pi_links, title="Prof. Suhas Sreehari")
+    + member("Suhas Sreehari", "Prof. Sreehari is an Assistant Professor in the Department of Electrical and Computer Engineering. He works on small language and reasoning models, multimodal learning, and computational imaging. During his PhD, he co-developed the Plug-and-Play Priors framework.", pi_links, title="Prof. Suhas Sreehari")
     + "<h2>PhD Students</h2>" + "".join(member(*p) for p in phd)
     + member("Open positions", "We are looking for two PhD students with strong mathematics. Please read how to apply before you write to us.", [("How to apply", "apply.html")], title="Two open positions", initials="+2")
     + "<h2>Undergraduate Researchers</h2>" + "".join(member(*p) for p in undergrads) + "</div>")
 members += band('<h2>Past mentees</h2><p class="muted">People Prof. Sreehari mentored before the CICI Lab began.</p><ul class="clean">' + "".join(
     f'<li><b>{e(n)}</b> · <span class="muted">{e(r)}</span><br>{e(t)}</li>' for n, r, t in mentees) + "</ul>", alt=True)
+# A collapsed list. To add a person, add the name here.
+past_collaborators = ["Charles Bouman", "Brendt Wohlberg", "Garth Simpson", "Lawrence Drummy", "Jeff Simmons"]
+members += band('<details class="fold"><summary><h2>Past collaborators</h2></summary><ul class="clean">' + "".join(f"<li>{e(n)}</li>" for n in past_collaborators) + "</ul></details>", id="past-collaborators")
 
 # ---------------------------------------------------------------- Teaching
-# One entry for each course. The last part is the list of editions, with the newest first. For a new edition, add its semester and its address.
-current = [
-    ("ECE 4390 / 5390 / 6390", "Mathematics for Artificial Intelligence",
-     "A graduate-level course open to upper-level undergraduates and graduate students, and an ECE elective. It has four computer labs, two open-notes midterms of which the higher score counts, "
-     "a final presentation with an oral exam, and one field trip. Some of the classes are outdoors, and at the end of the semester, the students compete in the Mímir Cup. "
-     "By the end of the course, students should be able to speak mathematics fluently.", [("Spring 2027", TEACH + "math-for-ai/")]),
-]
-past = [
-    ("2020", "Learning to Teach Machines", "Wells Fargo, corporate education"),
-    ("Fall 2013", "ECE 637: Digital Image Processing (graduate teaching assistant)", "Purdue University"),
-    ("Spring 2013", "MA 153: Algebra (sole instructor)", "Purdue University"),
-    ("Fall 2012", "MA 165: Calculus (teaching assistant)", "Purdue University"),
-    ("2011", "ELEC 8550: Computer Arithmetic (graduate teaching assistant)", "University of Windsor"),
-    ("2011", "Electrical engineering laboratories", "University of Windsor"),
-]
-teaching = hero("Teaching", "Courses",
-                "Course pages and syllabi are on Prof. Sreehari's personal site.", stripes=False)
-teaching += band("<h2>Current course</h2><div class=\"grid\">" + "".join(
-    f'<article class="card"><span class="tag">{e(c)}</span><h3>{e(t)}</h3><p>{e(d)}</p>'
-    f'<p class="editions">{" ".join(f"""<a class="btn" href="{u}">{e(y)}</a>""" for y, u in ed)}</p></article>' for c, t, d, ed in current) + "</div>")
-teaching += band("<h2>Earlier teaching</h2><ul class=\"clean\">" + "".join(
-    f'<li><span class="year">{e(y)}</span><b>{e(t)}</b> · <span class="muted">{e(p)}</span></li>' for y, t, p in past) + "</ul>"
-    f'<p style="margin-top:20px"><a href="{TEACH}">All teaching on Prof. Sreehari\'s site</a></p>', alt=True)
+# This page is a copy of /teaching/ on Prof. Sreehari's site. Both pages read the same text, which is in
+# _includes/teaching-text.md, and the same heading, which is at the top of teaching.md. GitHub puts it in when it
+# builds the site, so a change there appears on both pages, and this script does not have to be run.
+teaching = """{% assign source = site.pages | where: "url", "/teaching/" | first %}{% capture text %}{% include teaching-text.md %}{% endcapture %}{% assign text = text | markdownify %}
+""" + hero("KICKER", "HEADING", "LEAD").replace("KICKER", "{{ source.kicker }}").replace("HEADING", "{{ source.heading }}").replace("LEAD", "{{ source.lead }}</p>\n<p class=\"lead\">{{ source.lead2 }}") + """
+{% assign chunks = text | split: "<h2" %}
+{% for chunk in chunks %}{% assign t = chunk | strip %}{% if t != "" %}
+<section class="band{% cycle '', ' alt' %}"><div class="wrap prose">{% unless forloop.first %}<h2{% endunless %}{{ chunk }}</div></section>
+{% endif %}{% endfor %}
+"""
 
 # ---------------------------------------------------------------- Resources
 videos = [
@@ -431,8 +421,8 @@ def buttons(links):
 
 # Each piece of software has a block on the Resources page and a page of its own: file, name, status, one sentence, page content.
 SOFTWARE = [
-    ("cici-slides.html", "CICI Slides", "Version 2.2", "A LaTeX theme for research talks, lectures, and handouts.",
-     buttons([("Download (.zip)", RES + "cici-slides-v2.2.zip"), ("User manual (PDF)", RES + "cici-slides-manual.pdf")])
+    ("cici-slides.html", "CICI Slides", "Version 2.5", "A LaTeX theme for research talks, lectures, and handouts.",
+     buttons([("Download (.zip)", RES + "cici-slides-v2.5.zip"), ("User manual (PDF)", RES + "cici-slides-manual.pdf")])
      + "<p>We use CICI Slides in the lab for research talks, lectures, and handouts. It is built on Beamer, so you can still use <code>\\pause</code>, overlays and frames from your old Beamer slides. "
        "Prof. Sreehari based the look on the slides he makes for his own research talks.</p>"
        "<p>You can explain the parts of an equation, draw boxes and arrows, stack images, add videos and quizzes, and print citations at the bottom of a slide. The default color is deep purple, and you can change it.</p>"
@@ -442,13 +432,25 @@ SOFTWARE = [
                      ("Standard", "look=standard", "For research talks, lectures, and group meetings. You get this look if you do not choose one.", "slides-standard.png", "demo.pdf"),
                      ("Plenary", "look=plenary", "For keynote-style talks, with dark slides and large centered type.", "slides-plenary.png", "demo-plenary.pdf"),
                      ("Handout", "look=handout", "For pages to read later, with a cover page and three columns.", "slides-handout.png", "demo-handout.pdf")])
-     + """</div><h2>Getting started</h2>
+     + """</div><h2>Doodles</h2>
+<img class="wide" src="assets/slides-doodles.png" alt="A slide with a doodle of a telescope, an owl, and two stars." loading="lazy">
+<p>The theme has a catalog of 984 hand-drawn pictures, such as animals, laboratory equipment, monuments, and maps. It also has handwriting, shapes, and arrows. A Python script puts the pictures together, without AI and without the internet.</p>
+<pre><code>\\doodle[height=15mm]{koala}
+\\handwrite[size=20pt, angle=-5]{We **love** x^{2}}
+\\doodles{telescope 72,80 38; owl 90,80 18; arrow 60,40 70,45 text "look up"}</code></pre>
+<p>The last command draws on top of the whole slide. Each drawing has a place, from 0,0 at the top left to 100,100 at the bottom right, and a height in percent of the slide. Please compile with <code>-shell-escape</code>, so that LaTeX can start the script.</p>
+<h2>Papers and equations when you hover</h2>
+<p>If you write <code>\\hover</code> before a citation or a reference to an equation, the slide shows the paper or the equation while the mouse is on it. When the mouse leaves, it disappears.</p>
+<pre><code>We follow \\hover\\cite{sreehari2016} and use \\hover\\eqref{eq:map}.</code></pre>
+<p>This works in the slides app. We also made it for Adobe Acrobat, but we have not tested it there yet. Most other PDF viewers do not have this action. For them, <code>python3 cici-present.py talk.pdf</code> makes a web page from which you can present in any browser.</p>
+<h2>Getting started</h2>
 <ol class="plain">
 <li>Install a full TeX distribution, such as TeX Live, MacTeX, or MiKTeX.</li>
-<li>Unzip the theme, and put <code>beamerthemecici.sty</code> in the folder with your slides.</li>
+<li>Unzip the theme, and put your slides into this folder.</li>
+<li>For the doodles, you also need Python 3.8 or later.</li>
 <li>Compile with LuaLaTeX or XeLaTeX. Do this at least twice, because the labels on equations and the arrows are only in the right place after the second run.</li>
 </ol>
-<pre><code>latexmk -lualatex talk.tex</code></pre>
+<pre><code>latexmk -lualatex -shell-escape talk.tex</code></pre>
 <p>Here is a short example. For a longer one, open <code>starter.tex</code> in the zip file.</p>
 <pre><code>\\documentclass[aspectratio=169,9pt]{beamer}
 \\usetheme[logo=first]{cici}
@@ -473,10 +475,19 @@ SOFTWARE = [
 
 \\end{document}</code></pre>
 <p>You will find every option and command in the manual. If you find a problem, please write to <a href="mailto:""" + EMAIL + """">""" + EMAIL + "</a>.</p>"),
-    ("cici-slides-app.html", "CICI Slides app", "In development", "A desktop app in which you edit CICI Slides by pointing and typing.",
-     "<p>We are making a desktop app for people who would rather edit slides by pointing and typing. You see each slide as LaTeX typesets it, and we save every change in the LaTeX file. You can go back to the file at any time.</p>"
-     "<p>We have run the app on Linux. We have not tested it on Mac or Windows yet, and you cannot download it yet.</p>"
-     f'<p>If you would like to try it when it is ready, please write to <a href="mailto:{EMAIL}">{EMAIL}</a>. The app uses the <a href="cici-slides.html">CICI Slides</a> theme, which you can download now.</p>'),
+    ("cici-slides-app.html", "CICI Slides app", "Version 1.3", "An app for LaTeX slides on Windows, Mac, and Linux.",
+     buttons([("Windows (.exe)", RES + "CICI-Slides-Windows.exe"), ("Mac (.dmg)", RES + "CICI-Slides-Mac.dmg"), ("Ubuntu, Debian (.deb)", RES + "cici-slides.deb"), ("Fedora (.rpm)", RES + "cici-slides.rpm")])
+     + '<img class="wide" src="assets/slides-app.png" alt="The app with the list of slides, one slide, and its LaTeX." loading="lazy">'
+     "<p>In the app, you see each slide as LaTeX typesets it, and you can edit it by pointing and typing. A deck is an ordinary LaTeX file, so you can also edit it with any other program, and you can go back to the file at any time. The app has its own window on all three systems, and it saves your deck every two minutes.</p>"
+     "<p>You can start with a blank deck, or open a Beamer deck that you already have. If you only have a PDF, the app makes a new deck in which each page is a picture. You can write and draw on these pages, and add new slides.</p>"
+     "<p>You can also place doodles, handwriting, shapes, and arrows on a slide with the mouse, and change them later. When you present, a paper or an equation appears while the mouse is on its reference.</p>"
+     "<h2>Installing the app</h2><ul class=\"plain\"><li><b>Windows 10 or later:</b> Open the .exe file. If Windows shows a blue window, choose More info, and then Run anyway. The app is then in the Start menu.</li>"
+     "<li><b>Mac with macOS 11 or later:</b> Open the .dmg file, and drag the app into Applications. If macOS says that it cannot check the app, open System Settings, go to Privacy &amp; Security, and choose Open Anyway.</li>"
+     "<li><b>Ubuntu and Debian:</b> Run <code>sudo apt install ./cici-slides.deb</code> in the folder with the file. This also installs LaTeX.</li>"
+     "<li><b>Fedora:</b> Run <code>sudo dnf install ./cici-slides.rpm</code> in the folder with the file.</li></ul>"
+     "<p>The messages on Windows and Mac appear because our installers do not have a paid certificate. On Windows and Mac, you also need LaTeX, such as MiKTeX, TeX Live, or MacTeX, to see the slides.</p>"
+     "<p>We have tested the app on Ubuntu. We have not seen this version on a Mac, a Windows computer, or Fedora yet, so please tell us how it works for you. If the window cannot open, the app opens in your browser.</p>"
+     f'<p>If something does not work, please write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>'),
 ]
 def soft_block(f, name, status, line):
     cls = "tag soft" if status == "In development" else "tag"
@@ -584,7 +595,10 @@ CONTENT = {
 }
 for f, (t, d, b) in CONTENT.items():
     h = page(f, t, d, b)
-    (ROOT / f).write_text(h.replace("</head>", PEOPLE_CSS + "</head>") if f == "members.html" else h)
+    if f == "members.html": h = h.replace("</head>", PEOPLE_CSS + "</head>")
+    if f == "teaching.html":                         # a Jekyll page, see above. main.css has the styles of the personal page.
+        h = "---\nlayout: null\npermalink: /cicilab/teaching.html\n---\n" + h.replace('<link rel="stylesheet" href="assets/style.css', '<link rel="stylesheet" href="/assets/css/main.css">\n<link rel="stylesheet" href="assets/style.css', 1).replace("</head>", "<style>.card.course,.band.alt .card.course{padding:26px 30px;border-radius:16px;background:var(--course)}@media(max-width:760px){.card.course{padding:22px 20px}}</style>\n</head>", 1)
+    (ROOT / f).write_text(h)
 for f, name, status, line, content in SOFTWARE:
     parts = re.split(r"<h2>(.*?)</h2>", content)
     b = hero('<a href="resources.html#software">Software</a>', e(name), e(line), stripes=False) + band(parts[0])
