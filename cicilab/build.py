@@ -421,8 +421,8 @@ def buttons(links):
 
 # Each piece of software has a block on the Resources page and a page of its own: file, name, status, one sentence, page content.
 SOFTWARE = [
-    ("cici-slides.html", "CICI Slides", "Version 2.5", "A LaTeX theme for research talks, lectures, and handouts.",
-     buttons([("Download (.zip)", RES + "cici-slides-v2.5.zip"), ("User manual (PDF)", RES + "cici-slides-manual.pdf")])
+    ("cici-slides.html", "CICI Slides", "Version 2.6", "A LaTeX theme for research talks, lectures, and handouts.",
+     buttons([("Download (.zip)", RES + "cici-slides-v2.6.zip"), ("User manual (PDF)", RES + "cici-slides-manual.pdf")])
      + "<p>We use CICI Slides in the lab for research talks, lectures, and handouts. It is built on Beamer, so you can still use <code>\\pause</code>, overlays and frames from your old Beamer slides. "
        "Prof. Sreehari based the look on the slides he makes for his own research talks.</p>"
        "<p>You can explain the parts of an equation, draw boxes and arrows, stack images, add videos and quizzes, and print citations at the bottom of a slide. The default color is deep purple, and you can change it.</p>"
@@ -439,6 +439,17 @@ SOFTWARE = [
 \\handwrite[size=20pt, angle=-5]{We **love** x^{2}}
 \\doodles{telescope 72,80 38; owl 90,80 18; arrow 60,40 70,45 text "look up"}</code></pre>
 <p>The last command draws on top of the whole slide. Each drawing has a place, from 0,0 at the top left to 100,100 at the bottom right, and a height in percent of the slide. Please compile with <code>-shell-escape</code>, so that LaTeX can start the script.</p>
+<h2>Sound and video</h2>
+<p>You can put a sound or a video anywhere on a slide. A video is a 16:9 rectangle with a picture or with words, or a button. A sound is a button, or it plays in the background of one slide, of several slides, or of the whole talk.</p>
+<pre><code>\\slidevideo[at={72,50}, width=45, poster=owl.jpg]{owl.mp4}
+\\slidevideo[button, at={20,85}, label={Watch the owl}]{owl.mp4}
+\\slideaudio[at={80,85}, label={Hear the owl}]{owl.mp3}
+\\slideaudio[background, slides=3, volume=40]{rain.mp3}</code></pre>
+<p>They play in the slides app and in the web page from <code>cici-present.py</code>. In a PDF viewer, a click opens the file in another program if the viewer allows it. Please keep the files in the same place beside the PDF.</p>
+<h2>Color of the slides</h2>
+<p>Each slide, or the whole deck, can have another color in the background. Every color comes in a light and in a very dark version, and the text changes with it.</p>
+<pre><code>\\usetheme[background=light blue]{cici}
+\\begin{frame}[background=dark forest green]{Slide title}</code></pre>
 <h2>Papers and equations when you hover</h2>
 <p>If you write <code>\\hover</code> before a citation or a reference to an equation, the slide shows the paper or the equation while the mouse is on it. When the mouse leaves, it disappears.</p>
 <pre><code>We follow \\hover\\cite{sreehari2016} and use \\hover\\eqref{eq:map}.</code></pre>
@@ -453,7 +464,8 @@ SOFTWARE = [
 <pre><code>latexmk -lualatex -shell-escape talk.tex</code></pre>
 <p>Here is a short example. For a longer one, open <code>starter.tex</code> in the zip file.</p>
 <pre><code>\\documentclass[aspectratio=169,9pt]{beamer}
-\\usetheme[logo=first]{cici}
+\\usetheme{cici}
+\\logo{\\includegraphics{ourlogo}}   % your logo, if you have one
 
 \\title{Title of the talk}
 \\author{Your name}
@@ -475,15 +487,15 @@ SOFTWARE = [
 
 \\end{document}</code></pre>
 <p>You will find every option and command in the manual. If you find a problem, please write to <a href="mailto:""" + EMAIL + """">""" + EMAIL + "</a>.</p>"),
-    ("cici-slides-app.html", "CICI Slides app", "Version 1.3", "An app for LaTeX slides on Windows, Mac, and Linux.",
+    ("cici-slides-app.html", "CICI Slides app", "Version 1.7", "An app for LaTeX slides on Windows, Mac, and Linux.",
      buttons([("Windows (.exe)", RES + "CICI-Slides-Windows.exe"), ("Mac (.dmg)", RES + "CICI-Slides-Mac.dmg"), ("Ubuntu, Debian (.deb)", RES + "cici-slides.deb"), ("Fedora (.rpm)", RES + "cici-slides.rpm")])
      + '<img class="wide" src="assets/slides-app.png" alt="The app with the list of slides, one slide, and its LaTeX." loading="lazy">'
-     "<p>In the app, you see each slide as LaTeX typesets it, and you can edit it by pointing and typing. A deck is an ordinary LaTeX file, so you can also edit it with any other program, and you can go back to the file at any time. The app has its own window on all three systems, and it saves your deck every two minutes.</p>"
+     "<p>In the app, you see each slide as LaTeX typesets it. You click on a text, an equation, or a picture, and change it on the slide. The app writes the LaTeX for you. A deck is an ordinary LaTeX file, so you can also edit it with any other program, and you can go back to the file at any time. The app has its own window on all three systems, and it saves your deck every two minutes.</p>"
      "<p>You can start with a blank deck, or open a Beamer deck that you already have. If you only have a PDF, the app makes a new deck in which each page is a picture. You can write and draw on these pages, and add new slides.</p>"
-     "<p>You can also place doodles, handwriting, shapes, and arrows on a slide with the mouse, and change them later. When you present, a paper or an equation appears while the mouse is on its reference.</p>"
+     "<p>You can also place doodles, handwriting, shapes, and arrows on a slide with the mouse, and change them later. You can add sound and video, choose the color of the slides, and use your own logo. When you present, a paper or an equation appears while the mouse is on its reference.</p>"
      "<h2>Installing the app</h2><ul class=\"plain\"><li><b>Windows 10 or later:</b> Open the .exe file. If Windows shows a blue window, choose More info, and then Run anyway. The app is then in the Start menu.</li>"
      "<li><b>Mac with macOS 11 or later:</b> Open the .dmg file, and drag the app into Applications. If macOS says that it cannot check the app, open System Settings, go to Privacy &amp; Security, and choose Open Anyway.</li>"
-     "<li><b>Ubuntu and Debian:</b> Run <code>sudo apt install ./cici-slides.deb</code> in the folder with the file. This also installs LaTeX.</li>"
+     "<li><b>Ubuntu and Debian:</b> Run <code>sudo apt install ./cici-slides.deb</code> in the folder with the file. This also installs LaTeX. It is a large download, so the first installation can take half an hour or longer.</li>"
      "<li><b>Fedora:</b> Run <code>sudo dnf install ./cici-slides.rpm</code> in the folder with the file.</li></ul>"
      "<p>The messages on Windows and Mac appear because our installers do not have a paid certificate. On Windows and Mac, you also need LaTeX, such as MiKTeX, TeX Live, or MacTeX, to see the slides.</p>"
      "<p>We have tested the app on Ubuntu. We have not seen this version on a Mac, a Windows computer, or Fedora yet, so please tell us how it works for you. If the window cannot open, the app opens in your browser.</p>"
