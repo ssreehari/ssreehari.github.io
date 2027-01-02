@@ -421,8 +421,8 @@ def buttons(links):
 
 # Each piece of software has a block on the Resources page and a page of its own: file, name, status, one sentence, page content.
 SOFTWARE = [
-    ("dog-n-pony-theme.html", "dog-n-pony theme", "Version 3.0", "A LaTeX theme for research talks, lectures, and handouts.",
-     buttons([("Download (.zip)", RES + "dog-n-pony-theme-v3.0.zip"), ("User manual (PDF)", RES + "dog-n-pony-manual.pdf")])
+    ("dog-n-pony-theme.html", "dog-n-pony theme", "Version 3.1", "A LaTeX theme for research talks, lectures, and handouts.",
+     buttons([("Download (.zip)", RES + "dog-n-pony-theme-v3.1.zip"), ("User manual (PDF)", RES + "dog-n-pony-manual.pdf")])
      + "<p>We use this theme in the lab for research talks, lectures, and handouts. It is built on Beamer, so you can still use <code>\\pause</code>, overlays, and frames from your old Beamer slides. "
        "Prof. Sreehari based the look on the slides he makes for his own research talks.</p>"
        "<p>You can explain the parts of an equation, draw boxes and arrows, stack images, add videos and quizzes, and print citations at the bottom of a slide. The default color is deep purple, and you can change it.</p>"
@@ -492,13 +492,14 @@ SOFTWARE = [
 
 \\end{document}</code></pre>
 <p>You will find every option and command in the manual. If you find a problem, please write to <a href="mailto:""" + EMAIL + """">""" + EMAIL + "</a>.</p>"),
-    ("dog-n-pony.html", "dog-n-pony", "Version 1.9", "An app for LaTeX slides on Windows, Mac, and Linux.",
+    ("dog-n-pony.html", "dog-n-pony", "Version 2.0", "An app for LaTeX slides on Windows, Mac, and Linux.",
      '<img src="assets/dog-n-pony.svg" alt="The logo of dog-n-pony: a dog and a pony rest against each other." width="250" height="194" style="display:block;background:#fff;border-radius:22px;padding:22px 26px 0;margin:0 0 22px;box-sizing:content-box;max-width:100%">'
      + buttons([("Windows (.exe)", RES + "dog-n-pony-windows.exe"), ("Mac (.dmg)", RES + "dog-n-pony-mac.dmg"), ("Ubuntu, Debian (.deb)", RES + "dog-n-pony.deb"), ("Fedora (.rpm)", RES + "dog-n-pony.rpm"), ("User manual (PDF)", RES + "dog-n-pony-manual.pdf")])
      + '<img class="wide" src="assets/dog-n-pony-simple.png" alt="The simple interface, with the list of slides at the left, one slide with an owl and a mouse, and the options of a list at the right." loading="lazy">'
      "<p>With dog-n-pony, you can make slides in LaTeX by pointing and typing. You see each slide as LaTeX typesets it, and you change a text, an equation, or a picture on the slide itself. A deck is an ordinary LaTeX file, so you can also edit it with any other program, and you can go back to the file at any time. The app has its own window on all three systems, and it saves your deck every two minutes.</p>"
      "<p>You can start with a blank deck, or open a Beamer deck that you already have. If you only have a PDF, the app makes a new deck in which each page is a picture. You can write and draw on these pages, and add new slides.</p>"
      "<p>You can place doodles, handwriting, shapes, and arrows on a slide, and group them. You can add sound and video, choose the color of the slides, and use your own logo. Post-its are notes for yourself. They do not appear when you present, and you can choose whether to include them in a PDF or a web page.</p>"
+     "<p>You can also write a question at the bottom of a slide. The arrow beside it goes to the next slide, to another slide, to a web page, or to a file.</p>"
      "<p>If you enter the length of your talk, the app shows how many minutes are left for other slides. While you present, it shows the time that remains.</p>"
      "<h2>Two interfaces</h2><p>The picture above is the simple interface, and it also has dark colors. In the settings, you can change to the cockpit, which looks like the flight deck of a space shuttle and has all controls in view.</p>"
      '<img class="wide" src="assets/dog-n-pony-cockpit.png" alt="The cockpit, with lamps and displays at the top, switches at the right, and keys for the background, the zoom, and presenting at the bottom." loading="lazy">'
