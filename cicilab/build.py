@@ -417,13 +417,35 @@ COURSE = TEACH + "math-for-ai/"
 COLAB = "https://colab.research.google.com/github/ssreehari/ssreehari.github.io/blob/main/teaching/math-for-ai/files/"
 RES = PI_SITE + "/assets/resources/"
 def buttons(links):
-    return '<p class="soft-links">' + "".join(f'<a class="btn{"" if n == 0 else " ghost"}" href="{u}">{e(t)}</a>' for n, (t, u) in enumerate(links)) + "</p>"
+    return '<p class="soft-links">' + "".join(f'<a class="btn ghost" href="{l[1]}"{f' data-os="{l[2]}"' if len(l) > 2 else ""}>{e(l[0])}</a>' for l in links) + "</p>"
+
+# The button for the computer of the reader gets a color. If we cannot tell which computer it is, all buttons look the same.
+THIS_COMPUTER = """<script>(function(){var u=navigator.userAgent,k='';if(/iPhone|iPad|iPod|Android|CrOS/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1)return;if(/Windows NT/.test(u))k='win';else if(/Macintosh/.test(u))k='mac';else if(/Ubuntu|Debian/.test(u))k='deb';else if(/Fedora/.test(u))k='rpm';var b=k&&document.querySelector('[data-os='+k+']');if(b)b.classList.remove('ghost')})()</script>"""
 
 # Each piece of software has a block on the Resources page and a page of its own: file, name, status, one sentence, page content.
 SOFTWARE = [
-    ("dog-n-pony-theme.html", "dog-n-pony theme", "Version 3.1", "A LaTeX theme for research talks, lectures, and handouts.",
-     buttons([("Download (.zip)", RES + "dog-n-pony-theme-v3.1.zip"), ("User manual (PDF)", RES + "dog-n-pony-manual.pdf")])
-     + "<p>We use this theme in the lab for research talks, lectures, and handouts. It is built on Beamer, so you can still use <code>\\pause</code>, overlays, and frames from your old Beamer slides. "
+    ("dog-n-pony.html", "dog-n-pony slides maker", "Version 3.2", "An app for LaTeX slides on Windows, Mac, and Linux, and a LaTeX template.",
+     '<img src="assets/dog-n-pony.svg" alt="The logo of dog-n-pony: a dog and a pony rest against each other." width="250" height="194" style="display:block;background:#fff;border-radius:22px;padding:22px 26px 0;margin:0 0 22px;box-sizing:content-box;max-width:100%">'
+     "<p>With dog-n-pony, you can make slides in LaTeX by pointing and typing. The app comes with the LaTeX template, so you only need the template by itself if you would like to use another LaTeX editor. Prof. Sreehari made both.</p>"
+     '<div class="grid two"><div class="card"><h3>App</h3>'
+     + buttons([("Windows (.exe)", RES + "dog-n-pony-windows.exe", "win"), ("Mac (.dmg)", RES + "dog-n-pony-mac.dmg", "mac"), ("Ubuntu, Debian (.deb)", RES + "dog-n-pony.deb", "deb"), ("Fedora (.rpm)", RES + "dog-n-pony.rpm", "rpm")])
+     + '</div><div class="card"><h3>LaTeX template</h3>' + buttons([("Download (.zip)", RES + "dog-n-pony-latex-template.zip")])
+     + "</div></div>" + buttons([("User manual (PDF)", RES + "dog-n-pony-manual.pdf")]) + THIS_COMPUTER
+     + '<h2>The app</h2><img class="wide" src="assets/dog-n-pony-simple.png" alt="The simple interface, with the list of slides at the left, one slide with an owl and a mouse, and the options of a list at the right." loading="lazy">'
+     "<p>In the app, you see each slide as LaTeX typesets it, and you change a text, an equation, or a picture on the slide itself. A deck is an ordinary LaTeX file, so you can also edit it with any other program, and you can go back to the file at any time. The app has its own window on all three systems, and it saves your deck every two minutes.</p>"
+     "<p>You can start with a blank deck, or open a Beamer deck that you already have. If you only have a PDF, the app makes a new deck in which each page is a picture. You can write and draw on these pages, and add new slides.</p>"
+     "<p>You can place doodles, handwriting, shapes, and arrows on a slide, and group them. You can add sound and video, choose the color of the slides, and use your own logo. Post-its are notes for yourself. They do not appear when you present, and you can choose whether to include them in a PDF or a web page.</p>"
+     "<p>You can also write a question at the bottom of a slide. The arrow beside it goes to the next slide, to another slide, to a web page, or to a file.</p>"
+     "<p>If you enter the length of your talk, the app shows how many minutes are left for other slides. While you present, it shows the time that remains.</p>"
+     "<h2>Two interfaces</h2><p>The picture above is the simple interface, and it also has dark colors. In the settings, you can change to the cockpit, which looks like the flight deck of a space shuttle and has all controls in view.</p>"
+     '<img class="wide" src="assets/dog-n-pony-cockpit.png" alt="The cockpit, with lamps and displays at the top, switches at the right, and keys for the background, the zoom, and presenting at the bottom." loading="lazy">'
+     "<h2>Installing the app</h2><ul class=\"plain\"><li><b>Windows 10 or later:</b> Open the .exe file. If Windows shows a blue window, choose More info, and then Run anyway. The app is then in the Start menu.</li>"
+     "<li><b>Mac with macOS 11 or later:</b> Open the .dmg file, and drag the app into Applications. If macOS says that it cannot check the app, open System Settings, go to Privacy &amp; Security, and choose Open Anyway.</li>"
+     "<li><b>Ubuntu and Debian:</b> Run <code>sudo apt install ./dog-n-pony.deb</code> in the folder with the file. This also installs LaTeX. It is a large download, so the first installation can take half an hour or longer.</li>"
+     "<li><b>Fedora:</b> Run <code>sudo dnf install ./dog-n-pony.rpm</code> in the folder with the file.</li></ul>"
+     "<p>The messages on Windows and Mac appear because our installers do not have a paid certificate. On Windows and Mac, you also need LaTeX, such as MiKTeX, TeX Live, or MacTeX, to see the slides. Older versions of this app had the name CICI Slides.</p>"
+     "<p>We have tested the app on Ubuntu. We have not seen this version on a Mac, a Windows computer, or Fedora yet, so please tell us how it works for you. If the window cannot open, the app opens in your browser.</p>"
+     + "<h2>The LaTeX template</h2><p>You can also write your slides in any LaTeX editor, without the app. The template is for research talks, lectures, and handouts, and we use it in the lab. It is built on Beamer, so you can still use <code>\\pause</code>, overlays, and frames from your old Beamer slides. "
        "Prof. Sreehari based the look on the slides he makes for his own research talks.</p>"
        "<p>You can explain the parts of an equation, draw boxes and arrows, stack images, add videos and quizzes, and print citations at the bottom of a slide. The default color is deep purple, and you can change it.</p>"
        "<h2>Three looks</h2><div class=\"grid\">"
@@ -434,7 +456,7 @@ SOFTWARE = [
                      ("Handout", "look=handout", "For pages to read later, with a cover page and three columns.", "slides-handout.png", "demo-handout.pdf")])
      + """</div><h2>Doodles</h2>
 <img class="wide" src="assets/slides-doodles.png" alt="A slide with a doodle of a telescope, an owl, and two stars." loading="lazy">
-<p>The theme has a catalog of 984 hand-drawn pictures, such as animals, laboratory equipment, monuments, and maps. It also has handwriting, shapes, and arrows. A Python script puts the pictures together, without AI and without the internet.</p>
+<p>The template has a catalog of 985 hand-drawn pictures, such as animals, laboratory equipment, monuments, and maps. It also has handwriting, shapes, and arrows. A Python script puts the pictures together, without AI and without the internet.</p>
 <pre><code>\\doodle[height=15mm]{koala}
 \\handwrite[size=20pt, angle=-5]{We **love** x^{2}}
 \\doodles{telescope 72,80 38; owl 90,80 18; arrow 60,40 70,45 text "look up"}</code></pre>
@@ -445,7 +467,7 @@ SOFTWARE = [
 \\slidevideo[button, at={20,85}, label={Watch the owl}]{owl.mp4}
 \\slideaudio[at={80,85}, label={Hear the owl}]{owl.mp3}
 \\slideaudio[background, slides=3, volume=40]{rain.mp3}</code></pre>
-<p>They play in our app, dog-n-pony, and in the web page from <code>dog-n-pony-present.py</code>. In a PDF viewer, a click opens the file in another program if the viewer allows it. Please keep the files in the same place beside the PDF.</p>
+<p>They play in the app, and in the web page from <code>dog-n-pony-present.py</code>. In a PDF viewer, a click opens the file in another program if the viewer allows it. Please keep the files in the same place beside the PDF.</p>
 <h2>Post-its</h2>
 <p>A post-it is a note for yourself on a slide. It is not in the PDF, unless you write <code>\\showpostits</code> in the preamble.</p>
 <pre><code>\\postit[at={70,12}, color=pink]{Ask for a better picture}</code></pre>
@@ -456,13 +478,13 @@ SOFTWARE = [
 <h2>Papers and equations when you hover</h2>
 <p>If you write <code>\\hover</code> before a citation or a reference to an equation, the slide shows the paper or the equation while the mouse is on it. When the mouse leaves, it disappears.</p>
 <pre><code>We follow \\hover\\cite{sreehari2016} and use \\hover\\eqref{eq:map}.</code></pre>
-<p>This works in our app, dog-n-pony. We also made it for Adobe Acrobat, but we have not tested it there yet. Most other PDF viewers do not have this action. For them, <code>python3 dog-n-pony-present.py talk.pdf</code> makes a web page from which you can present in any browser.</p>
+<p>This works in the app. We also made it for Adobe Acrobat, but we have not tested it there yet. Most other PDF viewers do not have this action. For them, <code>python3 dog-n-pony-present.py talk.pdf</code> makes a web page from which you can present in any browser.</p>
 <h2>Older slides</h2>
-<p>Until version 2.7, this theme had the name CICI Slides. Your old slides still compile with the old files in their folder. To use the new version, write <code>{dog-n-pony}</code> in place of <code>{cici}</code> in the line with <code>\\usetheme</code>, and change <code>cici</code> to <code>pony</code> in commands such as <code>\\ciciGradient</code>. The app can make these changes for you when you open the slides.</p>
-<h2>Getting started</h2>
+<p>Until version 2.7, the template had the name CICI Slides. Your old slides still compile with the old files in their folder. To use the new version, write <code>{dog-n-pony}</code> in place of <code>{cici}</code> in the line with <code>\\usetheme</code>, and change <code>cici</code> to <code>pony</code> in commands such as <code>\\ciciGradient</code>. The app can make these changes for you when you open the slides.</p>
+<h2>Getting started with the template</h2>
 <ol class="plain">
 <li>Install a full TeX distribution, such as TeX Live, MacTeX, or MiKTeX.</li>
-<li>Unzip the theme, and put your slides into this folder.</li>
+<li>Unzip the template, and put your slides into this folder.</li>
 <li>For the doodles, you also need Python 3.8 or later.</li>
 <li>Compile with LuaLaTeX or XeLaTeX. Do this at least twice, because the labels on equations and the arrows are only in the right place after the second run.</li>
 </ol>
@@ -491,25 +513,8 @@ SOFTWARE = [
 \\end{frame}
 
 \\end{document}</code></pre>
-<p>You will find every option and command in the manual. If you find a problem, please write to <a href="mailto:""" + EMAIL + """">""" + EMAIL + "</a>.</p>"),
-    ("dog-n-pony.html", "dog-n-pony", "Version 2.0", "An app for LaTeX slides on Windows, Mac, and Linux.",
-     '<img src="assets/dog-n-pony.svg" alt="The logo of dog-n-pony: a dog and a pony rest against each other." width="250" height="194" style="display:block;background:#fff;border-radius:22px;padding:22px 26px 0;margin:0 0 22px;box-sizing:content-box;max-width:100%">'
-     + buttons([("Windows (.exe)", RES + "dog-n-pony-windows.exe"), ("Mac (.dmg)", RES + "dog-n-pony-mac.dmg"), ("Ubuntu, Debian (.deb)", RES + "dog-n-pony.deb"), ("Fedora (.rpm)", RES + "dog-n-pony.rpm"), ("User manual (PDF)", RES + "dog-n-pony-manual.pdf")])
-     + '<img class="wide" src="assets/dog-n-pony-simple.png" alt="The simple interface, with the list of slides at the left, one slide with an owl and a mouse, and the options of a list at the right." loading="lazy">'
-     "<p>With dog-n-pony, you can make slides in LaTeX by pointing and typing. You see each slide as LaTeX typesets it, and you change a text, an equation, or a picture on the slide itself. A deck is an ordinary LaTeX file, so you can also edit it with any other program, and you can go back to the file at any time. The app has its own window on all three systems, and it saves your deck every two minutes.</p>"
-     "<p>You can start with a blank deck, or open a Beamer deck that you already have. If you only have a PDF, the app makes a new deck in which each page is a picture. You can write and draw on these pages, and add new slides.</p>"
-     "<p>You can place doodles, handwriting, shapes, and arrows on a slide, and group them. You can add sound and video, choose the color of the slides, and use your own logo. Post-its are notes for yourself. They do not appear when you present, and you can choose whether to include them in a PDF or a web page.</p>"
-     "<p>You can also write a question at the bottom of a slide. The arrow beside it goes to the next slide, to another slide, to a web page, or to a file.</p>"
-     "<p>If you enter the length of your talk, the app shows how many minutes are left for other slides. While you present, it shows the time that remains.</p>"
-     "<h2>Two interfaces</h2><p>The picture above is the simple interface, and it also has dark colors. In the settings, you can change to the cockpit, which looks like the flight deck of a space shuttle and has all controls in view.</p>"
-     '<img class="wide" src="assets/dog-n-pony-cockpit.png" alt="The cockpit, with lamps and displays at the top, switches at the right, and keys for the background, the zoom, and presenting at the bottom." loading="lazy">'
-     "<h2>Installing the app</h2><ul class=\"plain\"><li><b>Windows 10 or later:</b> Open the .exe file. If Windows shows a blue window, choose More info, and then Run anyway. The app is then in the Start menu.</li>"
-     "<li><b>Mac with macOS 11 or later:</b> Open the .dmg file, and drag the app into Applications. If macOS says that it cannot check the app, open System Settings, go to Privacy &amp; Security, and choose Open Anyway.</li>"
-     "<li><b>Ubuntu and Debian:</b> Run <code>sudo apt install ./dog-n-pony.deb</code> in the folder with the file. This also installs LaTeX. It is a large download, so the first installation can take half an hour or longer.</li>"
-     "<li><b>Fedora:</b> Run <code>sudo dnf install ./dog-n-pony.rpm</code> in the folder with the file.</li></ul>"
-     "<p>The messages on Windows and Mac appear because our installers do not have a paid certificate. On Windows and Mac, you also need LaTeX, such as MiKTeX, TeX Live, or MacTeX, to see the slides. Older versions of this app had the name CICI Slides.</p>"
-     "<p>We have tested the app on Ubuntu. We have not seen this version on a Mac, a Windows computer, or Fedora yet, so please tell us how it works for you. If the window cannot open, the app opens in your browser.</p>"
-     "<p>Prof. Sreehari made the app.</p>"
+<p>You will find every option and command in the manual.</p>"""
+     + "<h2>Questions and problems</h2>"
      f'<p>If something does not work, please write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>'),
 ]
 def soft_block(f, name, status, line):
@@ -530,7 +535,7 @@ PRIMERS = ("Python and LaTeX", [
     ("Starter files for the LaTeX primer", "Suhas Sreehari · zip file", "A report that compiles, for homework and lab reports.", COURSE + "files/primers/latex-starter.zip"),
 ])
 RESOURCES = [
-    ("software", "Software", "<p>We made these for our own talks and lectures. You are welcome to use them.</p>"
+    ("software", "Software", "<p>We made this for our own talks and lectures. You are welcome to use it.</p>"
      '<div class="grid two">' + "".join(soft_block(f, n, st, li) for f, n, st, li, _ in SOFTWARE) + "</div>"
      f'<p style="margin-top:24px">We will add the code from our <a href="{{lab}}research.html">research projects</a> here as we release it.</p>'),
     ("learning", "Learning", "<p>Most of these are free. In each group, we suggest starting with the first item.</p>" + res_groups([START, PRIMERS] + learning)),

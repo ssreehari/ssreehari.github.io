@@ -12,7 +12,7 @@ It is a plain static site: eight HTML pages, one stylesheet and one small script
 | `research.html` | Current research, past research and publications. The same page is written for the personal site |
 | `members.html` | Director, students, collaborators, past mentees |
 | `teaching.html` | Courses, each linking to the course page on ssreehari.github.io |
-| `dog-n-pony.html`, `dog-n-pony-theme.html` | One page for each piece of software. They open from the blocks on Resources |
+| `dog-n-pony.html` | One page for each piece of software. It opens from the block on Resources |
 | `software.html`, `shuttle-launch-lab.html`, `python-practice-notebook.html` | Send old links to Resources and to the course page |
 | `resources.html` | Software, learning and inspiration. The same page is written for the personal site |
 | `contact.html` | Contact details, collaboration topics |
